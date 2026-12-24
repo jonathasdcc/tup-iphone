@@ -60,6 +60,7 @@ struct NT {
 
     func bold(_ w: Font.Weight = .semibold) -> NT { var c = self; c.weight = w; return c }
     func scaled(_ f: CGFloat) -> NT { var c = self; c.size *= f; return c }
+    func sized(_ p: CGFloat) -> NT { var c = self; c.size = p; return c }
     var font: Font { tabular ? StrandFont.sans(size, weight).monospacedDigit() : StrandFont.sans(size, weight) }
 }
 

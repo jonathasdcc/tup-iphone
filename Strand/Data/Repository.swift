@@ -744,7 +744,7 @@ final class Repository: ObservableObject {
     /// boundary is testable (23:59 → same day, 01:00 → previous day, 04:01 → new day). Presentation-only:
     /// used solely to pick which stored row is Today and to anchor the Today HR-trend window start; stored
     /// row keys are never rewritten.
-    static func logicalDay(_ now: Date, rolloverHour: Int = logicalDayRolloverHour) -> Date {
+    nonisolated static func logicalDay(_ now: Date, rolloverHour: Int = logicalDayRolloverHour) -> Date {
         now.addingTimeInterval(-Double(rolloverHour) * 3_600)
     }
 
@@ -1230,6 +1230,17 @@ final class Repository: ObservableObject {
         var parts: [String] = []
         for id in rawPhysiologyReadIds(store: store) {
             let fp = (try? await store.hrFingerprint(deviceId: id, from: from, to: to)) ?? (count: 0, maxTs: 0)
+            parts.append("\(id):\(fp.count):\(fp.maxTs)")
+        }
+        return parts.joined(separator: "|")
+    }
+
+    /// The same change detector over the strap's motion (Tup).
+    func gravityFingerprintUnion(from: Int, to: Int) async -> String {
+        guard let store = await ensureStore() else { return "" }
+        var parts: [String] = []
+        for id in rawPhysiologyReadIds(store: store) {
+            let fp = (try? await store.gravityFingerprint(deviceId: id, from: from, to: to)) ?? (count: 0, maxTs: 0)
             parts.append("\(id):\(fp.count):\(fp.maxTs)")
         }
         return parts.joined(separator: "|")

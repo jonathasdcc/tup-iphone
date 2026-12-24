@@ -38,6 +38,7 @@ enum TabRoute: Hashable {
     /// The pages behind the Recovery and Effort arcs, for the day Today has on screen.
     case recovery
     case effort
+    case trends(TrendsRoute)
 }
 
 extension View {
@@ -76,6 +77,7 @@ extension View {
             case .coupled: CoupledView()
             case .recovery: RecoveryHost()
             case .effort: EffortHost()
+            case .trends(let page): TrendsDetailPage(route: page)
             }
         }
     }

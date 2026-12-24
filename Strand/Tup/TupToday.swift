@@ -28,7 +28,7 @@ func dayLetter(_ day: Date) -> String {
 func weekEnding(_ day: Date) -> [Date] { (0...6).reversed().compactMap { Calendar.current.date(byAdding: .day, value: -$0, to: day) } }
 
 /// Today, Yesterday, or the short date.
-func dayName(_ day: Date, today: Date = Repository.logicalDay(Date())) -> String {
+@MainActor func dayName(_ day: Date, today: Date = Repository.logicalDay(Date())) -> String {
     let cal = Calendar.current
     switch cal.dateComponents([.day], from: cal.startOfDay(for: today), to: cal.startOfDay(for: day)).day ?? 0 {
     case 0: return T("today_day_today")
@@ -157,12 +157,7 @@ struct TodayTopBar<Trophy: View>: View {
 
     var body: some View {
         TopBarLayout {
-            Button(action: onOpenSettings) {
-                ZStack {
-                    Circle().fill(Palette.surfaceInset)
-                    if let avatar, let image = UIImage(data: avatar) { Image(uiImage: image).resizable().scaledToFill() } else { TIcon("Person", 20, Palette.textSecondary) }
-                }.frame(width: 34, height: 34).clipShape(Circle())
-            }.buttonStyle(.plain).accessibilityLabel(T("l10n_today_screen_profile_and_settings_9b3d12f2"))
+            TupAvatar(data: avatar, action: onOpenSettings)
             HStack(spacing: 0) {
                 arrow("KeyboardArrowLeft", T("tuup_previous_day"), canGoBack, onPrevious)
                 Button(action: onPickDay) {

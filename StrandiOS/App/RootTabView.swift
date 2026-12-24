@@ -75,7 +75,9 @@ struct RootTabView: View {
             return args.firstIndex(of: name).flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil }
         }
         if let name = value("--demo-tab"), let tab = TupTab.allCases.first(where: { "\($0)" == name }) { selectedTab = tab.rawValue }
-        let pages: [String: TabRoute] = ["recovery": .recovery, "effort": .effort, "health": .health, "stress": .stress]
+        let pages: [String: TabRoute] = ["recovery": .recovery, "effort": .effort, "health": .health, "stress": .stress, "strong": .trends(.strong), "still": .trends(.still),
+                                         "energy": .trends(.energy), "age": .trends(.bodyAge), "night": .trends(.nightHeart), "records": .trends(.records),
+                                         "helps": .trends(.helps), "chart": .trends(.figure(.hrv))]
         try? await Task.sleep(for: .seconds(6))
         if let page = value("--demo-push").flatMap({ pages[$0] }) { tabPaths[selectedTab].append(page) }
         guard let y = value("--demo-scroll").flatMap(Double.init) else { return }
@@ -105,7 +107,7 @@ struct RootTabView: View {
         VStack(spacing: 0) {
             TabView(selection: $selectedTab) {
                 tab(todayTabRoot, .today)
-                tab(TrendsView(), .trends)
+                tab(TupTrendsView(), .trends)
                 tab(SleepView(), .sleep)
                 tab(LiveView(), .live)
                 moreTab.tag(TupTab.settings.rawValue).toolbar(.hidden, for: .tabBar)
@@ -259,7 +261,7 @@ struct RootTabView: View {
                 // .trends is never presented as a pillar sheet on iPhone (it's a primary tab — the
                 // requestedDestination handler switches `selectedTab` instead), but the switch must stay
                 // exhaustive. Fall back to Trends inside the sheet host if it ever arrives here.
-                case .trends: TrendsView()
+                case .trends: TupTrendsView()
                 // .activeWorkout routes through the quick-action Live sheet (handled above); this keeps the
                 // switch exhaustive and falls back to Live if it ever reaches the pillar host.
                 case .activeWorkout: LiveView()
@@ -395,6 +397,7 @@ struct RootTabView: View {
                     MoreRow("Insights", "lightbulb.fill", .insights)
                     MoreRow("Explore", "square.grid.2x2.fill", .explore)
                     MoreRow("Compare", "rectangle.split.2x1.fill", .compare)
+                    MoreRow("Weekly review", "calendar", .review)
                 }
                 moreSection("Body") {
                     MoreRow("Workouts", "figure.run", .workouts)
@@ -521,7 +524,7 @@ struct RootTabView: View {
 /// per-screen chrome the old inline links applied lives at the single `navigationDestination(for:)`
 /// registration in `moreTab`.
 private enum MoreDestination: Hashable {
-    case insightsHub, intelligence, coach, insights, explore, compare
+    case insightsHub, intelligence, coach, insights, explore, compare, review
     case live, workouts, liftLog, health, labBook, stress, breathe, intervals, rhythm
     case fusedRecord, appleHealth, miBand, dataSources, backupSync, shortcutsExport, noopLimitations
     case alarms, automations, testCentre, siriShortcuts, powerSaving, settings
@@ -534,6 +537,7 @@ private enum MoreDestination: Hashable {
         case .insights:        InsightsView()
         case .explore:         MetricExplorerView()
         case .compare:         CompareView()
+        case .review:          TrendsView()
         case .live:            LiveView()
         case .workouts:        WorkoutsView()
         case .liftLog:         LiftLogView()

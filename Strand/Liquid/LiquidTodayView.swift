@@ -333,6 +333,11 @@ struct LiquidTodayView: View {
                 await repo.refresh()
                 await load()
             }
+            .onChange(of: pages.requestedDay, initial: true) { _, day in
+                guard let day else { return }
+                pages.requestedDay = nil
+                openDay(DayMapMath.days(day, Repository.logicalDayKey(Date())))
+            }
             .onChange(of: scrollToTopSignal) { _, _ in
                 withAnimation(.easeOut(duration: 0.35)) { proxy.scrollTo(Self.topAnchorID, anchor: .bottom) }
             }

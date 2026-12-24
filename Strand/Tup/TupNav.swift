@@ -105,6 +105,56 @@ struct TupBar: View {
     @Published var recovery = Recovery()
     @Published var effort = Effort()
     @Published var restByDay: [String: Double] = [:]
+    /// A day another tab asks Today to show; Today clears it.
+    @Published var requestedDay: String?
+}
+
+/// A tab's own page: avatar, title in the middle, and something on the right.
+struct TupTabPage<Trailing: View, Content: View>: View {
+    let title: String
+    let onRefresh: () async -> Void
+    @ViewBuilder let trailing: () -> Trailing
+    @ViewBuilder let content: () -> Content
+    @EnvironmentObject private var profile: ProfileStore
+    @Environment(\.tupOpen) private var open
+    @Environment(\.scrollToTopSignal) private var scrollToTop
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: TM.gap) {
+                    ZStack {
+                        Text(title).nt(NT.headline.sized(17)).lineLimit(1).frame(maxWidth: 230)
+                        HStack(spacing: 0) {
+                            TupAvatar(data: profile.avatarImageData) { open.tab(.settings) }
+                            Spacer(minLength: 0)
+                            trailing()
+                        }
+                    }.frame(minHeight: 44).id("top")
+                    content()
+                }
+                .padding(.horizontal, TM.screenPadding).padding(.top, 10).padding(.bottom, 28)
+            }
+            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            .refreshable { await onRefresh() }
+            .onChange(of: scrollToTop) { _, _ in withAnimation(.easeOut(duration: 0.35)) { proxy.scrollTo("top", anchor: .bottom) } }
+        }
+        .background { if BackgroundImageStore.shared.isActive { BackgroundImageBackdrop() } else { Palette.surfaceBase.ignoresSafeArea() } }
+        .toolbar(.hidden, for: .navigationBar)
+    }
+}
+
+/// The profile picture that leads to Settings.
+struct TupAvatar: View {
+    let data: Data?
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            ZStack {
+                Circle().fill(Palette.surfaceInset)
+                if let data, let image = UIImage(data: data) { Image(uiImage: image).resizable().scaledToFill() } else { TIcon("Person", 20, Palette.textSecondary) }
+            }.frame(width: 34, height: 34).clipShape(Circle())
+        }.buttonStyle(.plain).accessibilityLabel(T("l10n_today_screen_profile_and_settings_9b3d12f2"))
+    }
 }
 
 struct RecoveryHost: View {
