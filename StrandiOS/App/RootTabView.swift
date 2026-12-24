@@ -114,6 +114,26 @@ struct RootTabView: View {
     }
 
     @ObservedObject private var morning = MorningWatch.shared
+    @ObservedObject private var widgetTap = WidgetTap.shared
+
+    /// Each widget opens its own subject, as on Android.
+    private func openFromWidget(_ kind: TupWidgetKind) {
+        let to: (tab: TupTab, page: TabRoute?)
+        switch kind {
+        case .today, .day: to = (.today, nil)
+        case .recovery: to = (.today, .recovery)
+        case .effort: to = (.today, .effort)
+        case .stress: to = (.today, .stress)
+        case .sleep: to = (.sleep, nil)
+        case .heart: to = (.live, nil)
+        case .energy: to = (.trends, .trends(.energy))
+        case .steps: to = (.trends, .trends(.figure(.steps)))
+        case .week: to = (.trends, nil)
+        case .strap: to = (.settings, .settings(.strap))
+        }
+        selectedTab = to.tab.rawValue
+        tabPaths[to.tab.rawValue] = to.page.map { NavigationPath([$0]) } ?? NavigationPath()
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -141,6 +161,11 @@ struct RootTabView: View {
             NewAwards(free: selectedTab == TupTab.today.rawValue && tabPaths[TupTab.today.rawValue].isEmpty && !busy && morning.morning == nil) {
                 tabPaths[TupTab.today.rawValue].append(TabRoute.awards)
             }
+        }
+        .onChange(of: widgetTap.open, initial: true) { _, kind in
+            guard let kind else { return }
+            widgetTap.open = nil
+            openFromWidget(kind)
         }
         .tint(StrandPalette.accent)
         .onAppear {

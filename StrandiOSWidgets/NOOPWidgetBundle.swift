@@ -1,18 +1,16 @@
 import WidgetKit
 import SwiftUI
 
-/// The widget extension entry point. Bundles the glanceable widget, the live-HR Live Activity,
-/// the K10 Coach brief widget (stored morning brief on Lock Screen / Home Screen), the
-/// heart-rate trace widget (#1957), the stress curve widget (#2040), the Lift Log session
-/// Live Activity, and the strap-sync Live Activity.
+/// The widget extension entry point: the Tup widgets for the Home Screen, NOOP's scores for the Lock Screen,
+/// the coach's brief, and the Live Activities (live heart rate, a gym session, the strap's sync).
 @main
 struct NOOPWidgetBundle: WidgetBundle {
     var body: some Widget {
+        TupWidgetsOne().body
+        TupWidgetsTwo().body
         NOOPWidget()
-        NOOPLiveActivity()
         CoachBriefWidget()
-        HeartRateWidget()
-        StressWidget()
+        NOOPLiveActivity()
         LiftLiveActivity()
         SyncLiveActivity()
     }

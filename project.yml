@@ -416,6 +416,7 @@ targets:
           - "NOOPWidgets.entitlements"
       - path: StrandiOSShared
       - path: Strand/Resources/Fonts
+      - path: Strand/Resources/Tup.xcstrings
     info:
       path: StrandiOSWidgets/Info.plist
       properties:

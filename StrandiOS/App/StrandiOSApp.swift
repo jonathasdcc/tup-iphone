@@ -333,6 +333,8 @@ struct StrandiOSApp: App {
                 .onOpenURL { url in
                     if url.host == "import-health" {
                         model.handleHealthImportURL(url)
+                    } else if let kind = TupWidgetKind.of(url) {
+                        WidgetTap.shared.open = kind
                     }
                 }
                 .alert("Import Apple Health data?", isPresented: healthImportAlertPresented) {
@@ -609,6 +611,9 @@ enum DemoScreens {
         case "opening":  return AnyView(Opening {}.toolbar(.hidden))
         case "terms":    return AnyView(TermsGateView(onAccept: {}).toolbar(.hidden))
         case "whatsnew": return AnyView(WhatsNewView(onClose: {}).toolbar(.hidden))
+        case "widgets":  return AnyView(WidgetsDemo(page: 0).toolbar(.hidden))
+        case "widgets2": return AnyView(WidgetsDemo(page: 1).toolbar(.hidden))
+        case "widgets3": return AnyView(WidgetsDemo(page: 2).toolbar(.hidden))
         case "steps":    return AnyView(StepsDemo().toolbar(.hidden))
         case "devicescatalog": return AnyView(DeviceCardCatalog())
         case "fitnessage": return AnyView(FitnessAgeDemoScreen())

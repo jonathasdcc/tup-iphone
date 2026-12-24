@@ -117,6 +117,7 @@ extension WidgetSnapshot {
             stressDay: stress?.day ?? storedStress?.stressDay
         )
         saveAndReloadIfChanged(snap)
+        await TupWidgetFeed.publish(from: model)
     }
 
     /// Publish fields that come directly from the live BLE state without re-reading the Rest metric
@@ -142,6 +143,7 @@ extension WidgetSnapshot {
         snap.bonded = model.live.bonded
         snap.updated = now
         saveAndReloadIfChanged(snap, previous: previous)
+        await TupWidgetFeed.publish(from: model, every: 300)
     }
 
     /// Persist and ask WidgetKit for a new timeline only when a rendered field changed. The snapshot's
@@ -154,7 +156,8 @@ extension WidgetSnapshot {
         let previous = previous ?? load()
         if renderedContentChanged(from: previous, to: snap) {
             snap.save(previousSeries: previous?.hrSeries ?? [])
-            WidgetCenter.shared.reloadAllTimelines()
+            // Only the Lock Screen one draws this; the Tup widgets are asked by their own feed.
+            WidgetCenter.shared.reloadTimelines(ofKind: "NOOPWidget")
             // Android skips the update entirely when no widget is placed; WidgetKit offers no
             // synchronous way to know, so the reload still goes out and is instead recorded honestly.
             // Counting it as a reload would make a widget-removed export read exactly like a

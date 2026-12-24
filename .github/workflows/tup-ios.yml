@@ -153,7 +153,7 @@ jobs:
           for P in tools strap profile alarm alerts personal look data about advanced learn learnrecovery learnstages; do shot set-$P 15 --demo-tab settings --demo-push $P; done
           shot night 14 -theme.appearance night
           shot night-settings 14 --demo-tab settings -theme.appearance night
-          for S in workouts insights devices steps whatsnew terms welcome before bonded you history alerts; do shot $S 9 --demo-screen $S; done
+          for S in workouts insights devices steps widgets widgets2 widgets3 whatsnew terms welcome before bonded you history alerts; do shot $S 9 --demo-screen $S; done
           shot opening 1.5 --demo-screen opening
           shot connect 5 --demo-screen connect
           shot train 26 --demo-train --demo-tab train
