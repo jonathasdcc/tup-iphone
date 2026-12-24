@@ -505,24 +505,35 @@ func setsText(_ sets: [DoneSet], _ timed: Bool) -> String {
 /// The heart over the workout, with a mark under each set.
 private struct HeartLine: View {
     let f: Finished
+
+    /// Long workouts have thousands of readings, far more than there are points across the screen.
+    private static func points(_ heart: [HRSample], _ from: Int, _ span: Double) -> [(x: Double, bpm: Double)] {
+        let parts: [Int: [HRSample]] = Dictionary(grouping: heart) { Int(Double($0.ts - from) / span * 160) }
+        return parts.keys.sorted().map { k in
+            let beats = (parts[k] ?? []).map { Double($0.bpm) }
+            return (x: Double(k) / 160, bpm: beats.reduce(0, +) / Double(max(1, beats.count)))
+        }
+    }
+
     var body: some View {
         let from = f.workout.start
         let span = Double(max(1, f.workout.end - from))
-        // Long workouts have thousands of readings, far more than there are points across the screen.
-        let points = Dictionary(grouping: f.heart) { Int(Double($0.ts - from) / span * 160) }.sorted { $0.key < $1.key }
-            .map { (x: Double($0.key) / 160, bpm: Double($0.value.reduce(0) { $0 + $1.bpm }) / Double($0.value.count)) }
+        let points = Self.points(f.heart, from, span)
         Canvas { ctx, size in
             guard points.count > 1, let low = points.map(\.bpm).min(), let high = points.map(\.bpm).max() else { return }
             let range = max(10, high - low)
             var line = Path()
             for (i, p) in points.enumerated() {
-                let at = CGPoint(x: min(1, max(0, p.x)) * size.width, y: (size.height - 12) * (1 - (p.bpm - low) / range))
+                let y: Double = 1 - (p.bpm - low) / range
+                let at = CGPoint(x: min(1, max(0, p.x)) * size.width, y: (size.height - 12) * y)
                 if i == 0 { line.move(to: at) } else { line.addLine(to: at) }
             }
             ctx.stroke(line, with: .color(Palette.metricRose), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
             for s in f.workout.sets {
-                let a = Double(s.start - from) / span * size.width, b = Double(s.end - from) / span * size.width
-                ctx.stroke(straight(CGPoint(x: a, y: size.height - 3), CGPoint(x: max(b, a + 2), y: size.height - 3)), with: .color(TrainColors.main), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                let a: CGFloat = Double(s.start - from) / span * size.width
+                let b: CGFloat = max(Double(s.end - from) / span * size.width, a + 2)
+                let y: CGFloat = size.height - 3
+                ctx.stroke(straight(CGPoint(x: a, y: y), CGPoint(x: b, y: y)), with: .color(TrainColors.main), style: StrokeStyle(lineWidth: 4, lineCap: .round))
             }
         }.accessibilityHidden(true)
     }
