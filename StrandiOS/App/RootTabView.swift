@@ -305,7 +305,7 @@ struct RootTabView: View {
         NavigationStack {
             Group {
                 switch dest {
-                case .insightsHub: HelpsPage()
+                case .insightsHub: WhatHelpsPage()
                 case .labBook: LabBookView()
                 case .fusedRecord: FusedRecordHost()
                 case .rhythm: RhythmHost(onClose: { routedPillar = nil })
@@ -451,7 +451,7 @@ enum MoreDestination: Hashable {
 
     @ViewBuilder var destination: some View {
         switch self {
-        case .insightsHub:     HelpsPage()
+        case .insightsHub:     WhatHelpsPage()
         case .intelligence:    ForecastPage()
         case .coach:           CoachView()
         case .insights:        DiaryPage()

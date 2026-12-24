@@ -101,7 +101,7 @@ extension View {
             case .settings(let page): SettingsPageView(page: page)
             case .learn(let page): LearnPage(page: page)
             case .forecast: ForecastPage()
-            case .helps: HelpsPage()
+            case .helps: WhatHelpsPage()
             case .diary: DiaryPage()
             case .saving: PowerSavingPage()
             case .insight(let part): InsightsView(part: part)

@@ -74,7 +74,7 @@ enum HelpOutcome: CaseIterable {
     func format(_ v: Double) -> String { "\(whole(v))" + (isPercent ? "%" : self == .hrv ? " ms" : " bpm") }
 }
 
-struct HelpsPage: View {
+struct WhatHelpsPage: View {
     @EnvironmentObject private var repo: Repository
     @Environment(\.tupOpen) private var open
     @StateObject private var catalog = JournalCatalogStore()
