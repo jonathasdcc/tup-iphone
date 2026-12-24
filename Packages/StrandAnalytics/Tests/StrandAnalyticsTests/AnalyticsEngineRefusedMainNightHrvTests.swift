@@ -67,10 +67,10 @@ final class AnalyticsEngineRefusedMainNightHrvTests: XCTestCase {
                        "not refused, only unmeasured: #1884's fill-in from the nap is unchanged")
     }
 
-    func testACleanMainNightIsPooledWithTheNapAsBefore() {
+    func testACleanMainNightStandsAloneWithoutTheNap() {
         let res = analyze(nightRR: cleanRR(nightStart, nightEnd, swing: 20))
-        // In-bed-weighted: (40 * 600 min + 60 * 40 min) / 640 min.
-        XCTAssertEqual(res.daily.avgHrv ?? -1, 41.25, accuracy: 1e-9)
+        // Tup: the day HRV is the main night alone; the nap does not dilute it (same as Android).
+        XCTAssertEqual(res.daily.avgHrv ?? -1, 40.0, accuracy: 1e-9)
     }
 
     /// The helper is the gate: whatever it says, `sessionAvgHRV` does, on the same beats.
