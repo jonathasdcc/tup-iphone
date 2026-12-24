@@ -83,8 +83,9 @@ import WhoopStore
 
     private func facts(_ repo: Repository, _ profile: ProfileStore) async -> Awards.Facts {
         let today = Repository.logicalDayKey(Date())
-        let merged = repo.days.filter { $0.day <= today }
-        let own = repo.vitalRows.filter { $0.source == .noopComputed && $0.metric.day <= today }.map(\.metric)
+        let start = await BeforeTheApp.start(repo)
+        let merged = repo.days.filter { $0.day <= today && start?.hides($0.day) != true }
+        let own = repo.vitalRows.filter { $0.source == .noopComputed && $0.metric.day <= today && start?.hides($0.metric.day) != true }.map(\.metric)
         let need = await series(repo, "sleep_need_min")
         let estimated = await series(repo, "steps_est")
         let sessions = await repo.allSleepSessions()

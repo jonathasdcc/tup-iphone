@@ -121,6 +121,7 @@
             {"off": 22, "len": 1, "dtype": "u8", "name": "rr_count", "cat": "rr"},
             {"off": 33, "len": 2, "dtype": "u16", "name": "ppg_green", "cat": "ppg", "note": "green LED ADC (raw)"},
             {"off": 35, "len": 2, "dtype": "u16", "name": "ppg_red_ir", "cat": "ppg", "note": "red/IR LED ADC (raw)"},
+            {"off": 36, "len": 4, "dtype": "f32", "name": "dynamic_acceleration", "cat": "accel", "note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"},
             {"off": 40, "len": 4, "dtype": "f32", "name": "gravity_x", "cat": "accel", "note": "g"},
             {"off": 44, "len": 4, "dtype": "f32", "name": "gravity_y", "cat": "accel", "note": "g"},
             {"off": 48, "len": 4, "dtype": "f32", "name": "gravity_z", "cat": "accel", "note": "g"},

@@ -134,7 +134,9 @@ final class ProfileStore: ObservableObject {
         stepsCalibrationSampleDays = d.object(forKey: K.stepsSampleDays) as? Int ?? 0
         stepsCalibrationConfidence = d.object(forKey: K.stepsConfidence) as? Double ?? 0
         stepsCalibrationManual = d.object(forKey: K.stepsManualFlag) as? Bool ?? false
-        stepsManualCoefficient = max(0, d.object(forKey: K.stepsManualCoeff) as? Double ?? 0)
+        // A figure outside the scale belongs to the old motion-volume estimate, not to the strap's own count.
+        let byHand = d.object(forKey: K.stepsManualCoeff) as? Double ?? 0
+        stepsManualCoefficient = WristSteps.manualScale.contains(byHand) ? byHand : 0
         stepsHasBankedMotion = d.object(forKey: K.stepsHasMotion) as? Bool ?? false
         avatarImageData = d.data(forKey: K.avatar)
     }
@@ -157,6 +159,12 @@ final class ProfileStore: ObservableObject {
 
     /// Remove the profile photo (reverts the header / Settings to the default icon).
     func clearAvatar() { avatarImageData = nil }
+
+    /// What the strap's own step count is multiplied by.
+    var stepsScale: Double {
+        if stepsManualCoefficient > 0 { return stepsManualCoefficient }
+        return WristSteps.manualScale.contains(stepsCalibrationCoefficient) ? stepsCalibrationCoefficient : 1
+    }
 
     /// The manual override to feed into `StepsEstimateEngine.calibrate(_:manualOverride:)`:
     /// nil when 0 (auto-fit), the positive value otherwise.

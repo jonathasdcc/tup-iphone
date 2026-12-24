@@ -22,12 +22,12 @@ struct WhatsNewView: View {
                 // alignment + sectionGap spacing) builds the off-screen release cards on demand instead
                 // of constructing the entire history up-front each time the sheet opens.
                 LazyVStack(alignment: .leading, spacing: NoopMetrics.sectionGap) {
-                    expectationsCard
                     ForEach(Array(AppChangelog.releases.enumerated()), id: \.element.id) { index, release in
                         // The newest release is the headline — give it the brand-green wash; the
                         // rest stay frosted-neutral so the latest stands out at a glance.
                         releaseCard(release, isLatest: index == 0)
                     }
+                    expectationsCard
                 }
                 .padding(20)
             }
@@ -59,7 +59,7 @@ struct WhatsNewView: View {
                 Text("WHAT'S NEW").font(StrandFont.overline)
                     .tracking(StrandFont.overlineTracking)
                     .foregroundStyle(StrandPalette.textTertiary)
-                Text("NOOP \(AppChangelog.currentVersion)")
+                Text(verbatim: "Tup \(AppChangelog.currentVersion)")
                     .font(StrandFont.rounded(26, weight: .bold))
                     .foregroundStyle(StrandPalette.textPrimary)
                 Text("Release notes").font(StrandFont.caption)

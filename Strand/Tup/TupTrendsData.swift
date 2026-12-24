@@ -367,10 +367,15 @@ enum TrendsMath {
             return heart.filter { $0.ts >= a && $0.ts < b }
         }
 
+        // The strap can hold days from before the app; they are not this person's record here.
+        let first = await BeforeTheApp.start(repo)
+        func hidden(_ d: String) -> Bool { first?.hides(d) == true }
         var strong: [(day: String, value: DayMetrics.Strong?)] = []
         for back in (0...27).reversed() {
             let d = DayKey.shift(today, -back)
-            if back < 7 {
+            if hidden(d) {
+                strong.append((d, nil))
+            } else if back < 7 {
                 let h = heartOf(d)
                 strong.append((d, h.isEmpty ? nil : DayMetrics.strong(h, zones: zones)))
             } else {
@@ -385,7 +390,7 @@ enum TrendsMath {
         let still = await Task.detached(priority: .utility) { DayMetrics.still(gravity: moved, heart: todayHeart, asleep: asleep, dayStart: start, end: end) }.value
         var stillWeek: [(day: String, value: Int?)] = []
         for d in week {
-            if d == today { stillWeek.append((d, still?.still)) } else {
+            if d == today { stillWeek.append((d, still?.still)) } else if hidden(d) { stillWeek.append((d, nil)) } else {
                 let past = await pastStill(repo, d, dayStartSec(d), endOf(d), asleep, heartOf(d))
                 stillWeek.append((d, past))
             }
@@ -416,7 +421,8 @@ enum TrendsMath {
             return TrendsMinutes(
                 strong: strongDone, still: still, stillWeek: stillDone, night: nights.last?.value,
                 nights: nights.map { n in (n.day, n.value.map { NightPoint(day: n.day, dropPct: $0.dropPct, lowMinute: minuteOf($0.lowSec)) }) },
-                energy: TrendsMath.energyWeek(today: today, now: now, days: days, rest: rest, sessions: sessions, heart: heart, maxHr: zones.maxHR),
+                energy: TrendsMath.energyWeek(today: today, now: now, days: days, rest: rest, sessions: sessions, heart: heart, maxHr: zones.maxHR)
+                    .map { ($0.day, first?.hides($0.day) == true ? nil : $0.value) },
                 bodyAge: body)
         }.value
         if let b = out.bodyAge { await save(repo, today, [(Self.bodyAgeKey, b.result.body)]) }

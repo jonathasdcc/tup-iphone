@@ -61,6 +61,13 @@ final class Whoop4HistoricalV24HardwareTests: XCTestCase {
         XCTAssertEqual(mag, 1.0, accuracy: 0.1)              // |g| ≈ 1 g confirms the accel mapping
     }
 
+    func testRealWhoop4CarriesItsMotionMagnitude() {
+        let out = parseFrame(bytes(realV24Hex))
+        XCTAssertEqual(out.parsed["dynamic_acceleration"]?.doubleValue ?? .nan, 0.013276, accuracy: 1e-6)
+        let st = extractHistoricalStreams([out], deviceClockRef: 0, wallClockRef: 0)
+        XCTAssertEqual(st.gravity.first?.dynAccel ?? .nan, 0.013276, accuracy: 1e-6)
+    }
+
     func testRealWhoop4FeedsHistoricalStreams() {
         let out = parseFrame(bytes(realV24Hex))
         let st = extractHistoricalStreams([out], deviceClockRef: 0, wallClockRef: 0)

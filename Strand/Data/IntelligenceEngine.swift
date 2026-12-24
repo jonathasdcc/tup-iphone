@@ -70,7 +70,7 @@ final class IntelligenceEngine: ObservableObject {
     private var dayScanCache: [String: (key: String, scan: DayScan)] = [:]
     /// UserDefaults key holding the persisted `stepsMotionCache` payload. Versioned in the key as well as
     /// in the payload header so a format change cannot even be read, let alone half-parsed.
-    private static let stepsMotionCacheDefaultsKey = "analyzeRecent.stepsMotionCache.v1"
+    private static let stepsMotionCacheDefaultsKey = "analyzeRecent.wristStepsCache.v1"
     /// Whether this process has already seeded `stepsMotionCache` from `stepsMotionCacheDefaultsKey`. The
     /// read happens once per process, not once per pass: after the first pass the in-memory cache is at
     /// least as fresh as the payload, so re-reading it could only ever put back what we just pruned.
@@ -2467,6 +2467,16 @@ final class IntelligenceEngine: ObservableObject {
             }
         }
 
+        // The strap may still hold days from before the app was installed. They are not this person's record here.
+        let beforeTheApp = await BeforeTheApp.start(store, offsetSec: tzOffset)
+        if let start = beforeTheApp {
+            dailies.removeAll { start.hides($0.day) }
+            restPoints.removeAll { start.hides($0.day) }
+            out.removeAll { start.hides($0.day) }
+            cachedSleep.removeAll { $0.endTs < start.midnight }
+            try? await store.clearComputed(before: start.day, midnight: start.midnight)
+        }
+
         // Apply the exact snapshot only after current-score traces and derived series were produced from the
         // current inputs. A legacy snapshot must not masquerade as a value recalculated against today's
         // baselines; it only protects persisted R-R-derived cells from a destructive nil overwrite.
@@ -2641,20 +2651,9 @@ final class IntelligenceEngine: ObservableObject {
         }
 
         markPostLoopPhase("weekly")
-        // ── Steps ESTIMATE (WHOOP 4.0) , DAILY, keyed to each strap-only day ────────────────────────
-        // A WHOOP 4.0 sends no step count over BLE, so for days the phone DIDN'T also count steps we
-        // estimate them: calibrate the strap's daily MOTION VOLUME against the phone's real step count
-        // on the days both exist, then apply that personal coefficient to the strap-only days. Engine =
-        // StepsEstimateEngine (StrandAnalytics), fully unit-tested; this block is pure orchestration ,
-        // gather points, fit, store under the same "-noop" source, mirror to ProfileStore for the UI.
-        //
-        // Idempotent: re-upserts the same (computedId, day, "steps_est") rows. Inert until there's a
-        // calibration , a single-source / no-phone user sees no estimate until they set a manual `k`.
-        //
-        // Calibration window: a generous 60 days (not just the 7 the weekly engines use) so enough
-        // both-have days accumulate to fit. Reference steps = the apple-health daily `steps` value
-        // (the same source the dashboard's `steps` metric reads, Repository.swift). Motion = the
-        // [localMidnight, +24h) gravity volume, the same calendar-day window the daily totals use.
+        // ── Steps (WHOOP 4.0), daily ────────────────────────────────────────────────────────────────
+        // The strap sends no step count, so `WristSteps` works one out from its stored motion. A real phone
+        // count, when there is one, still wins for its day, and fine-tunes the strap's scale for the others.
         let stepsCalDays = 60
         let calOldest = AnalyticsEngine.dayString(
             nowLocalMidnight - (stepsCalDays - 1) * 86_400, offsetSec: tzOffset)
@@ -2691,8 +2690,8 @@ final class IntelligenceEngine: ObservableObject {
             }
         }
         let inStepsMotionCache = stepsMotionCache
-        let (refStepsByDay, motionByDay, updatedStepsMotionCache, stepsMotionLogLine):
-            ([String: Double], [String: Double], [String: (key: String, motion: Double)], String) =
+        let (refStepsByDay, motionByDay, updatedStepsMotionCache, stepsMotionLogLine, strapHasMotion):
+            ([String: Double], [String: Double], [String: (key: String, motion: Double)], String, Bool) =
             await Task.detached(priority: .utility) {
             // Phone reference steps per day, from the apple-health daily rows (steps > 0 only).
             // #693: read `appleDaily`, NOT `dailyMetrics`. Apple-Health import writes the phone step count into
@@ -2715,6 +2714,7 @@ final class IntelligenceEngine: ObservableObject {
             var motionReused = 0
             var motionFolded = 0
             var motionWindow: Set<String> = []
+            var strapHasMotion = false
             for off in 0..<stepsCalDays {
                 let dayMid = Self.midnightLocal(nowLocalMidnight - off * 86_400, offsetSec: tzOffset)
                 let dayEnd = dayMid + 86_400 - 1
@@ -2728,6 +2728,7 @@ final class IntelligenceEngine: ObservableObject {
                 // has since gained gravity. On a nil fingerprint the cache is bypassed in both directions:
                 // fold fresh, and store nothing under a key that does not describe anything.
                 let fp = try? await store.gravityFingerprint(deviceId: owner, from: dayMid, to: dayEnd)
+                if let fp, fp.count > 0 { strapHasMotion = true }
                 let key = fp.map { StepsMotionCache.cacheKey(owner: owner, gravityCount: $0.count,
                                                              gravityMaxTs: $0.maxTs) }
                 let m: Double
@@ -2741,7 +2742,7 @@ final class IntelligenceEngine: ObservableObject {
                     // stale zero feeding the step estimate for the life of the process.
                     let gravRead = try? await store.gravitySamples(deviceId: owner, from: dayMid, to: dayEnd,
                                                                    limit: 200_000)
-                    m = StepsEstimateEngine.dayMotionIntensity(gravRead ?? [])
+                    m = WristSteps.estimate(gravRead ?? []) ?? 0
                     motionFolded += 1
                     // A ZERO fold from a read that SUCCEEDED is cached. Storing only the days that moved
                     // would leave every unworn gap re-reading its whole stream on every pass to rediscover
@@ -2757,7 +2758,7 @@ final class IntelligenceEngine: ObservableObject {
             motionCacheLocal = motionCacheLocal.filter { motionWindow.contains($0.key) }
             let motionLog = StepsMotionCache.logLine(reused: motionReused, folded: motionFolded,
                                                      size: motionCacheLocal.count)
-            return (refSteps, motion, motionCacheLocal, motionLog)
+            return (refSteps, motion, motionCacheLocal, motionLog, strapHasMotion)
         }.value
         stepsMotionCache = updatedStepsMotionCache
         // Write the pruned cache back, only when it moved. `serialize` renders sorted, so a pass that reused
@@ -2782,43 +2783,25 @@ final class IntelligenceEngine: ObservableObject {
         // will move the estimate or the fit). A step estimate is `motion * coefficient`, so with the
         // motion half missing the caption that names only the phone half is a lie — it sent a field
         // reporter to enter Apple Health steps by hand expecting calibration to start, which it cannot.
-        profile.stepsHasBankedMotion = !motionByDay.isEmpty
+        profile.stepsHasBankedMotion = strapHasMotion
         // Build calibration points only for days with BOTH a motion volume and a real phone step count.
         let calPoints = motionByDay.compactMap { (day, motion) -> StepsEstimateEngine.CalibrationPoint? in
             guard let s = refStepsByDay[day] else { return nil }
             return StepsEstimateEngine.CalibrationPoint(motion: motion, steps: s)
         }
-        if let cal = StepsEstimateEngine.calibrate(calPoints, manualOverride: profile.stepsManualOverride) {
-            // Estimate + upsert for each recent scored day that has motion but NO real phone step count.
-            // (Days the phone DID count keep their real value , surfaced directly by the Today tile, not
-            // overwritten by an estimate.) This runs AFTER any timestamp-heal upstream, so the motion it
-            // reads is the healed-day motion, never pre-heal.
-            var estPts: [MetricPoint] = []
-            for dm in dailies where refStepsByDay[dm.day] == nil {
-                guard let motion = motionByDay[dm.day],
-                      let est = StepsEstimateEngine.estimate(motion: motion, calibration: cal) else { continue }
-                estPts.append(MetricPoint(day: dm.day, key: "steps_est", value: Double(est)))
-            }
-            if !estPts.isEmpty { _ = try? await store.upsertMetricSeries(estPts, deviceId: computedId) }
-            // Mirror the fit into ProfileStore so the Settings/Steps screen can show + adjust it.
-            profile.stepsCalibrationCoefficient = cal.coefficient
-            profile.stepsCalibrationSampleDays = cal.sampleDays
-            profile.stepsCalibrationConfidence = cal.confidence
-            profile.stepsCalibrationManual = cal.manual
-        } else {
-            // Not yet calibrated (too few overlapping phone-counted days, no manual override). Classify the
-            // STATE (#589) and persist the PROGRESS so the Today tile/Settings can say how many more days are
-            // needed rather than going silently blank. `status` uses the SAME usable-day filter the fit does.
-            // Coefficient stays 0 (the "not calibrated" gate the UI already keys off); sampleDays carries the
-            // usable-day count so the message can compute "need N more".
-            let stepsStatus = StepsEstimateEngine.status(calPoints, manualOverride: profile.stepsManualOverride)
-            if case let .needsMoreDays(have, _) = stepsStatus {
-                profile.stepsCalibrationCoefficient = 0
-                profile.stepsCalibrationSampleDays = have
-                profile.stepsCalibrationConfidence = 0
-                profile.stepsCalibrationManual = false
-            }
+        // The strap's own count stands by itself. Days the phone also counted only fine-tune its scale.
+        let stepsCal = WristSteps.scale(calPoints, manual: profile.stepsManualOverride)
+        var estPts: [MetricPoint] = []
+        for (day, steps) in motionByDay where refStepsByDay[day] == nil && beforeTheApp?.hides(day) != true {
+            guard let est = StepsEstimateEngine.estimate(motion: steps, calibration: stepsCal) else { continue }
+            estPts.append(MetricPoint(day: day, key: "steps_est", value: Double(est)))
         }
+        if !estPts.isEmpty { _ = try? await store.upsertMetricSeries(estPts, deviceId: computedId) }
+        // Mirror the scale into ProfileStore so the Steps screen can show and adjust it.
+        profile.stepsCalibrationCoefficient = stepsCal.coefficient
+        profile.stepsCalibrationSampleDays = stepsCal.sampleDays
+        profile.stepsCalibrationConfidence = stepsCal.confidence
+        profile.stepsCalibrationManual = stepsCal.manual
 
         // Steps test mode: emit the WHOOP-4 motion-volume calibration trace (per-day points + the fitted /
         // manual / withheld calibration state) and a per-day estimate line, tagged `.steps`. Only when the
@@ -2830,13 +2813,10 @@ final class IntelligenceEngine: ObservableObject {
                                                              manualOverride: profile.stepsManualOverride) {
                 diagnosticSink?(line, .steps)
             }
-            if let cal = StepsEstimateEngine.calibrate(calPoints, manualOverride: profile.stepsManualOverride) {
-                for dm in dailies where refStepsByDay[dm.day] == nil {
-                    guard let motion = motionByDay[dm.day],
-                          let est = StepsEstimateEngine.estimate(motion: motion, calibration: cal) else { continue }
-                    diagnosticSink?("stepsEst day=\(dm.day) steps=\(est) "
-                        + "motion=\((motion * 100).rounded() / 100) (motion-volume estimate)", .steps)
-                }
+            for dm in dailies where refStepsByDay[dm.day] == nil {
+                guard let motion = motionByDay[dm.day],
+                      let est = StepsEstimateEngine.estimate(motion: motion, calibration: stepsCal) else { continue }
+                diagnosticSink?("stepsEst day=\(dm.day) steps=\(est) strap=\(Int(motion.rounded())) scale=\(stepsCal.coefficient)", .steps)
             }
         }
 

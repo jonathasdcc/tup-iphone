@@ -606,6 +606,32 @@ extension WhoopStore {
         }
     }
 
+    // MARK: - The days before the app was installed
+
+    /// The days before `day` that somebody imported on purpose.
+    public func importedDays(before day: String) async throws -> Set<String> {
+        try syncRead { db in
+            try Set(String.fetchAll(db, sql: "SELECT DISTINCT day FROM dailyMetric WHERE day < ? AND deviceId NOT LIKE '%-noop'",
+                                    arguments: [day]))
+        }
+    }
+
+    /// Drop what we worked out for the days before `day`; the strap's own recordings stay. Never an imported day,
+    /// a night the person corrected, or the weekly ages, which are filed under the Saturday before.
+    public func clearComputed(before day: String, midnight: Int) async throws {
+        try syncWrite { db in
+            let imported = "SELECT day FROM dailyMetric WHERE deviceId NOT LIKE '%-noop'"
+            try db.execute(sql: """
+                DELETE FROM metricSeries WHERE day < ? AND deviceId LIKE '%-noop'
+                AND key NOT IN ('fitness_age', 'vo2max_est', 'vitality', 'body_age') AND day NOT IN (\(imported))
+                """, arguments: [day])
+            try db.execute(sql: "DELETE FROM dailyMetric WHERE day < ? AND deviceId LIKE '%-noop' AND day NOT IN (\(imported))",
+                           arguments: [day])
+            try db.execute(sql: "DELETE FROM sleepSession WHERE endTs < ? AND deviceId LIKE '%-noop' AND userEdited = 0",
+                           arguments: [midnight])
+        }
+    }
+
     /// #1853: FILL-ONLY write of `skinTempC` for nights the backfill re-derived an absolute for.
     /// Updates ONLY the `skinTempC` column of an existing row, and ONLY when that column is currently
     /// NULL — never an upsert of a rebuilt row, never overwriting a measured value. A single-column

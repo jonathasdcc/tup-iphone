@@ -3337,7 +3337,9 @@ final class Repository: ObservableObject {
     func autoDetectCandidate(daysBack: Int = 2) async -> DetectedWorkout? {
         guard PuffinExperiment.autoDetectWorkoutsEnabled else { return nil }
         let now = Int(Date().timeIntervalSince1970)
-        let from = now - daysBack * 86_400
+        // Never a workout from before the app was installed, which the strap may still hold.
+        let installed = await BeforeTheApp.start(self)?.midnight ?? 0
+        let from = max(now - daysBack * 86_400, installed)
         let samples = await hrSamples(from: from, to: now, limit: 200_000)
         guard samples.count >= 2 else { return nil }
         let hr = samples.map { (ts: $0.ts, bpm: $0.bpm) }

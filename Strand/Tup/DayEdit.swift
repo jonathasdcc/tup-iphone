@@ -8,7 +8,7 @@ import WhoopStore
 // Twin of the Android DayEdit.kt.
 
 /// The sheet an activity or a nap of the day opens in: as tall as what it holds, up to the whole screen.
-struct DaySheet<Content: View>: View {
+struct DayPanel<Content: View>: View {
     @ViewBuilder let content: () -> Content
     @State private var height: CGFloat = 480
     var body: some View {
@@ -110,7 +110,7 @@ struct NapSheet: View {
     }
 
     var body: some View {
-        DaySheet {
+        DayPanel {
             if editing { NapEditor(nap: shown, onBack: { editing = false }, onSaved: { shown = $0; editing = false }, onRemove: remove) }
             else { VStack(alignment: .leading, spacing: 14) { NapBody(nap: shown, onEdit: { editing = true }, onRemove: remove) }.id("\(shown.startTs)-\(shown.endTs)") }
         }
@@ -205,7 +205,7 @@ struct ActivitySheet: View {
     }
 
     var body: some View {
-        DaySheet {
+        DayPanel {
             if editing { ActivityEditor(row: shown, onBack: { editing = false }, onSaved: { shown = $0; editing = false }, onRemoved: { dismiss() }) }
             else { WorkoutDetailView(row: shown, onEdit: { editing = true }).id("\(shown.startTs)-\(shown.endTs)-\(shown.sport)") }
         }
@@ -409,8 +409,11 @@ struct HeartStretch: View {
 
     init(heart: [HRSample], from: Int, to: Int, start: Int, end: Int, color: Color, onPull: ((Bool, Int) -> Void)? = nil) {
         // One point a half minute: a second each is noise at this size.
-        points = Dictionary(grouping: heart) { $0.ts / 30 }.sorted { $0.key < $1.key }
-            .map { k, v in (t: k * 30 + 15, b: Double(v.map(\.bpm).reduce(0, +)) / Double(v.count)) }
+        let halves: [Int: [HRSample]] = Dictionary(grouping: heart) { $0.ts / 30 }
+        points = halves.keys.sorted().map { k in
+            let beats = (halves[k] ?? []).map(\.bpm)
+            return (t: k * 30 + 15, b: Double(beats.reduce(0, +)) / Double(max(beats.count, 1)))
+        }
         self.from = from; self.to = to; self.start = start; self.end = end; self.color = color; self.onPull = onPull
     }
 

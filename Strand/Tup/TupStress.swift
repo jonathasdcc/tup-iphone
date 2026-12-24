@@ -47,11 +47,14 @@ private struct Words: View {
     static func keep(_ repo: Repository, personal: Bool) async {
         let cal = Calendar.current, now = Date()
         var rows: [MetricPoint] = []
+        let start = await BeforeTheApp.start(repo)
         for back in 0...daysBack {
             guard !Task.isCancelled, let day = cal.date(byAdding: .day, value: -back, to: cal.startOfDay(for: now)), let next = cal.date(byAdding: .day, value: 1, to: day) else { break }
             let end = min(now, next.addingTimeInterval(-1))
             guard let mark = await repo.hrFingerprint(from: Int(day.timeIntervalSince1970), to: Int(end.timeIntervalSince1970)), mark.count > 0 else { continue }
-            let name = Repository.localDayKey(day), id = "\(personal)|\(name)", stamp = "\(mark.count)|\(mark.maxTs)"
+            let name = Repository.localDayKey(day)
+            if start?.hides(name) == true { continue }
+            let id = "\(personal)|\(name)", stamp = "\(mark.count)|\(mark.maxTs)"
             if seen[id] == stamp { continue }
             guard let curve = await StressDayCurve.today(repo: repo, now: end, personalBaseline: personal) else { continue }
             if let mean = TupRules.stressMean(curve.result.timeline.map(\.level)) { rows.append(MetricPoint(day: name, key: key, value: mean)) }

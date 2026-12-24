@@ -399,6 +399,8 @@ func registerPostHooks() {
                 }
             case "f32":
                 guard let d = f32(frame, fld.off, limit) else { continue }
+                // The motion magnitude's place in a 4.0 record is inferred, so a value no wrist can make is not one.
+                if fld.name == "dynamic_acceleration", !(0...8).contains(d) { continue }
                 value = .double(d)  // NO rounding — float32->Double is exact.
             default:
                 continue
@@ -431,7 +433,7 @@ func registerPostHooks() {
             let hr = fb.parsed["heart_rate"]?.intValue ?? 0
             if !((0.8...1.2).contains(mag) && (25...230).contains(hr)) {
                 for k in ["heart_rate", "rr_count", "rr_intervals",
-                          "gravity_x", "gravity_y", "gravity_z", "unix", "subseconds"] {
+                          "gravity_x", "gravity_y", "gravity_z", "dynamic_acceleration", "unix", "subseconds"] {
                     fb.parsed.removeValue(forKey: k)
                 }
                 fb.region(7, length, "HISTORICAL_DATA v\(version) (unmapped; v24 layout rejected)", "unknown")

@@ -16,6 +16,10 @@ on:
         description: Only open the app in a simulator and take screenshots
         type: boolean
         default: false
+      only:
+        description: Take only these screenshots (shell patterns with | between them)
+        type: string
+        default: '*'
 
 concurrency:
   group: tup-ios-${{ github.ref }}-${{ inputs.shots }}
@@ -33,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [WhoopStore, StrandAnalytics, TupTrain]
+        package: [WhoopProtocol, WhoopStore, StrandAnalytics, TupTrain]
     steps:
       - name: Tools
         run: apt-get update -qq && apt-get install -yqq curl unzip
@@ -104,6 +108,8 @@ jobs:
               || { grep -E "error:|BUILD FAILED" build.log | sort -u | head -100; exit 1; }
           done
       - name: Screenshots
+        env:
+          ONLY: ${{ inputs.only }}
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys
@@ -128,9 +134,11 @@ jobs:
           xcrun simctl install "$UDID" "$P/Debug-iphonesimulator/Tup.app"
           xcrun simctl launch "$UDID" $ID "${LANG_ARGS[@]}" --demo-seed
           sleep 45
+          shopt -s extglob
           # name, seconds to wait, arguments
           shot() {
             local N=$1 W=$2; shift 2
+            [[ "$N" == @($ONLY) ]] || return 0
             xcrun simctl launch --terminate-running-process "$UDID" $ID "${LANG_ARGS[@]}" --demo-seed "$@" > /dev/null
             sleep "$W"; xcrun simctl io "$UDID" screenshot "shots/$N.png"; alive "$N" | tee -a shots/result.txt
           }
@@ -145,7 +153,9 @@ jobs:
           for P in tools strap profile alarm alerts personal look data about advanced learn learnrecovery learnstages; do shot set-$P 15 --demo-tab settings --demo-push $P; done
           shot night 14 -theme.appearance night
           shot night-settings 14 --demo-tab settings -theme.appearance night
-          for S in workouts insights devices; do shot $S 9 --demo-screen $S; done
+          for S in workouts insights devices steps whatsnew terms welcome before bonded you history alerts; do shot $S 9 --demo-screen $S; done
+          shot opening 1.5 --demo-screen opening
+          shot connect 5 --demo-screen connect
           shot train 26 --demo-train --demo-tab train
           shot train2 30 --demo-train --demo-tab train --demo-scroll 620
           for P in gymlist gymmake gymladders gymmuscles gymdays gymset; do shot $P 30 --demo-train --demo-tab train --demo-push $P; done

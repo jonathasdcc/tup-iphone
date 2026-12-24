@@ -4060,6 +4060,15 @@
 "note": "red/IR LED ADC (raw)"
 },
 {
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
+},
+{
 "off": 40,
 "len": 4,
 "name": "gravity_x",
@@ -4220,6 +4229,7 @@
 "rr_count": 1,
 "ppg_green": 1500,
 "ppg_red_ir": 30000,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -4339,6 +4349,15 @@
 "value": 30001,
 "raw": "3175",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -4501,6 +4520,7 @@
 "rr_count": 1,
 "ppg_green": 1501,
 "ppg_red_ir": 30001,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -4620,6 +4640,15 @@
 "value": 30002,
 "raw": "3275",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -4782,6 +4811,7 @@
 "rr_count": 1,
 "ppg_green": 1502,
 "ppg_red_ir": 30002,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -4901,6 +4931,15 @@
 "value": 30003,
 "raw": "3375",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -5063,6 +5102,7 @@
 "rr_count": 1,
 "ppg_green": 1503,
 "ppg_red_ir": 30003,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -5182,6 +5222,15 @@
 "value": 30004,
 "raw": "3475",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -5344,6 +5393,7 @@
 "rr_count": 1,
 "ppg_green": 1504,
 "ppg_red_ir": 30004,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -5463,6 +5513,15 @@
 "value": 30005,
 "raw": "3575",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -5625,6 +5684,7 @@
 "rr_count": 1,
 "ppg_green": 1505,
 "ppg_red_ir": 30005,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -5744,6 +5804,15 @@
 "value": 30006,
 "raw": "3675",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -5906,6 +5975,7 @@
 "rr_count": 1,
 "ppg_green": 1506,
 "ppg_red_ir": 30006,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -6025,6 +6095,15 @@
 "value": 30007,
 "raw": "3775",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -6187,6 +6266,7 @@
 "rr_count": 1,
 "ppg_green": 1507,
 "ppg_red_ir": 30007,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -6306,6 +6386,15 @@
 "value": 30008,
 "raw": "3875",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -6468,6 +6557,7 @@
 "rr_count": 1,
 "ppg_green": 1508,
 "ppg_red_ir": 30008,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -6587,6 +6677,15 @@
 "value": 30009,
 "raw": "3975",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -6749,6 +6848,7 @@
 "rr_count": 1,
 "ppg_green": 1509,
 "ppg_red_ir": 30009,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -6868,6 +6968,15 @@
 "value": 30010,
 "raw": "3a75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -7030,6 +7139,7 @@
 "rr_count": 1,
 "ppg_green": 1510,
 "ppg_red_ir": 30010,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -7149,6 +7259,15 @@
 "value": 30011,
 "raw": "3b75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -7311,6 +7430,7 @@
 "rr_count": 1,
 "ppg_green": 1511,
 "ppg_red_ir": 30011,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -7430,6 +7550,15 @@
 "value": 30012,
 "raw": "3c75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -7592,6 +7721,7 @@
 "rr_count": 1,
 "ppg_green": 1512,
 "ppg_red_ir": 30012,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -7711,6 +7841,15 @@
 "value": 30013,
 "raw": "3d75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -7873,6 +8012,7 @@
 "rr_count": 1,
 "ppg_green": 1513,
 "ppg_red_ir": 30013,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -7992,6 +8132,15 @@
 "value": 30014,
 "raw": "3e75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -8154,6 +8303,7 @@
 "rr_count": 1,
 "ppg_green": 1514,
 "ppg_red_ir": 30014,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -8273,6 +8423,15 @@
 "value": 30015,
 "raw": "3f75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -8435,6 +8594,7 @@
 "rr_count": 1,
 "ppg_green": 1515,
 "ppg_red_ir": 30015,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -8554,6 +8714,15 @@
 "value": 30016,
 "raw": "4075",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -8716,6 +8885,7 @@
 "rr_count": 1,
 "ppg_green": 1516,
 "ppg_red_ir": 30016,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -8835,6 +9005,15 @@
 "value": 30017,
 "raw": "4175",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -8997,6 +9176,7 @@
 "rr_count": 1,
 "ppg_green": 1517,
 "ppg_red_ir": 30017,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -9116,6 +9296,15 @@
 "value": 30018,
 "raw": "4275",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -9278,6 +9467,7 @@
 "rr_count": 1,
 "ppg_green": 1518,
 "ppg_red_ir": 30018,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -9397,6 +9587,15 @@
 "value": 30019,
 "raw": "4375",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -9559,6 +9758,7 @@
 "rr_count": 1,
 "ppg_green": 1519,
 "ppg_red_ir": 30019,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -9678,6 +9878,15 @@
 "value": 30020,
 "raw": "4475",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -9840,6 +10049,7 @@
 "rr_count": 1,
 "ppg_green": 1520,
 "ppg_red_ir": 30020,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -9959,6 +10169,15 @@
 "value": 30021,
 "raw": "4575",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -10121,6 +10340,7 @@
 "rr_count": 1,
 "ppg_green": 1521,
 "ppg_red_ir": 30021,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -10240,6 +10460,15 @@
 "value": 30022,
 "raw": "4675",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -10402,6 +10631,7 @@
 "rr_count": 1,
 "ppg_green": 1522,
 "ppg_red_ir": 30022,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -10521,6 +10751,15 @@
 "value": 30023,
 "raw": "4775",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -10683,6 +10922,7 @@
 "rr_count": 1,
 "ppg_green": 1523,
 "ppg_red_ir": 30023,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -10802,6 +11042,15 @@
 "value": 30024,
 "raw": "4875",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -10964,6 +11213,7 @@
 "rr_count": 1,
 "ppg_green": 1524,
 "ppg_red_ir": 30024,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -11083,6 +11333,15 @@
 "value": 30025,
 "raw": "4975",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -11245,6 +11504,7 @@
 "rr_count": 1,
 "ppg_green": 1525,
 "ppg_red_ir": 30025,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -11364,6 +11624,15 @@
 "value": 30026,
 "raw": "4a75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -11526,6 +11795,7 @@
 "rr_count": 1,
 "ppg_green": 1526,
 "ppg_red_ir": 30026,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -11645,6 +11915,15 @@
 "value": 30027,
 "raw": "4b75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -11807,6 +12086,7 @@
 "rr_count": 1,
 "ppg_green": 1527,
 "ppg_red_ir": 30027,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -11926,6 +12206,15 @@
 "value": 30028,
 "raw": "4c75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -12088,6 +12377,7 @@
 "rr_count": 1,
 "ppg_green": 1528,
 "ppg_red_ir": 30028,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -12207,6 +12497,15 @@
 "value": 30029,
 "raw": "4d75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -12369,6 +12668,7 @@
 "rr_count": 1,
 "ppg_green": 1529,
 "ppg_red_ir": 30029,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -12488,6 +12788,15 @@
 "value": 30030,
 "raw": "4e75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -12650,6 +12959,7 @@
 "rr_count": 1,
 "ppg_green": 1530,
 "ppg_red_ir": 30030,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -12769,6 +13079,15 @@
 "value": 30031,
 "raw": "4f75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -12931,6 +13250,7 @@
 "rr_count": 1,
 "ppg_green": 1531,
 "ppg_red_ir": 30031,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -13050,6 +13370,15 @@
 "value": 30032,
 "raw": "5075",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -13212,6 +13541,7 @@
 "rr_count": 1,
 "ppg_green": 1532,
 "ppg_red_ir": 30032,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -13331,6 +13661,15 @@
 "value": 30033,
 "raw": "5175",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -13493,6 +13832,7 @@
 "rr_count": 1,
 "ppg_green": 1533,
 "ppg_red_ir": 30033,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -13612,6 +13952,15 @@
 "value": 30034,
 "raw": "5275",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -13774,6 +14123,7 @@
 "rr_count": 1,
 "ppg_green": 1534,
 "ppg_red_ir": 30034,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -13893,6 +14243,15 @@
 "value": 30035,
 "raw": "5375",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -14055,6 +14414,7 @@
 "rr_count": 1,
 "ppg_green": 1535,
 "ppg_red_ir": 30035,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -14174,6 +14534,15 @@
 "value": 30036,
 "raw": "5475",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -14336,6 +14705,7 @@
 "rr_count": 1,
 "ppg_green": 1536,
 "ppg_red_ir": 30036,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -14455,6 +14825,15 @@
 "value": 30037,
 "raw": "5575",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -14617,6 +14996,7 @@
 "rr_count": 1,
 "ppg_green": 1537,
 "ppg_red_ir": 30037,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -14736,6 +15116,15 @@
 "value": 30038,
 "raw": "5675",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -14898,6 +15287,7 @@
 "rr_count": 1,
 "ppg_green": 1538,
 "ppg_red_ir": 30038,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -15017,6 +15407,15 @@
 "value": 30039,
 "raw": "5775",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -15179,6 +15578,7 @@
 "rr_count": 1,
 "ppg_green": 1539,
 "ppg_red_ir": 30039,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -15298,6 +15698,15 @@
 "value": 30040,
 "raw": "5875",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -15460,6 +15869,7 @@
 "rr_count": 1,
 "ppg_green": 1540,
 "ppg_red_ir": 30040,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -15579,6 +15989,15 @@
 "value": 30041,
 "raw": "5975",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -15741,6 +16160,7 @@
 "rr_count": 1,
 "ppg_green": 1541,
 "ppg_red_ir": 30041,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -15860,6 +16280,15 @@
 "value": 30042,
 "raw": "5a75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -16022,6 +16451,7 @@
 "rr_count": 1,
 "ppg_green": 1542,
 "ppg_red_ir": 30042,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -16141,6 +16571,15 @@
 "value": 30043,
 "raw": "5b75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -16303,6 +16742,7 @@
 "rr_count": 1,
 "ppg_green": 1543,
 "ppg_red_ir": 30043,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -16422,6 +16862,15 @@
 "value": 30044,
 "raw": "5c75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -16584,6 +17033,7 @@
 "rr_count": 1,
 "ppg_green": 1544,
 "ppg_red_ir": 30044,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -16703,6 +17153,15 @@
 "value": 30045,
 "raw": "5d75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -16865,6 +17324,7 @@
 "rr_count": 1,
 "ppg_green": 1545,
 "ppg_red_ir": 30045,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -16984,6 +17444,15 @@
 "value": 30046,
 "raw": "5e75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -17146,6 +17615,7 @@
 "rr_count": 1,
 "ppg_green": 1546,
 "ppg_red_ir": 30046,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -17265,6 +17735,15 @@
 "value": 30047,
 "raw": "5f75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -17427,6 +17906,7 @@
 "rr_count": 1,
 "ppg_green": 1547,
 "ppg_red_ir": 30047,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -17546,6 +18026,15 @@
 "value": 30048,
 "raw": "6075",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -17708,6 +18197,7 @@
 "rr_count": 1,
 "ppg_green": 1548,
 "ppg_red_ir": 30048,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -17827,6 +18317,15 @@
 "value": 30049,
 "raw": "6175",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -17989,6 +18488,7 @@
 "rr_count": 1,
 "ppg_green": 1549,
 "ppg_red_ir": 30049,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -18108,6 +18608,15 @@
 "value": 30050,
 "raw": "6275",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -18270,6 +18779,7 @@
 "rr_count": 1,
 "ppg_green": 1550,
 "ppg_red_ir": 30050,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -18389,6 +18899,15 @@
 "value": 30051,
 "raw": "6375",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -18551,6 +19070,7 @@
 "rr_count": 1,
 "ppg_green": 1551,
 "ppg_red_ir": 30051,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -18670,6 +19190,15 @@
 "value": 30052,
 "raw": "6475",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -18832,6 +19361,7 @@
 "rr_count": 1,
 "ppg_green": 1552,
 "ppg_red_ir": 30052,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -18951,6 +19481,15 @@
 "value": 30053,
 "raw": "6575",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -19113,6 +19652,7 @@
 "rr_count": 1,
 "ppg_green": 1553,
 "ppg_red_ir": 30053,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -19232,6 +19772,15 @@
 "value": 30054,
 "raw": "6675",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -19394,6 +19943,7 @@
 "rr_count": 1,
 "ppg_green": 1554,
 "ppg_red_ir": 30054,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -19513,6 +20063,15 @@
 "value": 30055,
 "raw": "6775",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -19675,6 +20234,7 @@
 "rr_count": 1,
 "ppg_green": 1555,
 "ppg_red_ir": 30055,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -19794,6 +20354,15 @@
 "value": 30056,
 "raw": "6875",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -19956,6 +20525,7 @@
 "rr_count": 1,
 "ppg_green": 1556,
 "ppg_red_ir": 30056,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -20075,6 +20645,15 @@
 "value": 30057,
 "raw": "6975",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -20237,6 +20816,7 @@
 "rr_count": 1,
 "ppg_green": 1557,
 "ppg_red_ir": 30057,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -20356,6 +20936,15 @@
 "value": 30058,
 "raw": "6a75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -20518,6 +21107,7 @@
 "rr_count": 1,
 "ppg_green": 1558,
 "ppg_red_ir": 30058,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,
@@ -20637,6 +21227,15 @@
 "value": 30059,
 "raw": "6b75",
 "note": "red/IR LED ADC (raw)"
+},
+{
+"off": 36,
+"len": 4,
+"name": "dynamic_acceleration",
+"cat": "accel",
+"value": 1.639519203260036e-43,
+"raw": "75000000",
+"note": "g, gravity-removed magnitude; inferred from the 5.0 layout, checked by WristSteps before use"
 },
 {
 "off": 40,
@@ -20799,6 +21398,7 @@
 "rr_count": 1,
 "ppg_green": 1559,
 "ppg_red_ir": 30059,
+"dynamic_acceleration": 1.639519203260036e-43,
 "gravity_x": 0.05000000074505806,
 "gravity_y": 0.10000000149011612,
 "gravity_z": 0.9937340021133423,

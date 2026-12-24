@@ -470,6 +470,8 @@ private struct iOSRootView: View {
     @AppStorage("noop.lastSeenChangelogVersion") private var lastSeenChangelog = ""
     @AppStorage("noop.acceptedTermsVersion") private var acceptedTerms = ""
     @State private var showWhatsNew = false
+    /// The T locking together, once per launch.
+    @State private var opening = true
     /// Starts false so a cold-launch external action can't race this view's onAppear decision about the
     /// automatic What's New sheet. It becomes true only when no sheet is due or its dismissal completes.
     @State private var automaticLaunchSheetResolved = false
@@ -501,7 +503,7 @@ private struct iOSRootView: View {
                     && automaticLaunchSheetResolved))
             MorningCheckIn(free: demoBypass || (onboarded && acceptedTerms == Terms.currentVersion && automaticLaunchSheetResolved && !showWhatsNew))
             if !onboarded && !demoBypass {
-                OnboardingWizard(onFinished: {
+                Onboarding(onFinished: {
                     onboarded = true
                     // A brand-new user just saw the expectations in onboarding — don't also pop the
                     // changelog at them; mark them current.
@@ -510,6 +512,7 @@ private struct iOSRootView: View {
                 .transition(.opacity)
                 .zIndex(1)
             }
+            if opening && !demoBypass { Opening { opening = false }.zIndex(3) }
             // Terms acknowledgment gate — over EVERYTHING (before onboarding/pairing/Bluetooth) until
             // the current terms version is accepted; re-appears if the terms materially change.
             if acceptedTerms != Terms.currentVersion && !demoBypass {
@@ -596,6 +599,17 @@ enum DemoScreens {
         case "settings": return AnyView(SettingsView())
         case "chargebreakdown": return AnyView(ChargeBreakdownDemoHost())
         case "devices":  return AnyView(DevicesView())
+        case "welcome":  return AnyView(Onboarding(page: .welcome, onFinished: {}).toolbar(.hidden))
+        case "before":   return AnyView(Onboarding(page: .bluetooth, onFinished: {}).toolbar(.hidden))
+        case "connect":  return AnyView(Onboarding(page: .connect, onFinished: {}).toolbar(.hidden))
+        case "bonded":   return AnyView(Onboarding(page: .bonded, onFinished: {}).toolbar(.hidden))
+        case "you":      return AnyView(Onboarding(page: .profile, onFinished: {}).toolbar(.hidden))
+        case "history":  return AnyView(Onboarding(page: .history, onFinished: {}).toolbar(.hidden))
+        case "alerts":   return AnyView(Onboarding(page: .alerts, onFinished: {}).toolbar(.hidden))
+        case "opening":  return AnyView(Opening {}.toolbar(.hidden))
+        case "terms":    return AnyView(TermsGateView(onAccept: {}).toolbar(.hidden))
+        case "whatsnew": return AnyView(WhatsNewView(onClose: {}).toolbar(.hidden))
+        case "steps":    return AnyView(StepsDemo().toolbar(.hidden))
         case "devicescatalog": return AnyView(DeviceCardCatalog())
         case "fitnessage": return AnyView(FitnessAgeDemoScreen())
         case "vitality": return AnyView(VitalityDemoScreen())
@@ -625,6 +639,11 @@ enum DemoScreens {
 private struct AddWizardDemoHost: View {
     @EnvironmentObject var live: LiveState
     var body: some View { AddDeviceWizard(live: live, onClose: {}) }
+}
+
+private struct StepsDemo: View {
+    @EnvironmentObject private var repo: Repository
+    var body: some View { StepsCalibrationSheet(repo: repo, onClose: {}) }
 }
 
 /// DEBUG-only host so `--demo-screen ouraonboarding` renders the Add-device wizard deep-linked to the

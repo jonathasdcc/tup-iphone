@@ -1,4 +1,5 @@
 import StrandAnalytics
+import StrandDesign
 import SwiftUI
 
 // MARK: - TabRoute
