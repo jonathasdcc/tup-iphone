@@ -870,15 +870,18 @@ struct CountUp: View {
     let value: Double
     let style: NT
     var color: Color = Palette.textPrimary
+    let format: (Double) -> String
     @State private var shown: CGFloat = 0
-    init(_ value: Double, _ style: NT, _ color: Color = Palette.textPrimary) { self.value = value; self.style = style; self.color = color }
+    init(_ value: Double, _ style: NT, _ color: Color = Palette.textPrimary, format: @escaping (Double) -> String = { "\(Int($0.rounded()))" }) {
+        self.value = value; self.style = style; self.color = color; self.format = format
+    }
     private func go() {
         if poseStill { shown = CGFloat(value) } else { withAnimation(.fastOutSlowIn(900)) { shown = CGFloat(value) } }
     }
     var body: some View {
-        Animated(value: shown) { v in Text("\(Int(v.rounded()))").nt(style, color).lineLimit(1) }
+        Animated(value: shown) { v in Text(format(Double(v))).nt(style, color).lineLimit(1) }
             .onAppear(perform: go).onChange(of: value) { _, _ in go() }
-            .accessibilityElement().accessibilityLabel("\(Int(value.rounded()))")
+            .accessibilityElement().accessibilityLabel(format(value))
     }
 }
 

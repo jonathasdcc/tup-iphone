@@ -1,3 +1,4 @@
+import StrandAnalytics
 import SwiftUI
 
 // MARK: - TabRoute
@@ -39,6 +40,9 @@ enum TabRoute: Hashable {
     case recovery
     case effort
     case trends(TrendsRoute)
+    /// One sign of the Health page, and the parts its list opens.
+    case healthSign(HealthSigns.Sign)
+    case healthPart(HealthPart)
 }
 
 extension View {
@@ -78,6 +82,8 @@ extension View {
             case .recovery: RecoveryHost()
             case .effort: EffortHost()
             case .trends(let page): TrendsDetailPage(route: page)
+            case .healthSign(let sign): TupSignPage(sign: sign)
+            case .healthPart(let part): HealthPartPage(part: part)
             }
         }
     }

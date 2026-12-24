@@ -113,6 +113,8 @@ struct TupBar: View {
 struct TupTabPage<Trailing: View, Content: View>: View {
     let title: String
     let onRefresh: () async -> Void
+    /// Live has nothing on the left, as on Android.
+    var avatar = true
     @ViewBuilder let trailing: () -> Trailing
     @ViewBuilder let content: () -> Content
     @EnvironmentObject private var profile: ProfileStore
@@ -125,7 +127,7 @@ struct TupTabPage<Trailing: View, Content: View>: View {
                     ZStack {
                         Text(title).nt(NT.headline.sized(17)).lineLimit(1).frame(maxWidth: 230)
                         HStack(spacing: 0) {
-                            TupAvatar(data: profile.avatarImageData) { open.tab(.settings) }
+                            if avatar { TupAvatar(data: profile.avatarImageData) { open.tab(.settings) } }
                             Spacer(minLength: 0)
                             trailing()
                         }

@@ -47,7 +47,7 @@ struct SleepCustomizationSheet: View {
                 onConfigure: { _ in },
                 onReset: {
                     draft = EditableLayoutDraft(
-                        visible: SleepSection.defaultOrder,
+                        visible: SleepSection.defaultOrder.filter { !SleepSection.defaultHidden.contains($0) },
                         allItems: SleepSection.defaultOrder
                     )
                 }
@@ -99,6 +99,8 @@ extension SleepSection {
         case .sleepDebt:       return "arrow.down.right.circle"
         case .stagesVsTypical: return "chart.bar"
         case .asleepDuration:  return "clock"
+        case .hoursVsNeeded:   return "target"
+        case .consistency:     return "repeat"
         }
     }
 
@@ -113,6 +115,8 @@ extension SleepSection {
         case .sleepDebt:       return StrandPalette.effortColor
         case .stagesVsTypical: return StrandPalette.restColor
         case .asleepDuration:  return StrandPalette.restBright
+        case .hoursVsNeeded:   return StrandPalette.restColor
+        case .consistency:     return StrandPalette.restBright
         }
     }
 }

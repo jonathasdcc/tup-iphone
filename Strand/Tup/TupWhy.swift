@@ -37,7 +37,7 @@ private struct NameValue: View {
 }
 
 /// A line inside an opened row.
-private struct Fact: View {
+private struct WhyFact: View {
     let name: String
     let value: String
     init(_ name: String, _ value: String) { self.name = name; self.value = value }
@@ -194,8 +194,8 @@ struct RecoveryWhyCard: View {
                     PointsText(signed(points), color)
                 }
             } details: {
-                Fact(T(p.input == .sleep ? "tuup_wy_good_night" : "tuup_wy_start"), figure(p.input, usual))
-                Fact(T("tuup_wy_weight"), "\(Int((weight * 100).rounded()))%")
+                WhyFact(T(p.input == .sleep ? "tuup_wy_good_night" : "tuup_wy_start"), figure(p.input, usual))
+                WhyFact(T("tuup_wy_weight"), "\(Int((weight * 100).rounded()))%")
                 Text(verdict(p)).nt(NT.subhead.bold(), color)
                 Button { onOpenMetric(look.key) } label: {
                     HStack(spacing: 0) {
@@ -403,7 +403,7 @@ struct SleepWhyCard: View {
                     }
                 } details: {
                     facts(p.input)
-                    Fact(T("tuup_wy_missing"), "\(p.max - p.points)")
+                    WhyFact(T("tuup_wy_missing"), "\(p.max - p.points)")
                 }
             }
         }
@@ -412,12 +412,12 @@ struct SleepWhyCard: View {
     @ViewBuilder private func facts(_ input: ScoreReasons.SleepInput) -> some View {
         switch input {
         case .duration:
-            if why.needMin - why.asleepMin >= 1 { Fact(T("tuup_wy_short"), spanText(why.needMin - why.asleepMin)) }
+            if why.needMin - why.asleepMin >= 1 { WhyFact(T("tuup_wy_short"), spanText(why.needMin - why.asleepMin)) }
         case .efficiency:
-            if why.efficiency > 0 { Fact(T("tuup_wy_awake"), "\(max(0, Int((why.asleepMin / why.efficiency - why.asleepMin).rounded()))) min") }
+            if why.efficiency > 0 { WhyFact(T("tuup_wy_awake"), "\(max(0, Int((why.asleepMin / why.efficiency - why.asleepMin).rounded()))) min") }
         case .restorative:
-            Fact(T("tuup_wy_full_at"), spanText(why.restorativeGoalMin))
-            if why.deepShort { Fact(T("tuup_wy_deep_short"), T("tuup_wy_deep_goal", Int((AnalyticsEngine.Rest.deepShareTarget * 100).rounded()))) }
+            WhyFact(T("tuup_wy_full_at"), spanText(why.restorativeGoalMin))
+            if why.deepShort { WhyFact(T("tuup_wy_deep_short"), T("tuup_wy_deep_goal", Int((AnalyticsEngine.Rest.deepShareTarget * 100).rounded()))) }
         case .regularity:
             if why.regularity == nil { Text(T("tuup_wy_half")).nt(.subhead, Palette.textSecondary) }
         }

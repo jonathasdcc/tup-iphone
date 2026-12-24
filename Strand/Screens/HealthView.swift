@@ -4,120 +4,28 @@ import StrandDesign
 import StrandAnalytics
 import WhoopStore
 
-/// NOOP — Health Monitor.
-/// Live heart rate hero (ChartCard with a streaming sparkline + HR-zone footer),
-/// then a uniform LazyVGrid of the body's vital signs (respiratory rate, blood
-/// oxygen, resting HR, HRV, skin temp) as fixed-height StatTiles, each tinted and
-/// captioned with its in-range state. Re-skinned to the locked NOOP component
-/// system: every surface is a NoopCard, every metric is a StatTile, every chart is
-/// a ChartCard — no ad-hoc card heights or paddings.
+/// Health, in Android's design: the four signs of the last night (Strand/Tup/TupHealth.swift).
 struct HealthView: View {
-    @EnvironmentObject var repo: Repository
-    @EnvironmentObject var profile: ProfileStore
-    // NOTE: HealthView itself deliberately does NOT observe `LiveState`/`AppModel` for live HR. A
-    // connected strap publishes at ~1 Hz; observing here would re-evaluate this body (and re-diff the
-    // heavy vitals/skin-temp/age sections) on every tick. The ONLY live-dependent decision the parent
-    // used to make — "empty state vs the live stack while there's no history yet" — now lives in the
-    // `HealthFirstRunContent` leaf, which owns `live`/`model` itself. The common path (history present)
-    // branches purely on `repo.days`, so a live tick re-renders only the `HeartRateSection` hero leaf.
-
-    // MARK: - Body
-
-    var body: some View {
-        ScreenScaffold(title: "Health Monitor",
-                       subtitle: "Live vitals, streamed from the strap.",
-                       // PERF (scroll): lazy column — byte-identical layout (LazyVStack == eager VStack
-                       // alignment/spacing/header); builds the trailing vitals/skin-temp/age sections on
-                       // demand instead of all up-front.
-                       onRefresh: { await repo.refresh() },
-                       lazy: true,
-                       // The day-of-sky liquid backdrop, matching Today / Sleep / Trends: a fixed,
-                       // full-bleed time-of-day sky behind the scroll content (does not scroll).
-                       topBackground: liquidScaffoldSky()) {
-            if repo.days.isEmpty {
-                // First run / no history: whether to show the empty state or the full live stack depends
-                // on whether a strap is streaming live HR — a `live`-dependent choice. It's isolated to
-                // this leaf (which owns `live`/`model`) so a ~1 Hz HR tick re-renders only this branch,
-                // never the parent, and only while there's no history (a transient first-run state).
-                HealthFirstRunContent()
-            } else {
-                // History present: `live` is irrelevant to the layout choice, so the parent renders the
-                // full section stack directly without observing the HR stream.
-                HealthSectionsStack()
-            }
-        }
-    }
+    var body: some View { TupHealthPage() }
 }
 
-// MARK: - Content stacks
-
-/// The full Health section stack (live HR hero + the static vitals/age/skin-temp sections). Each section
-/// is its own leaf owning exactly what it needs, so only the `HeartRateSection` hero re-renders on a ~1 Hz
-/// HR tick — the static sections depend on `repo`/`profile`/`model` snapshots only. Shared by the
-/// history-present path and the first-run live path so the stack is defined once.
-private struct HealthSectionsStack: View {
+/// The parts Health's list opens, each on its own page. Every section reads only what it needs, so the
+/// second-by-second heart rate redraws nothing but its own chart.
+struct HealthPartPage: View {
+    let part: HealthPart
     var body: some View {
-        VStack(alignment: .leading, spacing: NoopMetrics.sectionGap) {
-            // Manual "Sync now" + honest sync status (#364). Its own view so the ~1Hz HR stream
-            // doesn't re-render it; depends on `live` (connection/backfill state) + `model`.
-            SyncStatusSection()
-            // The live HR section is its own view: it owns `live`/`profile`,
-            // so the ~1Hz HR stream re-renders only this subtree — the static
-            // vitals grid below does not re-render on each HR tick.
-            HeartRateSection()
-            // Fitness Age (weekly, computed by IntelligenceEngine and read back from the
-            // "fitness_age" metricSeries). Its own view depending only on `repo`/`profile`,
-            // so the live HR stream never re-renders it.
-            FitnessAgeSection()
-            // Vitality / Body Age (weekly, computed by IntelligenceEngine from the mortality-
-            // hazard model). Its own view depending only on repo/profile.
-            VitalitySection()
-            // Screen-5 recovery detail: the CONTRIBUTORS to today's recovery as
-            // labelled progress bars (HRV / Resting HR / Sleep / Respiratory), each
-            // scored against the on-device baseline. Depends only on `repo`.
-            RecoveryContributorsSection()
-            // The static vitals grid is its own view depending only on `repo`,
-            // so it is unaffected by live HR ticks.
-            VitalsSection()
-            // v5 skin-temperature suite: the illness "heads-up", body clock, and (opt-in) cycle
-            // awareness, each driven by a pure StrandAnalytics engine result the analytics pass
-            // computed and AppModel publishes. Its own view depending on `model` + `repo`.
-            SkinTempSection()
-            // v5 deep-links: the records logbook + the multi-device fused record, reachable
-            // from their honest Health home as drill-in rows (not their own destinations).
-            HealthHubLinksSection()
-        }
-    }
-}
-
-/// First-run content (no history yet). Owns `live`/`model` so the live-HR-gated choice between the empty
-/// state and the full live stack ticks here, in isolation, instead of re-rendering HealthView. Renders
-/// byte-for-byte what the parent's inline `repo.days.isEmpty && !hasLiveHR` branch did.
-private struct HealthFirstRunContent: View {
-    @EnvironmentObject var repo: Repository
-    @EnvironmentObject var live: LiveState
-    @EnvironmentObject var model: AppModel
-
-    /// HR to display: the spike-filtered median (model.bpm, #39) when available, else the reported
-    /// value, else R-R-derived (the strap streams R-R even when its HR field reads 0).
-    private var displayHR: Int? {
-        if let hr = model.bpm, hr > 0 { return hr }
-        if let hr = live.heartRate, hr > 0 { return hr }
-        if let last = live.rr.last, last > 0 { return Int((60_000.0 / Double(last)).rounded()) }
-        return nil
-    }
-    private var hasLiveHR: Bool { displayHR != nil }
-
-    var body: some View {
-        if !hasLiveHR {
+        TupPage(title: part.title) { EmptyView() } content: {
             VStack(alignment: .leading, spacing: NoopMetrics.sectionGap) {
-                // Even with no history yet, a freshly-connected strap can be told to sync now (#364) —
-                // so the control is reachable before the screen has any data to show.
-                SyncStatusSection()
-                ComingSoon(what: "No biometrics yet. Import your WHOOP export (and Apple Health if you have it) in Data Sources to fill this in.")
+                switch part {
+                case .pulse: HeartRateSection()
+                case .age:
+                    VitalitySection()
+                    FitnessAgeSection()
+                case .skin: SkinTempSection()
+                case .recovery: RecoveryContributorsSection()
+                case .strap: SyncStatusSection()
+                }
             }
-        } else {
-            HealthSectionsStack()
         }
     }
 }
@@ -1324,155 +1232,6 @@ private struct VitalitySection: View {
     }
 }
 
-// MARK: - Vitals grid (uniform StatTiles)
-
-/// Static vitals grid, split into its own view so it depends only on `repo` and is
-/// not re-rendered by the ~1Hz live HR stream.
-private struct VitalsSection: View {
-    @EnvironmentObject var repo: Repository
-
-    // Temperature display preference (D#103). Skin temp is stored in °C (absolute or a ±deviation); the
-    // toggle re-labels it to °F. Display-only — banding still runs on the stored °C value.
-    @AppStorage(UnitPrefs.systemKey) private var unitSystemRaw = UnitSystem.metric.rawValue
-    @AppStorage(UnitPrefs.skinTempDisplayKey) private var skinTempDisplayRaw = ""   // #1846
-    @AppStorage(UnitPrefs.temperatureKey) private var temperatureRaw = ""
-    private var temperatureUnit: TemperatureUnit {
-        let system = UnitSystem(rawValue: unitSystemRaw) ?? .metric
-        return UnitPrefs.resolveTemperature(system: system, override: temperatureRaw)
-    }
-
-    // #103/queue-11a: SpO₂ candidate nightly means from metricSeries — WHOOP `spo2_candidate_82`, or an
-    // Oura owner's ceiling@100 `0x6F` mean (device-conditional, see IntelligenceEngine) — loaded when
-    // the experimental toggle is ON. Empty when the toggle is OFF or no candidate data exists.
-    @State private var spo2CandidateByDay: [String: Double] = [:]
-    @State private var hrvOverCountByDay: [String: Double] = [:]   // #1118
-
-    var body: some View {
-        let readings = BodyVitalSigns.readings(
-            sourceRows: repo.vitalMetricRows,
-            temperatureUnit: temperatureUnit,
-            spo2CandidateByDay: spo2CandidateByDay,
-            hrvOverCountByDay: hrvOverCountByDay,
-            skinTempPreferred: SkinTempDisplay.Kind(rawValue: skinTempDisplayRaw) ?? .absolute   // #1846
-        )
-        VStack(alignment: .leading, spacing: NoopMetrics.gap) {
-            SectionHeader("Vital Signs", overline: "Latest", trailing: BodyVitalSigns.latestDayLabel(readings))
-            LazyVGrid(
-                columns: [GridItem(.adaptive(minimum: 168), spacing: NoopMetrics.gap)],
-                alignment: .leading,
-                spacing: NoopMetrics.gap
-            ) {
-                ForEach(Array(readings.enumerated()), id: \.element.id) { idx, v in
-                    // Each headline vital is now a liquid tile: the signature LiquidVessel gauge tinted
-                    // to the metric's colour world (rose RHR, purple HRV, cyan SpO₂, amber skin temp),
-                    // filled to the metric's fraction, with the value counting up beside it and the same
-                    // banding caption + sparkline the classic tile carried. Every binding + accessibility
-                    // label is preserved — this is the liquid restyle of the flat StatTile.
-                    LiquidVitalTile(reading: v)
-                        .staggeredAppear(index: idx)
-                }
-            }
-            Text("Once NOOP has 14 nights of history, in-range compares each vital to your own baseline (approximate, not medical advice); until then, typical adult ranges apply.")
-                .font(StrandFont.footnote)
-                .foregroundStyle(StrandPalette.textTertiary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .task(id: PuffinExperiment.spo2CandidateDisplayEnabled) {
-            // #1118: load the per-night HRV over-count flags (always — no toggle) so the HRV tile can
-            // caption an over-counted 4.0 night's reading "unverified". The engine writes "hrv_rr_overcount"
-            // (1/0) under the "-noop" computed device ID; `exploreSeries` with source "my-whoop" reads it
-            // from the computed metricSeries. Absent/0 on a clean or imported night → no caveat.
-            let ocPts = await repo.exploreSeries(key: "hrv_rr_overcount", source: "my-whoop", days: 14)
-            hrvOverCountByDay = Dictionary(ocPts.map { ($0.day, $0.value) }, uniquingKeysWith: { a, _ in a })
-            // #103/queue-11a: load the SpO₂ candidate nightly means from metricSeries when the toggle is
-            // ON. The engine writes "spo2_candidate" under the "-noop" computed device ID; `exploreSeries`
-            // with source "my-whoop" reads it from Layer 2 (computed metricSeries) — "my-whoop" is the
-            // generic active-strap sentinel, resolved through `computedReadIds`, so this already covers
-            // an Oura ring's own computed id. Empty when the toggle is OFF (the engine writes nothing) or
-            // the owner has no in-band reading for its device.
-            guard PuffinExperiment.spo2CandidateDisplayEnabled else {
-                spo2CandidateByDay = [:]
-                return
-            }
-            let pts = await repo.exploreSeries(key: "spo2_candidate", source: "my-whoop", days: 14)
-            spo2CandidateByDay = Dictionary(pts.map { ($0.day, $0.value) }, uniquingKeysWith: { a, _ in a })
-        }
-    }
-}
-
-// MARK: - Liquid vital tile (vessel gauge + count-up value + banding caption + spark trail)
-
-/// One headline vital sign rendered in the liquid finish: a metric-tinted `LiquidVessel` gauge (filled
-/// to the vital's physiological fraction), the value counting up beside it, the banded state caption, and
-/// the same sparkline trail the classic StatTile drew. A frosted `NoopCard` tinted to the metric's accent,
-/// matching Today's Key-Metrics tiles. Presentation-only: value, banding and source are unchanged — this
-/// just gives each vital a real liquid gauge instead of a flat tile.
-private struct LiquidVitalTile: View {
-    let reading: BodyVitalReading
-
-    var body: some View {
-        NoopCard(padding: 14, tint: reading.accent) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("\(reading.label)").strandOverline()
-                Spacer(minLength: 8)
-                HStack(alignment: .center, spacing: 10) {
-                    // The signature liquid gauge — static (posed) so a grid of them doesn't each run a live
-                    // 30fps Canvas. nil fraction (no value) reads as an empty vessel, no fabricated fill.
-                    LiquidVessel(value: vesselFraction, tint: reading.metricColor, animated: false)
-                        .frame(width: 34, height: 34)
-                    if let value = reading.value {
-                        // The value counts up on appear (snaps under Reduce Motion), formatted exactly as
-                        // the classic tile did (the reading's own formatter + unit), so it's byte-identical.
-                        CountUpText(value: value,
-                                    format: { "\(reading.format($0)) \(reading.unit)" },
-                                    font: StrandFont.number(24),
-                                    color: reading.accent)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.6)
-                    } else {
-                        Text("—").font(StrandFont.number(24)).foregroundStyle(reading.accent)
-                    }
-                    Spacer(minLength: 0)
-                }
-                #if !os(watchOS)
-                if let sparkline = reading.sparkline, sparkline.count > 1 {
-                    Sparkline(values: sparkline, gradient: Gradient(colors: [reading.metricColor.opacity(0.5), reading.metricColor]))
-                        .frame(height: 22).padding(.top, 6)
-                        .accessibilityHidden(true)
-                }
-                #endif
-                Text(reading.stateCaption)
-                    .font(StrandFont.footnote).foregroundStyle(StrandPalette.textTertiary).lineLimit(1)
-                    .padding(.top, 4)
-            }
-        }
-        .frame(minHeight: NoopMetrics.tileHeight, maxHeight: .infinity)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(reading.accessibilityText)
-    }
-
-    /// The vessel's fill (0…1): the vital's value mapped onto its physiological span, matching Today's
-    /// per-metric `fracOver` denominators (HRV/120, RHR/100, respiratory/24, SpO₂ across 90…100, absolute
-    /// skin temp across 33…38 °C). nil when there's no value, so the gauge reads empty rather than faked.
-    private var vesselFraction: Double? {
-        guard let v = reading.value else { return nil }
-        func over(_ span: Double) -> Double { max(0.02, min(1, v / span)) }
-        func across(_ lo: Double, _ hi: Double) -> Double { max(0.02, min(1, (v - lo) / (hi - lo))) }
-        switch reading.key {
-        case "hrv":        return over(120)
-        case "rhr":        return over(100)
-        case "resp_rate":  return over(24)
-        case "spo2":       return across(90, 100)
-        case "spo2raw":    return across(0, 65535)   // raw PPG ADC mean over the u16 sensor span (#93)
-        case "skin_temp":
-            // Absolute skin temp (>= 20 °C) maps across a plausible wrist band; a small ±deviation
-            // maps around a half-full centre so a normal night reads mid-gauge, not empty.
-            return VitalBands.isAbsoluteSkinTemp(v) ? across(33, 38) : max(0.02, min(1, 0.5 + v / 4))
-        default:           return across(0, max(1, v * 1.5))
-        }
-    }
-}
-
 // MARK: - Skin-temperature suite (v5: illness heads-up · body clock · cycle awareness)
 
 /// The v5 skin-temperature section: the confounder-suppressed illness "heads-up", the body-clock
@@ -1556,58 +1315,6 @@ private struct SkinTempSection: View {
                     .environmentObject(model)
             }
         }
-    }
-}
-
-// MARK: - Health hub deep-links (Lab Book · Your Data, Fused)
-
-/// Two drill-in rows that give the records logbook (Lab Book) and the multi-device fused record their
-/// honest Health home without making either its own top-level destination — they route via `NavRouter`
-/// (the macOS sidebar selects the item; iOS presents the pillar sheet).
-private struct HealthHubLinksSection: View {
-    @EnvironmentObject var router: NavRouter
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: NoopMetrics.gap) {
-            SectionHeader("Records & sources", overline: "On \(Platform.deviceNounPhrase)")
-            linkRow(title: String(localized: "Lab Book"),
-                    subtitle: String(localized: "Keep your bloods, BP and body numbers private, on \(Platform.deviceNounPhrase)."),
-                    symbol: "books.vertical.fill", tint: StrandPalette.metricCyan) { router.openLabBook() }
-            linkRow(title: String(localized: "Your Data, Fused"),
-                    subtitle: String(localized: "The best-sourced number per metric across every band you use."),
-                    symbol: "square.stack.3d.up.fill", tint: StrandPalette.accent) { router.openFusedRecord() }
-        }
-    }
-
-    private func linkRow(title: String, subtitle: String, symbol: String, tint: Color,
-                         action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            NoopCard {
-                HStack(spacing: 12) {
-                    Image(systemName: symbol)
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(tint)
-                        .frame(width: 30, height: 30)
-                        .background(tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(title).font(StrandFont.headline).foregroundStyle(StrandPalette.textPrimary)
-                        Text(subtitle)
-                            .font(StrandFont.footnote).foregroundStyle(StrandPalette.textTertiary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    Spacer(minLength: 8)
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(StrandPalette.textTertiary)
-                        .accessibilityHidden(true)
-                }
-            }
-        }
-        // Liquid press response — every tappable liquid card settles inward on touch (matches Today).
-        .buttonStyle(LiquidPressStyle())
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(title). \(subtitle)")
     }
 }
 

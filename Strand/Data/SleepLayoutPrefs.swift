@@ -34,6 +34,8 @@ enum SleepSection: String, CaseIterable, Identifiable {
     case sleepDebt
     case stagesVsTypical
     case asleepDuration
+    case hoursVsNeeded
+    case consistency
 
     var id: String { rawValue }
 
@@ -47,16 +49,19 @@ enum SleepSection: String, CaseIterable, Identifiable {
         case .sleepDebt:       return String(localized: "Sleep-debt ledger")
         case .stagesVsTypical: return String(localized: "Stages vs typical")
         case .asleepDuration:  return String(localized: "Asleep duration")
+        case .hoursVsNeeded:   return T("l10n_sleep_screen_hours_vs_needed_500a0aca")
+        case .consistency:     return T("l10n_sleep_screen_consistency_0ea7b95e")
         }
     }
 
-    /// The original, hard-coded card order — the default when the layout isn't customised. Matches the
-    /// pre-customisation render order in `SleepView` below the pinned Sleep-performance hero. (Naps rides
-    /// with Stages for now — it's drawn inside the stages hero; making it an independently arrangeable
-    /// card is a follow-up that requires hoisting the hero's edit/delete callbacks.)
+    /// The default order: the stages, the figures and the week, then the longer looks.
     static let defaultOrder: [SleepSection] = [
-        .sleepMarks, .stages, .bodyClock, .nightDetail, .sleepDebt, .stagesVsTypical, .asleepDuration,
+        .stages, .nightDetail, .asleepDuration, .sleepMarks, .bodyClock, .sleepDebt, .stagesVsTypical,
+        .hoursVsNeeded, .consistency,
     ]
+
+    /// Off until someone turns them on: each one is a longer look at a figure already on the screen.
+    static let defaultHidden: [SleepSection] = [.sleepMarks, .bodyClock, .sleepDebt, .stagesVsTypical, .hoursVsNeeded, .consistency]
 }
 
 /// Display-only persistence for the Sleep card order and visibility. The order registry always contains

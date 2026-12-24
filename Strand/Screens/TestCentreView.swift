@@ -170,6 +170,7 @@ struct TestCentreView: View {
                 if is5MG { fiveMGProtocolDiagnosticsCard.staggeredAppear(index: 3) }
                 if ouraPaired { ouraCard.staggeredAppear(index: 2) }
                 exportCard.staggeredAppear(index: 2)
+                LiveLogCard()
                 experimentalAlgorithmsCard.staggeredAppear(index: 3)
             }
         }

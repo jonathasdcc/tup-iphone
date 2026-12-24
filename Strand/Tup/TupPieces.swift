@@ -21,7 +21,7 @@ func dayStartSec(_ key: String) -> Int { Int(dayDate(key).timeIntervalSince1970)
 
 private let formatters = NSCache<NSString, DateFormatter>()
 
-private func dated(_ pattern: String, _ d: Date) -> String {
+func dated(_ pattern: String, _ d: Date) -> String {
     let locale = AppLanguage.activeLocale
     let id = (pattern + locale.identifier) as NSString
     let f = formatters.object(forKey: id) ?? {
