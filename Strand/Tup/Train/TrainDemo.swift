@@ -8,7 +8,14 @@ extension TrainHub {
     func demo(_ stage: String?) async {
         TrainTab.shared.on = true
         await prepare()
-        guard let catalog = store.catalog, store.data.plans.isEmpty else { return }
+        guard let catalog = store.catalog else { return }
+        if store.data.plans.isEmpty { fill(catalog) }
+        guard let first = store.data.plans.first else { return }
+        if session == nil, stage == "run" || stage == "rest" { start(first) }
+        if stage == "rest", session?.phase == .set { setDone() }
+    }
+
+    private func fill(_ catalog: Catalog) {
         var a = Answers()
         a.goal = .muscle; a.place = .gym; a.level = 2; a.weekdays = [0, 2, 4]; a.minutes = 60; a.focus = [.chest]; a.pain = []
         guard let made = PlanMaker.make(catalog.picked, a) else { return }
@@ -34,8 +41,6 @@ extension TrainHub {
                 store.saveWorkout(DoneWorkout(id: TrainStore.newId(), planId: plans[i].id, name: plans[i].name, start: start, end: at, sets: sets), catalog)
             }
         }
-        if stage == "run" || stage == "rest" { start(plans[0]) }
-        if stage == "rest" { setDone() }
     }
 }
 #endif
