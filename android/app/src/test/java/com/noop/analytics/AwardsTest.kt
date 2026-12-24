@@ -32,10 +32,10 @@ class AwardsTest {
         assertEquals(76, Award.entries.size)
         val dir = listOf(File("src/main/assets/awards"), File("app/src/main/assets/awards")).first { it.isDirectory }
         for (a in Award.entries) {
-            assertTrue("${a.key}.webp", File(dir, "${a.key}.webp").isFile)
-            if (a.family != Awards.Family.SURPRISE) assertTrue("${a.key}-off.webp", File(dir, "${a.key}-off.webp").isFile)
+            assertTrue("${a.key}.txt", File(dir, "${a.key}.txt").isFile)
+            if (a.family != Awards.Family.SURPRISE) assertTrue("${a.key}-off.txt", File(dir, "${a.key}-off.txt").isFile)
         }
-        assertTrue(File(dir, "mystery.webp").isFile)
+        assertTrue(File(dir, "mystery.txt").isFile)
     }
 
     @Test fun `nobody starts with an award`() {

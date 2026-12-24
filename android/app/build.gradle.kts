@@ -26,8 +26,8 @@ android {
         applicationId = "com.noop.whoop"
         minSdk = 26
         targetSdk = 34
-        versionCode = 575
-        versionName = "0.4.2.5"
+        versionCode = 577
+        versionName = "0.4.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -231,6 +231,8 @@ val syncRoomSchemaSnapshot = tasks.register<Sync>("syncRoomSchemaSnapshot") {
 }
 
 tasks.withType<Test>().configureEach {
+    // Robolectric closes file descriptors by reflection, which newer JDKs refuse without this.
+    jvmArgs("--add-opens=java.base/java.io=ALL-UNNAMED")
     // How SchemaOracleTest finds the schema. Depending on the Sync task gives both ORDERING (the compile
     // chain alone only guarantees the app CLASSES exist, which a cache hit can satisfy without the
     // schema being materialised) and a stable, singly-owned directory to read.
@@ -284,6 +286,9 @@ dependencies {
     // --- AI Coach (opt-in, bring-your-own-key). HTTP client + Keystore-backed key storage. ---
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
+
+    // --- Copy in the person's own Google Drive (opt-in): only the sign-in; the upload is plain HTTPS. ---
+    implementation("com.google.android.gms:play-services-auth:21.4.0")
 
     // --- Health Connect (optional native Android import of steps/HR/HRV/sleep/etc.) ---
     // Pinned to alpha07: alpha11+ require compileSdk 35; this module is compileSdk 34.

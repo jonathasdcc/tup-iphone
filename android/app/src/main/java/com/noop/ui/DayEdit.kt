@@ -117,10 +117,11 @@ private fun RoundButton(icon: ImageVector, label: String, onClick: () -> Unit) =
 
 @Composable
 internal fun NapEventRow(nap: SleepSession, onClick: () -> Unit) {
-    val minutes = ((nap.endTs - nap.effectiveStartTs) / 60.0).roundToInt()
+    val minutes = napAsleepMinutes(nap).roundToInt()
     EventRow(
         TuupIcons.Nap, if (minutes < 60) "${minutes}m" else spanText(minutes.toDouble()), Palette.restColor,
         uiString(R.string.tuup_ed_nap), "${clockOf(nap.effectiveStartTs)} \u2013 ${clockOf(nap.endTs)}", onClick,
+        under = awakeMinutes(nap.effectiveStartTs, nap.endTs, minutes.toDouble())?.let { uiString(R.string.tuup_awake_min, spanShort(it)) },
     )
 }
 
@@ -169,8 +170,9 @@ private fun NapBody(vm: AppViewModel, nap: SleepSession, onEdit: () -> Unit, onR
     RowLine()
     Fact(uiString(R.string.tuup_ed_time), "${clockOf(start)} \u2013 ${clockOf(nap.endTs)}")
     Fact(uiString(R.string.tuup_ed_length), minutesText(nap.endTs - start))
-    if (heart.isNotEmpty()) Fact(uiString(R.string.tuup_ed_mean), "${heart.map { it.bpm }.average().roundToInt()} bpm")
     val slept = decodedAsleepMinutes(nap.stagesJSON, start).roundToInt()
+    awakeMinutes(start, nap.endTs, slept.toDouble())?.let { Fact(uiString(R.string.tuup_tr_awake), spanShort(it)) }
+    if (heart.isNotEmpty()) Fact(uiString(R.string.tuup_ed_mean), "${heart.map { it.bpm }.average().roundToInt()} bpm")
     if (slept > 0) Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(NightBlue).padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,

@@ -386,7 +386,7 @@ struct SleepView: View {
         let main = night.mainGroupStarts
         let naps = night.sourceBlocks.filter { !main.contains($0.startTs) }.sorted { $0.effectiveStartTs < $1.effectiveStartTs }
         if !naps.isEmpty {
-            NapsCard(mainMin: night.stages.total > 0 ? night.stages.total : Double(night.session.endTs - night.session.effectiveStartTs) / 60, naps: naps,
+            NapsCard(mainMin: night.stages.asleep > 0 ? night.stages.asleep : Double(night.session.endTs - night.session.effectiveStartTs) / 60, naps: naps,
                      onEdit: { edit($0) }, onDelete: { deleting = $0 }) {
                 MainSleepFooter(source: nightSource(night), reason: mainSleepReasonText(night))
             }

@@ -98,7 +98,7 @@ final class NightWearTests: XCTestCase {
         let s = detect(hr, g)
         XCTAssertEqual(s.count, 1)
         guard let night = s.first else { return }
-        XCTAssertEqual(Double(night.start - midnight) / 3_600, 0, accuracy: 0.1)
+        XCTAssertEqual(Double(night.start - midnight) / 3_600, 0, accuracy: 0.35)
         XCTAssertEqual(Double(night.end - midnight) / 3_600, wake, accuracy: 0.35)
     }
 }

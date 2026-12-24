@@ -580,6 +580,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Spike-filtered, smoothed heart rate for the hero number. Null until data arrives. */
     val bpm: StateFlow<Int?> = _bpm.asStateFlow()
 
+    private val _pulse = MutableStateFlow<List<Pair<Long, Int>>>(emptyList())
+    /** The last minutes of heart rate, one reading a second at most, oldest first. */
+    internal val pulse: StateFlow<List<Pair<Long, Int>>> = _pulse.asStateFlow()
+
     // MARK: - Illness watch banner
 
     private val _healthAlert = MutableStateFlow<String?>(null)
@@ -1358,7 +1362,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         hrWindow.addLast(raw)
         while (hrWindow.size > hrWindowSize) hrWindow.removeFirst()
         val sorted = hrWindow.sorted()
-        _bpm.value = sorted[sorted.size / 2]
+        val rate = sorted[sorted.size / 2]
+        _bpm.value = rate
+        val now = System.currentTimeMillis() / 1000
+        _pulse.update { addPulse(it, now, rate) }
         captureWorkoutSample(_bpm.value!!)
     }
 
@@ -2546,6 +2553,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (realtimeWanters++ == 0) {
             resetSmoothing()
             ble.startRealtime()
+            recallPulse()
+        }
+    }
+
+    /** What the strap already stored of the last minutes, so the chart does not start empty. */
+    private fun recallPulse() {
+        viewModelScope.launch {
+            val now = System.currentTimeMillis() / 1000
+            val stored = runCatching { repository.hrSamplesUnion(activeStrapId, now - LIVE_WINDOW_SECONDS, now) }.getOrNull().orEmpty()
+            _pulse.update { live -> mergePulse(stored.map { it.ts to it.bpm }, live, now) }
         }
     }
 

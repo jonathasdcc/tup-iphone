@@ -67,6 +67,13 @@ class NoopApplication : Application() {
     /** The strength workout that is running, and everything the Training tab shows. */
     val training: com.noop.train.TrainHub by lazy { com.noop.train.TrainHub(this) }
 
+    /** Calls and messages on the wrist. */
+    internal val wrist: com.noop.notif.WristAlerts by lazy {
+        com.noop.notif.WristAlerts.create(
+            this, kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main),
+        ).also { alerts -> ble.onCallTap = alerts::tapped }
+    }
+
     /** Process-wide Room-backed store. One instance shared by the UI and the background service. */
     val repository: WhoopRepository by lazy {
         WhoopRepository(WhoopDatabase.get(this))

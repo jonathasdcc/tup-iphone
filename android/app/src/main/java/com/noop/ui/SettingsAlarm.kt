@@ -39,6 +39,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.noop.R
+import com.noop.notif.WristPrefs
 import com.noop.alarm.WakePlan
 import com.noop.ble.LiveState
 import java.time.DayOfWeek
@@ -223,6 +224,12 @@ internal fun AlertsPage(vm: AppViewModel, open: (SettingsPage) -> Unit) {
     )
     SetGroup(
         R.string.tuup_aj_av_strap,
+        {
+            SetRow(
+                uiString(R.string.tuup_wr_title), uiString(R.string.tuup_wr_row_n),
+                value = uiString(if (WristPrefs.any(context)) R.string.tuup_wr_on else R.string.tuup_wr_off),
+            ) { open(SettingsPage.WRIST) }
+        },
         {
             PrefSwitch(
                 uiString(SettingsPage.SITTING.titleRes), uiString(R.string.tuup_aj_av_sit_n, InactivityPrefs.thresholdMinutes(context)),

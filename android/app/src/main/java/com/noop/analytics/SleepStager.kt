@@ -1688,9 +1688,12 @@ object SleepStager {
         var minSleepDrops = 0
         var firstSleepStart = Long.MAX_VALUE
         var lastSleepEnd = 0L
+        runs = NightWear.joinAcrossSilence(runs, grav, wristOff, tzOffsetSeconds) { confirmSleepWithHR(it, hrS, baseline) }
         for (run in NightWear.splitAtHoles(runs, grav)) {
             if (run.stage != "sleep") continue
-            val p = NightWear.trimmed(run, grav, deltas, hrS)
+            val still = NightWear.trimmed(run, grav, deltas, hrS)
+            // Lying down is not falling asleep: the night begins with the sleep.
+            val p = still.copy(start = SleepOnset.find(still.start, still.end, grav, hrS, keep = minSleepS + 60))
             runIndex += 1
             sleepRunsSeen += 1
             firstSleepStart = minOf(firstSleepStart, p.start)

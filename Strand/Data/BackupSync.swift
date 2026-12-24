@@ -160,6 +160,16 @@ enum FolderBackup {
         set { UserDefaults.standard.set(min(max(newValue, 1), 100), forKey: keepKey) }
     }
     private static let dayMs = 24 * 60 * 60 * 1000
+    private static let everyKey = "backupSync.everyDays"
+    private static let failedKey = "backupSync.failed"
+
+    /// 1 = every day, 7 = every week.
+    static var everyDays: Int {
+        get { max(1, UserDefaults.standard.integer(forKey: everyKey)) }
+        set { UserDefaults.standard.set(newValue, forKey: everyKey) }
+    }
+    /// The last try did not work.
+    static var failed: Bool { UserDefaults.standard.bool(forKey: failedKey) }
 
     // MARK: - Persisted state
 
@@ -239,7 +249,7 @@ enum FolderBackup {
     /// the gap was never the choosing — it was that the result was unidentifiable afterwards. A user on
     /// the internal fallback saw a bare "Backups" and could not tell their backups were on-device only.
     static func folderLabel() -> String? {
-        if useInternalFolder { return String(localized: "NOOP (in Files)") }
+        if useInternalFolder { return T("ios_cp_in_files") }
         guard let path = resolveFolder()?.path else { return nil }
         let trail = folderTrail(path: path)
         if isICloudPath(path) {
@@ -301,6 +311,12 @@ enum FolderBackup {
     /// Returns true on success. Runs the whole-DB ZIP off the caller's thread; never touches UI.
     @discardableResult
     static func backupNow(checkpoint: @escaping () async -> Bool) async -> Bool {
+        let ok = await writeSnapshot(checkpoint: checkpoint)
+        UserDefaults.standard.set(!ok, forKey: failedKey)
+        return ok
+    }
+
+    private static func writeSnapshot(checkpoint: @escaping () async -> Bool) async -> Bool {
         guard let folder = resolveFolder() else { return false }
         let scoped = folder.startAccessingSecurityScopedResource()
         defer { if scoped { folder.stopAccessingSecurityScopedResource() } }
@@ -346,7 +362,7 @@ enum FolderBackup {
     static func catchUpIfDue(checkpoint: @escaping () async -> Bool) async {
         guard autoEnabled, hasFolder else { return }
         let nowMs = Int(Date().timeIntervalSince1970 * 1000.0)
-        guard nowMs - lastBackupMs >= dayMs else { return }
+        guard nowMs - lastBackupMs >= everyDays * dayMs else { return }
         await backupNow(checkpoint: checkpoint)
     }
 

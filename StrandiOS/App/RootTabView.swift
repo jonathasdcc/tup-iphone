@@ -89,7 +89,7 @@ struct RootTabView: View {
                                          "gymmuscles": .train(.muscles), "gymdays": .train(.days), "gymplan": .train(.plan("")), "gymset": .train(.settings), "awards": .awards, "tools": .settings(.tools), "strap": .settings(.strap), "profile": .settings(.profile), "alarm": .settings(.alarm),
                                          "alerts": .settings(.alerts), "personal": .settings(.personal), "look": .settings(.look), "data": .settings(.data), "about": .settings(.about),
                                          "advanced": .settings(.advanced), "learn": .learn(nil), "learnrecovery": .learn(.recovery), "learnstages": .learn(.stages), "chart": .trends(.figure(.hrv)),
-                                         "forecast": .forecast, "whathelps": .helps, "diary": .diary, "workouts": .workouts, "devices": .old(.devices), "tests": .old(.testCentre), "saving": .saving, "questions": .insight(.questions), "mood": .insight(.mood),
+                                         "forecast": .forecast, "livedetails": .liveDetails, "whathelps": .helps, "diary": .diary, "workouts": .workouts, "devices": .old(.devices), "tests": .old(.testCentre), "saving": .saving, "questions": .insight(.questions), "mood": .insight(.mood),
                                          "caffeine": .insight(.caffeine), "test": .insight(.test), "cost": .insight(.cost), "links": .insight(.links), "dose": .insight(.dose)]
         try? await Task.sleep(for: .seconds(6))
         if let page = value("--demo-push").flatMap({ pages[$0] }) { tabPaths[selectedTab].append(page) }

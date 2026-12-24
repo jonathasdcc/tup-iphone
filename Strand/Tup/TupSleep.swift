@@ -88,7 +88,7 @@ struct SleepHeroCard: View {
     let from: Int?
     let to: Int?
     private let base = Color(hex: "#0B1236")
-    private let stars: [(CGFloat, CGFloat)] = [(0.60, 0.16), (0.70, 0.34), (0.77, 0.12), (0.93, 0.44), (0.66, 0.50)]
+    private let stars: [(CGFloat, CGFloat)] = [(0.80, 0.58), (0.70, 0.34), (0.77, 0.12), (0.93, 0.44), (0.66, 0.50)]
 
     private var part: Double {
         if let asleepMin, let needMin, needMin > 0 { return min(1, asleepMin / needMin) }
@@ -96,7 +96,10 @@ struct SleepHeroCard: View {
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if let from, let to { Note("\(Night.clockString(from)) \u{2013} \(Night.clockString(to))") }
+            if let from, let to {
+                let awake = awakeMinutes(from, to, asleepMin).map { " \u{00B7} " + T("tuup_awake_min", spanShort($0)) } ?? ""
+                Note("\(Night.clockString(from)) \u{2013} \(Night.clockString(to))\(awake)")
+            }
             if let asleepMin {
                 CountUp(asleepMin, .number(44)) { spanText($0) }
             } else { Text("\u{2013}").nt(.number(44)) }
@@ -272,6 +275,11 @@ struct StagesOfNight: View {
     var body: some View {
         let real = night.realSegments.flatMap { $0.count >= 2 ? $0 : nil }
         let woken = real?.filter { $0.stage == .awake }.count ?? 0
+        // The waking time is what the night's own clock leaves beside the sleep, as on the card above.
+        let shown = night.stages.asleep > 0
+            ? Stages(awake: Double(awakeMinutes(night.session.effectiveStartTs, night.session.endTs, night.stages.asleep) ?? 0),
+                     light: night.stages.light, deep: night.stages.deep, rem: night.stages.rem)
+            : night.stages
         TCard {
             CardHead(T("tuup_stages")) { if woken > 0 { Note(woken == 1 ? T("ios_awake_one") : T("tuup_awakenings", woken)) } }
             if let real {
@@ -281,7 +289,7 @@ struct StagesOfNight: View {
                 NightPulse(points: nightHR).padding(.top, 14)
             }
             if night.stages.total > 0 {
-                StageRows(stages: night.stages, palette: style.stagePalette).padding(.top, 14)
+                StageRows(stages: shown, palette: style.stagePalette).padding(.top, 14)
             } else {
                 Text(T("l10n_sleep_screen_no_stage_data_recorded_for_this_93a86806")).nt(.subhead, Palette.textTertiary).padding(.top, 12)
             }
@@ -602,7 +610,7 @@ struct NapsCard<Footer: View>: View {
     @ViewBuilder let footer: () -> Footer
     @State private var why: Int?
 
-    private func minutes(_ n: CachedSleepSession) -> Double { Double(n.endTs - n.effectiveStartTs) / 60 }
+    private func minutes(_ n: CachedSleepSession) -> Double { napAsleepMinutes(n) }
     var body: some View {
         let napMin = naps.reduce(0) { $0 + minutes($1) }
         TCard {

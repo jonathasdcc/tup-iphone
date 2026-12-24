@@ -470,7 +470,7 @@ internal fun EventChip(icon: ImageVector, value: String, color: Color) {
 }
 
 @Composable
-internal fun EventRow(icon: ImageVector, value: String, color: Color, name: String, detail: String, onClick: (() -> Unit)? = null) {
+internal fun EventRow(icon: ImageVector, value: String, color: Color, name: String, detail: String, onClick: (() -> Unit)? = null, under: String? = null) {
     Row(
         Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).padding(vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -478,6 +478,9 @@ internal fun EventRow(icon: ImageVector, value: String, color: Color, name: Stri
         EventChip(icon, value, color)
         Spacer(Modifier.width(12.dp))
         Text(name, style = NoopType.body, color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-        Note(detail, Modifier.padding(start = 8.dp))
+        Column(Modifier.padding(start = 8.dp), horizontalAlignment = Alignment.End) {
+            Note(detail)
+            if (under != null) Note(under, color = Palette.textTertiary)
+        }
     }
 }

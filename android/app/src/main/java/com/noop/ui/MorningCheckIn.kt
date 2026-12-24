@@ -220,7 +220,10 @@ private fun FoundNight(total: Double, start: Long, end: Long, move: (Long, Long)
             Stepper(uiString(R.string.tuup_mo_woke), end, NightBlueDeep, OnNight) { move(0, it) }
         } else {
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("${clockOf(start)} \u2013 ${clockOf(end)}", style = NoopType.number(18f), color = OnNight, maxLines = 1, modifier = Modifier.weight(1f))
+                Column(Modifier.weight(1f)) {
+                    Text("${clockOf(start)} \u2013 ${clockOf(end)}", style = NoopType.number(18f), color = OnNight, maxLines = 1)
+                    awakeMinutes(start, end, total)?.let { Text(uiString(R.string.tuup_awake_min, spanShort(it)), style = NoopType.subhead, color = OnNight.copy(alpha = 0.75f), maxLines = 1) }
+                }
                 Box(
                     Modifier.height(44.dp).clip(RoundedCornerShape(14.dp)).background(NightBlueDeep).clickable(role = Role.Button) { adjusting = true }.padding(horizontal = 18.dp),
                     contentAlignment = Alignment.Center,

@@ -1164,14 +1164,15 @@ private fun SleepHeroCard(score: Double?, asleepMin: Double?, needMin: Double?, 
             val moon = Offset(size.width - 46.dp.toPx(), 44.dp.toPx())
             drawCircle(blue.copy(alpha = 0.9f), 17.dp.toPx(), moon)
             drawCircle(base, 15.dp.toPx(), Offset(moon.x + 8.dp.toPx(), moon.y - 6.dp.toPx()))
-            listOf(0.60f to 0.16f, 0.70f to 0.34f, 0.77f to 0.12f, 0.93f to 0.44f, 0.66f to 0.50f).forEachIndexed { i, (x, y) ->
+            listOf(0.80f to 0.58f, 0.70f to 0.34f, 0.77f to 0.12f, 0.93f to 0.44f, 0.66f to 0.50f).forEachIndexed { i, (x, y) ->
                 val glow = 0.35f + 0.55f * abs(kotlin.math.sin((twinkle + i * 0.21f) * Math.PI)).toFloat()
                 drawCircle(blue.copy(alpha = glow), (1.2f + i % 2 * 0.6f).dp.toPx(), Offset(size.width * x, size.height * y))
             }
         }
         Column(Modifier.fillMaxWidth().padding(Metrics.cardPadding)) {
             if (from != null && to != null) {
-                Text("${clockTimeLabel(from, is24h)} \u2013 ${clockTimeLabel(to, is24h)}", style = NoopType.subhead, color = Palette.textSecondary)
+                val awake = awakeMinutes(from, to, asleepMin)?.let { " \u00B7 " + uiString(R.string.tuup_awake_min, spanShort(it)) }.orEmpty()
+                Text("${clockTimeLabel(from, is24h)} \u2013 ${clockTimeLabel(to, is24h)}$awake", style = NoopType.subhead, color = Palette.textSecondary)
             }
             CountUpText(
                 value = asleepMin ?: 0.0, format = { if (asleepMin == null) "\u2013" else spanText(it) },
@@ -1310,7 +1311,11 @@ private fun Hero(
                 )
             }
         } else {
-            val s = display.stages
+            // The waking time is what the night's own clock leaves beside the sleep, as on the card above;
+            // read off the efficiency it kept its old size after the times were changed by hand.
+            val onset = windowOnsetTs ?: session?.effectiveStartTs
+            val wake = windowWakeTs ?: session?.endTs
+            val s = display.stages.let { if (onset != null && wake != null && it.asleep > 0) it.copy(awake = (awakeMinutes(onset, wake, it.asleep) ?: 0).toDouble()) else it }
             // Times woken, counted off the night's own segments; a night without them says nothing.
             val woken = display.realSegments?.count { it.first.equals("awake", ignoreCase = true) || it.first.equals("wake", ignoreCase = true) }
             val subtitle = woken?.takeIf { it > 0 }?.let { uiString(R.string.tuup_awakenings, it) }.orEmpty()
@@ -1478,7 +1483,7 @@ private fun Hero(
             // is efficiency-derived. Window fallback only for a stage-less stub day, unchanged from before.
             val mainStages = groupStages
                 ?: parseSessionStages(SleepStageTotals.clampStagesToOnset(session.stagesJSON, session.effectiveStartTs))
-            val mainMin = mainStages?.let { it.awake + it.light + it.deep + it.rem }
+            val mainMin = mainStages?.let { it.light + it.deep + it.rem }?.takeIf { it > 0 }
                 ?: (session.endTs - session.effectiveStartTs) / 60.0
             NapsCard(
                 main = session,
@@ -1517,7 +1522,7 @@ private fun NapsCard(
     // Active strap is an Oura ring → a computed night's provenance reads "Oura" not "On-device" (C4).
     activeIsOura: Boolean = false,
 ) {
-    val napMin = naps.sumOf { (it.endTs - it.effectiveStartTs) / 60.0 }
+    val napMin = naps.sumOf(::napAsleepMinutes)
     NoopCard(padding = Metrics.space14, tint = Palette.restColor) {
         Column(verticalArrangement = Arrangement.spacedBy(Metrics.space12)) {
             Text(uiString(R.string.l10n_sleep_screen_daytime_sleep_871c03ca), style = NoopType.overline, color = Palette.textTertiary)
@@ -1830,6 +1835,10 @@ internal fun mainSleepReasonText(blocks: List<SleepSession>, habitualMidsleepSec
 }
 
 /** One Main / Nap(s) / Total cell: an overline label over a duration number. (#518) */
+/** Time really asleep in a nap, the figure that counts toward the sleep debt; its span where nothing was staged. */
+internal fun napAsleepMinutes(nap: SleepSession): Double =
+    decodedAsleepMinutes(nap.stagesJSON, nap.effectiveStartTs).takeIf { it > 0 } ?: ((nap.endTs - nap.effectiveStartTs) / 60.0)
+
 @Composable
 private fun NapSummaryCell(label: String, value: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
@@ -1858,7 +1867,7 @@ private fun NapRow(
     var showWhy by remember(nap.startTs) { mutableStateOf(false) }
     val napIs24h = ClockPrefs.uses24Hour(LocalContext.current)   // #1821
     val window = "${clockTimeLabel(nap.effectiveStartTs, napIs24h)} - ${clockTimeLabel(nap.endTs, napIs24h)}"
-    val durMin = (nap.endTs - nap.effectiveStartTs) / 60.0
+    val durMin = napAsleepMinutes(nap)
     Column(verticalArrangement = Arrangement.spacedBy(Metrics.space10)) {
         Row(
             modifier = Modifier.fillMaxWidth(),

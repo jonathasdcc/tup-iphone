@@ -161,6 +161,15 @@ fun AutoWorkoutNudgeCard(
         }
     }
 
+    SwipeAway(
+        key = w,
+        label = uiString(R.string.l10n_auto_workout_nudge_dismiss_this_workout_suggestion_52ace8f3),
+        onGone = {
+            AutoWorkoutPrefs.dismiss(context, w)
+            handledThisSession = true
+            candidate = null
+        },
+    ) {
     NoopCard(tint = Palette.accent) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(modifier = Modifier.fillMaxWidth()) {
@@ -244,6 +253,7 @@ fun AutoWorkoutNudgeCard(
                 ) { Text(uiString(R.string.l10n_auto_workout_nudge_not_a_workout_15c5f784), color = Palette.textSecondary) }
             }
         }
+    }
     }
 }
 
@@ -345,7 +355,12 @@ private suspend fun autoDetectCandidate(
     val detectedDismissed = repo.dismissedDetectedUnion(viewModel.deviceId)
         .map { it.startTs to it.endTs }
         .distinct()
+    val maxHr = ProfileStore.from(context).hrMax
     return candidates
         .filterNot { AutoWorkoutPrefs.isDismissed(it, legacyDismissed, detectedDismissed) }
-        .maxByOrNull { it.startSec }
+        .sortedByDescending { it.startSec }
+        .firstOrNull {
+            val gravity = repo.gravitySamplesUnion(viewModel.deviceId, it.startSec, it.endSec)
+            com.noop.analytics.WorkoutAsk.worthAsking(it, hr, gravity, restingHr, maxHr, nowSec)
+        }
 }

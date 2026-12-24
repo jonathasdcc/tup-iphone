@@ -1,5 +1,6 @@
 import StrandDesign
 import SwiftUI
+import WhoopStore
 
 // The Tup look: type, icons, words and the small pieces every main screen is built from.
 // Twin of the Android files Theme.kt (NoopType), TuupStyle.kt, TuupCharts.kt and HeroGauges.kt.
@@ -24,6 +25,22 @@ func oneDecimal(_ v: Double) -> String { String(format: "%.1f", locale: AppLangu
 func spanText(_ minutes: Double) -> String {
     let m = max(0, Int(minutes.rounded()))
     return "\(m / 60)h" + String(format: "%02d", m % 60)
+}
+
+/// "16 min", or "1h05" from an hour on.
+func spanShort(_ minutes: Int) -> String { minutes < 60 ? "\(minutes) min" : spanText(Double(minutes)) }
+
+/// The minutes awake between two times of a night, so that the times and the hours slept add up on screen.
+func awakeMinutes(_ from: Int, _ to: Int, _ asleepMin: Double?) -> Int? {
+    guard let slept = asleepMin.map({ Int($0.rounded()) }), slept > 0 else { return nil }
+    let awake = to / 60 - from / 60 - slept
+    return awake > 0 ? awake : nil
+}
+
+/// Time really asleep in a nap, the figure that counts toward the sleep debt; its span where nothing was staged.
+@MainActor func napAsleepMinutes(_ nap: CachedSleepSession) -> Double {
+    let slept = SleepView.decodedAsleepMinutes(nap.stagesJSON, effectiveStartTs: nap.effectiveStartTs)
+    return slept > 0 ? slept : Double(nap.endTs - nap.effectiveStartTs) / 60
 }
 
 func clockOf(_ sec: Int) -> String {
@@ -792,6 +809,7 @@ struct EventRow: View {
     let color: Color
     let name: String
     let detail: String
+    var under: String? = nil
     let onTap: (() -> Void)?
     var body: some View {
         let row = HStack(spacing: 0) {
@@ -800,7 +818,10 @@ struct EventRow: View {
                 Text(value).nt(NT.bodyNumber.bold()).lineLimit(1).minimumScaleFactor(0.8)
             }.frame(width: 76, height: 32).background(RoundedRectangle(cornerRadius: 10).fill(color.opacity(0.2)))
             Text(name).nt(.body).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 12)
-            Note(detail).padding(.leading, 8).layoutPriority(1)
+            VStack(alignment: .trailing, spacing: 0) {
+                Note(detail)
+                if let under { Text(under).nt(.subhead, Palette.textTertiary) }
+            }.padding(.leading, 8).layoutPriority(1)
         }.padding(.vertical, 5).contentShape(Rectangle())
         if let onTap { Button(action: onTap) { row }.buttonStyle(.plain) } else { row }
     }

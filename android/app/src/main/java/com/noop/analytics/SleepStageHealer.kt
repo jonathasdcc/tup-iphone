@@ -66,6 +66,8 @@ object SleepStageHealer {
         // observed gravity + step density, so turning it on is a no-op for any night too sparse to trust
         // (e.g. a WHOOP 4.0, which never emits a step sample at all).
         useMotionAwareWake: Boolean = false,
+        openStart: Boolean = true,
+        openEnd: Boolean = true,
     ): String? {
         val lo = start - 3_600L
         val hi = end + 3_600L
@@ -82,7 +84,7 @@ object SleepStageHealer {
         )
         // Only read when the refinement might actually use it — no point paying for it on the (default) off path.
         val steps = if (useMotionAwareWake) repo.stepSamples(deviceId, lo, hi, IntelligenceEngine.STREAM_LIMIT) else emptyList()
-        return restageFromSamples(start, end, grav, hr, rr, resp, useExperimentalSleepV2, steps, useMotionAwareWake)
+        return restageFromSamples(start, end, grav, hr, rr, resp, useExperimentalSleepV2, steps, useMotionAwareWake, openStart, openEnd)
     }
 
     /**
@@ -123,6 +125,8 @@ object SleepStageHealer {
         // just ran, reclassifying a hot-but-still wake segment to light. Default false, self-gated on
         // observed density either way — see [WakeMotionRefinement].
         useMotionAwareWake: Boolean = false,
+        openStart: Boolean = true,
+        openEnd: Boolean = true,
     ): String? {
         if (!isDense(grav, start, end)) return null
         val segs = if (useExperimentalSleepV2) {
@@ -131,8 +135,32 @@ object SleepStageHealer {
             SleepStager.stageSession(start = start, end = end, grav = grav, hr = hr, rr = rr, resp = resp)
         }
         val refined = WakeMotionRefinement.apply(segs, grav, steps, useMotionAwareWake)
-        return AnalyticsEngine.encodeStages(refined)
+        return AnalyticsEngine.encodeStages(asleepAtEnds(refined, openStart, openEnd))
     }
+
+    /**
+     * The stages of a window whose times a person set. They said when they fell asleep and when they woke, so
+     * waking time at the very ends is sleep of no known stage; waking in the middle of the night stays.
+     * [openStart] and [openEnd] are false where the night goes on in another piece: that end is not theirs.
+     */
+    internal fun asleepAtEnds(segments: List<StageSegment>, openStart: Boolean = true, openEnd: Boolean = true): List<StageSegment> {
+        val from = if (openStart) segments.indexOfFirst { it.stage != "wake" } else 0
+        val to = if (openEnd) segments.indexOfLast { it.stage != "wake" } else segments.lastIndex
+        if (segments.isEmpty() || (from < 0 && openStart) || (to < 0 && openEnd)) return segments
+        val out = ArrayList<StageSegment>()
+        segments.forEachIndexed { i, s ->
+            val stage = if (i < from || i > to) "light" else s.stage
+            val last = out.lastOrNull()
+            if (last != null && last.stage == stage) out[out.lastIndex] = last.copy(end = s.end) else out += s.copy(stage = stage)
+        }
+        return out
+    }
+
+    private fun mostlyAwake(stagesJSON: String?): Boolean =
+        SleepStageTotals.minutes(stagesJSON)?.let { it.asleep < it.inBed / 2 } ?: true
+
+    /** Pieces of one night are at most this far apart. */
+    private const val SAME_NIGHT_S = SleepStageTotals.NIGHT_TAIL_BRIDGE_MAX_MIN * 60L
 
     /**
      * Self-heal pass: re-derive stages from the now-available raw for every user-edited night in
@@ -171,8 +199,13 @@ object SleepStageHealer {
             // STRAP id (where the sensor streams live), not the computed namespace. Skip when the raw
             // isn't dense yet, or when the result already matches what's stored (steady state — no write).
             val newJSON = restageFromRaw(repo, strapDeviceId, row.effectiveStartTs, row.endTs,
-                useExperimentalSleepV2, useMotionAwareWake) ?: continue
+                useExperimentalSleepV2, useMotionAwareWake,
+                openStart = edited.none { it !== row && it.endTs <= row.effectiveStartTs && row.effectiveStartTs - it.endTs < SAME_NIGHT_S },
+                openEnd = edited.none { it !== row && it.effectiveStartTs >= row.endTs && it.effectiveStartTs - row.endTs < SAME_NIGHT_S },
+            ) ?: continue
             if (newJSON == row.stagesJSON) continue
+            // Known to be sleep: a staging that reads most of it as awake is the staging being wrong.
+            if (mostlyAwake(newJSON) && !mostlyAwake(row.stagesJSON)) continue
             // Keyed by the IMMUTABLE detected startTs (never effectiveStartTs) so it lands on the right
             // primary-key row; the DAO scopes the write to userEdited = 1.
             val n = repo.updateSleepStages(computedDeviceId, row.startTs, newJSON)

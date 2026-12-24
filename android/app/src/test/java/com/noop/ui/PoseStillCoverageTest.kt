@@ -72,11 +72,12 @@ class PoseStillCoverageTest {
     private val directManipulation = setOf("SleepScreen.kt")
 
     /**
-     * The one loop asked for in battery saver too: the particles in the battery bar, on screen only while the
-     * strap charges. Held still they read as a broken app, and the phone is often in saver right then. The
-     * opening in the same file is a one-shot. It must still obey the in-app switch, checked below.
+     * The loops asked for in battery saver too. The particles in the battery bar, on screen only while the
+     * strap charges: held still they read as a broken app, and the phone is often in saver right then (the
+     * opening in the same file is a one-shot). And the little heart on Live, which beats at the rate being
+     * read and rests between beats. Both must still obey the in-app switch, checked below.
      */
-    private val runsInBatterySaver = setOf("StrapEnergy.kt")
+    private val runsInBatterySaver = setOf("StrapEnergy.kt", "LiveBeat.kt")
 
     private fun animatingFiles(): List<File> =
         uiDir().walkTopDown()
@@ -105,7 +106,7 @@ class PoseStillCoverageTest {
     }
 
     @Test
-    fun theBatteryBarStillObeysTheInAppSwitch() {
+    fun whatRunsInBatterySaverStillObeysTheInAppSwitch() {
         for (name in runsInBatterySaver) {
             val code = stripComments(File(uiDir(), name).readText())
             assertTrue("$name must hold still under the in-app quiet-motion switch", code.contains("if (!running || quiet) return"))

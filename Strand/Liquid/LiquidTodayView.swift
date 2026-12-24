@@ -298,6 +298,7 @@ struct LiquidTodayView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: TM.gap) {
+                    VStack(spacing: 0) {
                     TodayTopBar(dayTitle: dayName(selectedLogicalDay), canGoBack: selectedDayOffset < earliestDayOffset,
                                 canGoForward: selectedDayOffset > 0, avatar: profile.avatarImageData,
                                 onPrevious: { openDay(selectedDayOffset + 1) }, onNext: { openDay(selectedDayOffset - 1) },
@@ -311,8 +312,10 @@ struct LiquidTodayView: View {
                                 .frame(minWidth: 320, minHeight: 360)
                                 .liquidPopoverAdaptation()
                         }
-                    // A raised health alert stays above the arranged block, so it cannot be moved out of sight.
-                    HealthAlertBanner()
+                    // Stays above the arranged block, so it cannot be moved out of sight. It shares the top bar's row, and
+                    // not one of its own, so its gap closes together with it.
+                    if isToday, let day = displayDay?.day, day == repo.days.last?.day { TodayAlert(day: day) }
+                    }
                     ActiveWorkoutIndicatorSection()
                     VStack(spacing: TM.gap) {
                         if emptyDay { EmptyDayCard { openDay(0) } } else { ForEach(sectionOrder) { section($0) } }

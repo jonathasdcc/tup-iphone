@@ -3,11 +3,18 @@ package com.noop.ui
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
+import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.noop.cloud.CopyPlace
+import com.noop.cloud.CopyProblem
+import com.noop.cloud.SafeCopy
 import com.noop.data.DataBackup
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -15,13 +22,14 @@ import java.util.Locale
 import java.util.TimeZone
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Backup & Sync (Phase 1 - folder destination). Writes the full `.noopbak` snapshot (the existing
  * [DataBackup] whole-DB format) into a user-chosen folder (a SAF tree), on demand and on an opt-in
- * daily schedule. Point that folder at a desktop Google Drive / Dropbox sync client (or a phone sync
- * app) and you get off-device backup with NO in-app cloud account, no OAuth, no secrets - NOOP only
- * ever writes a local file; the user's own sync client does any upload.
+ * schedule. The copy can also go to the person's Google Drive or to a file of another cloud: that part is
+ * [SafeCopy]; this file keeps the folder, the schedule and what is remembered about both.
  *
  * DESIGN
  * - Snapshots are timestamped and immutable. "Restore" REPLACES the live DB (whole-DB snapshot,
@@ -208,11 +216,10 @@ object BackupSync {
         }
     }
 
-    /** Run one backup into the persisted folder, prune to [BackupSyncPrefs.keepCount], stamp last-backup. */
-    fun backupNow(context: Context): Boolean {
+    /** One backup into the persisted folder, pruned to [BackupSyncPrefs.keepCount]. Called by [SafeCopy.run]. */
+    internal fun folderCopy(context: Context): Boolean {
         val treeUri = BackupSyncPrefs.treeUri(context) ?: return false
         writeSnapshot(context, treeUri) ?: return false
-        BackupSyncPrefs.setLastBackupMs(context, System.currentTimeMillis())
         prune(context, treeUri)
         return true
     }
@@ -278,59 +285,78 @@ object BackupSync {
 
     private const val WORK = "noop_backup_sync_daily"
 
+    /** What the copy needs from the phone to run by itself. A folder needs nothing. */
+    private fun needs(context: Context): Constraints = Constraints.Builder().setRequiredNetworkType(
+        when {
+            BackupSyncPrefs.place(context) == CopyPlace.FOLDER -> NetworkType.NOT_REQUIRED
+            BackupSyncPrefs.wifiOnly(context) -> NetworkType.UNMETERED
+            else -> NetworkType.CONNECTED
+        },
+    ).build()
+
     /**
-     * (Re)schedule (or cancel) the daily auto-backup from the persisted state. No-op + cancels when the
-     * feature is off or no folder is chosen, so toggling off stops the writes. KEEP so re-enabling or a
-     * reboot doesn't stack duplicate daily jobs. Wrap call sites so a WorkManager hiccup never throws.
+     * (Re)schedule (or cancel) the automatic copy from the persisted state. The job wakes every day and
+     * copies when one is due, so a weekly copy that failed is tried again the next day and not a week later.
+     * KEEP so an already-scheduled job keeps its anchor rather than resetting on every app-start; a change
+     * of time, place or network goes through [applyTimeChange].
      */
     fun reschedule(context: Context) {
         val wm = WorkManager.getInstance(context.applicationContext)
-        if (!BackupSyncPrefs.autoEnabled(context) || BackupSyncPrefs.treeUri(context) == null) {
+        if (!BackupSyncPrefs.autoEnabled(context) || BackupSyncPrefs.place(context) == CopyPlace.NONE) {
             wm.cancelUniqueWork(WORK)
+            wm.cancelUniqueWork(CATCH_UP)
             return
         }
-        // Anchor the first run to the next chosen time-of-day, then repeat daily. KEEP so an already-
-        // scheduled job keeps its anchor rather than resetting on every app-start (matches
-        // DebugExportScheduler); toggling auto off/on OR changing the time via [applyTimeChange]
-        // re-anchors. On-launch [catchUpIfDue] still covers any missed day regardless of timing.
         val req = PeriodicWorkRequestBuilder<BackupSyncWorker>(1, TimeUnit.DAYS)
             .setInitialDelay(delayToNextBackupMs(minuteOfDay = BackupSyncPrefs.backupMinute(context)), TimeUnit.MILLISECONDS)
+            .setConstraints(needs(context))
             .build()
         wm.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, req)
     }
 
-    /** Re-anchor the daily backup to the (just-changed) [BackupSyncPrefs.backupMinute] immediately —
-     *  cancel then reschedule, since KEEP would otherwise leave the old time in place. */
+    /** Re-anchor the automatic copy right after its time, place or network changed: cancel then
+     *  reschedule, since KEEP would otherwise leave the old settings in place. */
     fun applyTimeChange(context: Context) {
         WorkManager.getInstance(context.applicationContext).cancelUniqueWork(WORK)
         reschedule(context)
     }
 
+    /** Whether the automatic copy should run at [nowMs]. A copy made by hand in the evening does not
+     *  skip the one of that night, and one that ran late does not push the next a day away. */
+    fun isDue(lastOkMs: Long, everyDays: Int, nowMs: Long): Boolean = nowMs - lastOkMs >= everyDays * DAY_MS - DUE_SLACK_MS
+
     /**
-     * On-launch CATCH-UP backup. Must-fix #4: deferred off the launch-critical path and run fully off
-     * the main thread by the CALLER (MainActivity launches this on Dispatchers.IO after the critical
-     * startup work). Gated on the toggle being ON, a folder being set, and it being at least a day since
-     * the last backup. Cheap to call when off (two SharedPreferences reads, no I/O). Returns true if it
-     * actually wrote a backup.
+     * On-launch CATCH-UP: a copy that is late runs as soon as the phone has what it needs. Only queues the
+     * work, so it finishes even if the app is closed again. Returns true when it was queued.
      */
     fun catchUpIfDue(context: Context, nowMs: Long = System.currentTimeMillis()): Boolean {
-        if (!BackupSyncPrefs.autoEnabled(context)) return false
-        if (BackupSyncPrefs.treeUri(context) == null) return false
-        if (!isCatchUpDue(BackupSyncPrefs.lastBackupMs(context), nowMs)) return false
-        return backupNow(context)
+        if (!BackupSyncPrefs.autoEnabled(context) || BackupSyncPrefs.place(context) == CopyPlace.NONE) return false
+        if (nowMs - BackupSyncPrefs.lastBackupMs(context) < BackupSyncPrefs.everyDays(context) * DAY_MS) return false
+        WorkManager.getInstance(context.applicationContext).enqueueUniqueWork(
+            CATCH_UP, ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<BackupSyncWorker>().setConstraints(needs(context)).build(),
+        )
+        return true
     }
+
+    private const val CATCH_UP = "noop_backup_sync_catch_up"
+    private const val DUE_SLACK_MS = 20L * 60L * 60L * 1000L
 }
 
 /**
- * The worker that performs one scheduled backup. Re-checks the toggle (a stale enqueued job from before
- * the user turned auto off must not fire) and writes one snapshot into the chosen folder. A transient
- * failure (e.g. the folder's sync app has the tree busy) returns retry rather than poisoning the chain.
+ * The worker that performs one scheduled copy. Re-checks the toggle and that one is due (a stale job, or one
+ * that follows a copy made by hand, must not fire). What can pass by itself is tried again a few times; what
+ * needs the person waits for them in Settings.
  */
 class BackupSyncWorker(appContext: Context, params: WorkerParameters) :
     CoroutineWorker(appContext, params) {
-    override suspend fun doWork(): Result {
-        if (!BackupSyncPrefs.autoEnabled(applicationContext)) return Result.success()
-        return if (BackupSync.backupNow(applicationContext)) Result.success() else Result.retry()
+    override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        val c = applicationContext
+        if (!BackupSyncPrefs.autoEnabled(c) || !BackupSync.isDue(BackupSyncPrefs.lastBackupMs(c), BackupSyncPrefs.everyDays(c), System.currentTimeMillis())) return@withContext Result.success()
+        when (SafeCopy.run(c)) {
+            null -> Result.success()
+            CopyProblem.OFFLINE, CopyProblem.SERVER, CopyProblem.LOCAL -> if (runAttemptCount < 4) Result.retry() else Result.success()
+            else -> Result.success()
+        }
     }
 }
 
@@ -358,6 +384,50 @@ object BackupSyncPrefs {
         p(c).getInt("backup_minute", BackupSync.BACKUP_MINUTE_OF_DAY).coerceIn(0, 24 * 60 - 1)
     fun setBackupMinute(c: Context, m: Int) =
         p(c).edit().putInt("backup_minute", m.coerceIn(0, 24 * 60 - 1)).apply()
+
+    /** Where the copy goes. A folder chosen before there was a choice still counts. */
+    fun place(c: Context): CopyPlace = p(c).getString("place", null)?.let { n -> CopyPlace.entries.firstOrNull { it.name == n } }
+        ?: if (treeUri(c) != null) CopyPlace.FOLDER else CopyPlace.NONE
+
+    /** A new place starts from zero: the date of the copy in the old one says nothing about it. */
+    fun setPlace(c: Context, place: CopyPlace) = p(c).edit().putString("place", place.name).remove("last_ms").remove("problem").apply()
+
+    fun fileUri(c: Context): Uri? = p(c).getString("file_uri", null)?.let(Uri::parse)
+    fun setFileUri(c: Context, uri: Uri) = p(c).edit().putString("file_uri", uri.toString()).apply()
+
+    fun driveId(c: Context): String? = p(c).getString("drive_id", null)
+
+    /** The copy this phone writes from now on. Also ends any taking over that was going on. */
+    fun setDriveId(c: Context, id: String?) = p(c).edit().putString("drive_id", id).remove("drive_adopted").apply()
+
+    /** A copy just brought back: this phone may replace it although another installation wrote it.
+     *  Written at once, because the app restarts right after. */
+    fun adopt(c: Context, id: String) { p(c).edit().putString("drive_id", id).putString("drive_adopted", id).putString("place", CopyPlace.DRIVE.name).putBoolean("auto", true).remove("problem").commit() }
+    fun adopted(c: Context): String? = p(c).getString("drive_adopted", null)
+
+    fun email(c: Context): String? = p(c).getString("email", null)
+    fun setEmail(c: Context, email: String?) = p(c).edit().putString("email", email).apply()
+
+    /** A random name for this installation, so two phones never write over each other's copy. */
+    fun install(c: Context): String = p(c).getString("install", null)
+        ?: java.util.UUID.randomUUID().toString().also { p(c).edit().putString("install", it).commit() }
+
+    /** 1 = every day, 7 = every week. */
+    fun everyDays(c: Context): Int = p(c).getInt("every_days", 1)
+    fun setEveryDays(c: Context, days: Int) = p(c).edit().putInt("every_days", days).apply()
+
+    fun wifiOnly(c: Context): Boolean = p(c).getBoolean("wifi_only", true)
+    fun setWifiOnly(c: Context, on: Boolean) = p(c).edit().putBoolean("wifi_only", on).apply()
+
+    fun problem(c: Context): CopyProblem? = p(c).getString("problem", null)?.let { n -> CopyProblem.entries.firstOrNull { it.name == n } }
+
+    /** How the last try went; [problem] null is a copy that worked. */
+    fun setResult(c: Context, problem: CopyProblem?, now: Long) = p(c).edit().apply {
+        if (problem == null) remove("problem").putLong("last_ms", now) else putString("problem", problem.name)
+    }.apply()
+
+    /** Someone new to this choice keeps one file; whoever already had copies in a folder keeps their number. */
+    fun keepChosen(c: Context): Boolean = p(c).contains("keep")
 
     fun lastBackupMs(c: Context): Long = p(c).getLong("last_ms", 0L)
     fun setLastBackupMs(c: Context, ms: Long) = p(c).edit().putLong("last_ms", ms).apply()

@@ -410,6 +410,125 @@
         }
       }
     },
+    "ios_cp_cloud_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a folder. It stays out of the phone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma pasta. Fica fora do celular"
+          }
+        }
+      }
+    },
+    "ios_cp_connect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a folder"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher uma pasta"
+          }
+        }
+      }
+    },
+    "ios_cp_failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy could not be saved"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cópia não foi salva"
+          }
+        }
+      }
+    },
+    "ios_cp_in_files": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tup, on this iPhone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tup, neste iPhone"
+          }
+        }
+      }
+    },
+    "ios_cp_intro_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the phone breaks or you delete the app, you bring everything back from the copy."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se o celular quebrar ou você apagar o app, é só trazer tudo de volta da cópia."
+          }
+        }
+      }
+    },
+    "ios_cp_local": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tup talks to the strap and keeps everything on the phone. Only your copy leaves it, to the place you choose."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tup fala com a pulseira e guarda tudo no celular. Só sai a sua cópia, para o lugar que você escolher."
+          }
+        }
+      }
+    },
+    "ios_cp_open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done when you open Tup"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feita quando você abre o Tup"
+          }
+        }
+      }
+    },
     "ios_f_same": {
       "extractionState": "manual",
       "localizations": {
@@ -780,6 +899,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "mais"
+          }
+        }
+      }
+    },
+    "ios_nb_card": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHOOP or NOOP"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHOOP ou NOOP"
+          }
+        }
+      }
+    },
+    "ios_nb_card_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your full WHOOP history (.zip, from app.whoop.com, Data Management) or a NOOP backup (.noopbak)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu histórico da WHOOP (.zip, em app.whoop.com, Data Management) ou um backup do NOOP (.noopbak)."
           }
         }
       }
@@ -1668,6 +1821,125 @@
         }
       }
     },
+    "ios_v030_a": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tup takes the NOOP backup (.noopbak) as well as the WHOOP file. It adds the days you are missing and never changes what you already have."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tup aceita o backup do NOOP (.noopbak), além do arquivo da WHOOP. Ele soma os dias que faltam e não mexe no que você já tem."
+          }
+        }
+      }
+    },
+    "ios_v030_b": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep and naps begin when you fall asleep, not when you lie down. The time awake shows beside the hours slept."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O sono e a soneca começam quando você pega no sono, não quando deita. O tempo acordado aparece ao lado das horas dormidas."
+          }
+        }
+      }
+    },
+    "ios_v030_c": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trends starts with your six metrics, then your progress in one list."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tendências começa pelas suas seis métricas e, depois, seu progresso em uma lista só."
+          }
+        }
+      }
+    },
+    "ios_v030_d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live is simpler and no longer moves around while the strap connects."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao vivo ficou mais simples e não muda mais de lugar enquanto a pulseira conecta."
+          }
+        }
+      }
+    },
+    "ios_v030_e": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings tells you whether your data has a copy, and Tup can make one in iCloud Drive by itself, every day or every week."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os Ajustes mostram se seus dados têm cópia, e o Tup pode salvar uma no iCloud Drive sozinho, todo dia ou toda semana."
+          }
+        }
+      }
+    },
+    "ios_v030_f": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed: changing the times of a night by hand also changes the hours slept."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrigido: ajustar o horário da noite na mão também ajusta as horas dormidas."
+          }
+        }
+      }
+    },
+    "ios_v030_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring your NOOP history, and a clearer Tup"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traga seu histórico do NOOP, e um Tup mais claro"
+          }
+        }
+      }
+    },
     "ios_wk_each": {
       "extractionState": "manual",
       "localizations": {
@@ -2008,23 +2280,6 @@
         }
       }
     },
-    "l10n_live_screen_reconnect_drops_the_current_link_if_afc27801": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reconnect drops the current link, if any, and connects to the ring again. To pair or switch bands, open Devices."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voltar a ligar termina a conexão atual, se existir, e liga-se novamente ao anel. Para parear ou mudar de banda, abra Dispositivos."
-          }
-        }
-      }
-    },
     "l10n_live_screen_reconnect_ring_3111ab8f": {
       "extractionState": "manual",
       "localizations": {
@@ -2042,40 +2297,6 @@
         }
       }
     },
-    "l10n_live_screen_scan_and_connect_to_start_a_3e27b47b": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scan and connect to start a live stream."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para ver seus batimentos ao vivo."
-          }
-        }
-      }
-    },
-    "l10n_live_screen_start_a_live_stream_419bf5aa": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start a live stream"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conecte sua pulseira"
-          }
-        }
-      }
-    },
     "l10n_live_screen_start_workout_d0f3f2cd": {
       "extractionState": "manual",
       "localizations": {
@@ -2089,23 +2310,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciar treino"
-          }
-        }
-      }
-    },
-    "l10n_live_screen_strap_02b88eeb": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strap"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pulseira"
           }
         }
       }
@@ -6377,40 +6581,6 @@
         }
       }
     },
-    "tuup_aj_d_auto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatic copy"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cópia automática"
-          }
-        }
-      }
-    },
-    "tuup_aj_d_auto_n": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every day, in the folder you choose"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo dia, na pasta que você escolher"
-          }
-        }
-      }
-    },
     "tuup_aj_d_before": {
       "extractionState": "manual",
       "localizations": {
@@ -7108,23 +7278,6 @@
         }
       }
     },
-    "tuup_aj_d_stale": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It is late. Choose the folder again."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Está atrasada. Escolha a pasta de novo."
-          }
-        }
-      }
-    },
     "tuup_aj_d_sure": {
       "extractionState": "manual",
       "localizations": {
@@ -7291,40 +7444,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meus dados"
-          }
-        }
-      }
-    },
-    "tuup_aj_data_auto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copied every day"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cópia todo dia"
-          }
-        }
-      }
-    },
-    "tuup_aj_data_none": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No copy yet"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem cópia"
           }
         }
       }
@@ -16713,6 +16832,23 @@
         }
       }
     },
+    "tuup_awake_min": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ awake"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ acordado"
+          }
+        }
+      }
+    },
     "tuup_awakenings": {
       "extractionState": "manual",
       "localizations": {
@@ -16743,23 +16879,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voltar para hoje"
-          }
-        }
-      }
-    },
-    "tuup_battery": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Battery"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bateria"
           }
         }
       }
@@ -16968,6 +17087,397 @@
         }
       }
     },
+    "tuup_cp_auto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save by itself"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar sozinho"
+          }
+        }
+      }
+    },
+    "tuup_cp_choose": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose again"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher de novo"
+          }
+        }
+      }
+    },
+    "tuup_cp_daily": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every day"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo dia"
+          }
+        }
+      }
+    },
+    "tuup_cp_data_sum": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring in and take out"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trazer e levar"
+          }
+        }
+      }
+    },
+    "tuup_cp_intro": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your data outside the phone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarde seus dados fora do celular"
+          }
+        }
+      }
+    },
+    "tuup_cp_intro_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the phone breaks or you remove the app, just sign in again and everything comes back."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se o celular quebrar ou você apagar o app, é só entrar de novo e tudo volta."
+          }
+        }
+      }
+    },
+    "tuup_cp_keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep my data safe"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar meus dados"
+          }
+        }
+      }
+    },
+    "tuup_cp_last": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last one that worked: %1$@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última que deu certo: %1$@."
+          }
+        }
+      }
+    },
+    "tuup_cp_later": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora não"
+          }
+        }
+      }
+    },
+    "tuup_cp_none_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the phone breaks or you remove the app, you lose everything."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se o celular quebrar ou você apagar o app, perde tudo."
+          }
+        }
+      }
+    },
+    "tuup_cp_off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligado"
+          }
+        }
+      }
+    },
+    "tuup_cp_p_gone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tup can no longer open the place you chose. Choose it again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tup não consegue mais abrir o lugar escolhido. Escolha de novo."
+          }
+        }
+      }
+    },
+    "tuup_cp_phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only on the phone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só no celular"
+          }
+        }
+      }
+    },
+    "tuup_cp_phone_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lose the phone, lose the copy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se perder o celular, perde a cópia"
+          }
+        }
+      }
+    },
+    "tuup_cp_sending": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving your data…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvando seus dados…"
+          }
+        }
+      }
+    },
+    "tuup_cp_t_first": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the first copy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando a primeira cópia"
+          }
+        }
+      }
+    },
+    "tuup_cp_t_folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy saved in the folder"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cópia salva na pasta"
+          }
+        }
+      }
+    },
+    "tuup_cp_t_late": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy is late"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cópia está atrasada"
+          }
+        }
+      }
+    },
+    "tuup_cp_t_none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data is only on this phone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus dados só estão neste celular"
+          }
+        }
+      }
+    },
+    "tuup_cp_t_off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic copy is off"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cópia automática desligada"
+          }
+        }
+      }
+    },
+    "tuup_cp_wait": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Save now."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque em Salvar agora."
+          }
+        }
+      }
+    },
+    "tuup_cp_weekly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every week"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toda semana"
+          }
+        }
+      }
+    },
+    "tuup_cp_where": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where to save"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onde salvar"
+          }
+        }
+      }
+    },
     "tuup_credits_body": {
       "extractionState": "manual",
       "localizations": {
@@ -17083,23 +17593,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sono atrasado"
-          }
-        }
-      }
-    },
-    "tuup_disconnect": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disconnect"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desconectar"
           }
         }
       }
@@ -29667,6 +30160,23 @@
         }
       }
     },
+    "tuup_live_above": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Above rest"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acima do repouso"
+          }
+        }
+      }
+    },
     "tuup_live_at_rest": {
       "extractionState": "manual",
       "localizations": {
@@ -29680,6 +30190,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Só parado"
+          }
+        }
+      }
+    },
+    "tuup_live_away": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strap not connected"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulseira desconectada"
           }
         }
       }
@@ -29701,6 +30228,23 @@
         }
       }
     },
+    "tuup_live_buzz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find it by its buzz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achar pela vibração"
+          }
+        }
+      }
+    },
     "tuup_live_buzz_zone": {
       "extractionState": "manual",
       "localizations": {
@@ -29714,6 +30258,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vibrar na zona 5"
+          }
+        }
+      }
+    },
+    "tuup_live_connecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to the strap"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectando na pulseira"
+          }
+        }
+      }
+    },
+    "tuup_live_details": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart details"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalhes do coração"
+          }
+        }
+      }
+    },
+    "tuup_live_falling": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slowing down"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desacelerando"
           }
         }
       }
@@ -29735,6 +30330,40 @@
         }
       }
     },
+    "tuup_live_last5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 5 minutes"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos 5 minutos"
+          }
+        }
+      }
+    },
+    "tuup_live_low_high": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld to %2$ld bpm"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld a %2$ld bpm"
+          }
+        }
+      }
+    },
     "tuup_live_measuring": {
       "extractionState": "manual",
       "localizations": {
@@ -29752,19 +30381,70 @@
         }
       }
     },
-    "tuup_live_searching": {
+    "tuup_live_minute": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searching"
+            "value": "Last minute"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Procurando"
+            "value": "Último minuto"
+          }
+        }
+      }
+    },
+    "tuup_live_rest_is": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your rest is %1$ld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu repouso é %1$ld"
+          }
+        }
+      }
+    },
+    "tuup_live_rising": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speeding up"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acelerando"
+          }
+        }
+      }
+    },
+    "tuup_live_steady": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steady"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estável"
           }
         }
       }
@@ -30602,6 +31282,448 @@
         }
       }
     },
+    "tuup_nh_answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld answer"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld resposta"
+          }
+        }
+      }
+    },
+    "tuup_nh_answers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld answers"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld respostas"
+          }
+        }
+      }
+    },
+    "tuup_nh_ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring in this backup?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trazer este backup?"
+          }
+        }
+      }
+    },
+    "tuup_nh_beat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld heart reading"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld leitura do coração"
+          }
+        }
+      }
+    },
+    "tuup_nh_beats": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld heart readings"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld leituras do coração"
+          }
+        }
+      }
+    },
+    "tuup_nh_bring": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring in"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trazer"
+          }
+        }
+      }
+    },
+    "tuup_nh_button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import NOOP backup (.noopbak)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar backup do NOOP (.noopbak)"
+          }
+        }
+      }
+    },
+    "tuup_nh_day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld day"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld dia"
+          }
+        }
+      }
+    },
+    "tuup_nh_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld days"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld dias"
+          }
+        }
+      }
+    },
+    "tuup_nh_done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History added"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histórico adicionado"
+          }
+        }
+      }
+    },
+    "tuup_nh_e_damaged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup is damaged. Make a new one in NOOP and try again. Your data in Tup did not change."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este backup está com defeito. Faça outro no NOOP e tente de novo. Seus dados no Tup não mudaram."
+          }
+        }
+      }
+    },
+    "tuup_nh_e_join": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong while joining the history. Your data in Tup did not change. Check the free space and try again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algo deu errado ao juntar o histórico. Seus dados no Tup não mudaram. Veja se há espaço livre e tente de novo."
+          }
+        }
+      }
+    },
+    "tuup_nh_e_other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is not a NOOP backup. Choose the file that ends in .noopbak."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este arquivo não é um backup do NOOP. Escolha o que termina em .noopbak."
+          }
+        }
+      }
+    },
+    "tuup_nh_from": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From NOOP"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do NOOP"
+          }
+        }
+      }
+    },
+    "tuup_nh_from_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup made by the NOOP app (.noopbak)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O backup feito pelo app NOOP (.noopbak)"
+          }
+        }
+      }
+    },
+    "tuup_nh_keeps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is already in Tup stays as it is. Only what is missing comes in."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que já está no Tup fica como está. Só entra o que falta."
+          }
+        }
+      }
+    },
+    "tuup_nh_kept": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld days were already in Tup and stayed as they were."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld dias já estavam no Tup e ficaram como estavam."
+          }
+        }
+      }
+    },
+    "tuup_nh_kept_one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld day was already in Tup and stayed as it was."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld dia já estava no Tup e ficou como estava."
+          }
+        }
+      }
+    },
+    "tuup_nh_night": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld night"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld noite"
+          }
+        }
+      }
+    },
+    "tuup_nh_nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld nights"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld noites"
+          }
+        }
+      }
+    },
+    "tuup_nh_same_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There was nothing in this backup that Tup still needed. Nothing changed."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não havia nada neste backup que faltasse no Tup. Nada mudou."
+          }
+        }
+      }
+    },
+    "tuup_nh_span": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %1$@ to %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %1$@ a %2$@"
+          }
+        }
+      }
+    },
+    "tuup_nh_stranger": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Careful: the nights in this backup do not match yours. It looks like another person’s. Once joined, the two histories cannot be separated."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atenção: as noites deste backup não batem com as suas. Parece ser de outra pessoa. Depois de juntar, não dá para separar os dois históricos."
+          }
+        }
+      }
+    },
+    "tuup_nh_workout": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld workout"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld treino"
+          }
+        }
+      }
+    },
+    "tuup_nh_workouts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld workouts"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$ld treinos"
+          }
+        }
+      }
+    },
+    "tuup_nh_yours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use only your own backup. Once joined, the two histories cannot be separated."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use só um backup seu. Depois de juntar, não dá para separar os dois históricos."
+          }
+        }
+      }
+    },
     "tuup_night_partial": {
       "extractionState": "manual",
       "localizations": {
@@ -30863,13 +31985,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Everything stays on your phone"
+            "value": "Your data belongs only to you"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tudo fica no seu celular"
+            "value": "Seus dados são só seus"
           }
         }
       }
@@ -30959,23 +32081,6 @@
         }
       }
     },
-    "tuup_rescan": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search again"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Procurar"
-          }
-        }
-      }
-    },
     "tuup_rest_today": {
       "extractionState": "manual",
       "localizations": {
@@ -31040,40 +32145,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nota"
-          }
-        }
-      }
-    },
-    "tuup_searching": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Searching"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Procurando"
-          }
-        }
-      }
-    },
-    "tuup_session": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Session"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sessão"
           }
         }
       }
@@ -32115,6 +33186,23 @@
         }
       }
     },
+    "tuup_swipe_away": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss this notice"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispensar este aviso"
+          }
+        }
+      }
+    },
     "tuup_sync": {
       "extractionState": "manual",
       "localizations": {
@@ -32438,6 +33526,23 @@
         }
       }
     },
+    "tuup_tr_before": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "before %1$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "antes %1$@"
+          }
+        }
+      }
+    },
     "tuup_tr_below_range": {
       "extractionState": "manual",
       "localizations": {
@@ -32519,6 +33624,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Confira sua idade, peso e altura em Ajustes."
+          }
+        }
+      }
+    },
+    "tuup_tr_day_by_day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day by day"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dia a dia"
           }
         }
       }
@@ -33832,6 +34954,23 @@
         }
       }
     },
+    "tuup_tr_progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your progress"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu progresso"
+          }
+        }
+      }
+    },
     "tuup_tr_real_age": {
       "extractionState": "manual",
       "localizations": {
@@ -33930,6 +35069,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rotina"
+          }
+        }
+      }
+    },
+    "tuup_tr_same": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "same"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "igual"
           }
         }
       }
@@ -34100,23 +35256,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estável"
-          }
-        }
-      }
-    },
-    "tuup_tr_steps_a_day": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Steps a day"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passos por dia"
           }
         }
       }
@@ -34423,6 +35562,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tira"
+          }
+        }
+      }
+    },
+    "tuup_v43_a": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The notice at the top of the home page leaves when you drag it to either side. It comes back only if another night raises one."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O aviso no topo da página inicial sai quando você arrasta para um dos lados. Só volta se outra noite der aviso."
+          }
+        }
+      }
+    },
+    "tuup_v43_b": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed: walking around the house no longer looks like a workout. The question comes only with movement and an effort that lasts."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrigido: andar pela casa não parece mais treino. A pergunta só vem com movimento e um esforço que dura."
+          }
+        }
+      }
+    },
+    "tuup_v44_f": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Award badges are sharp at any size: they are now drawn, not photographed."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os emblemas das conquistas ficam nítidos em qualquer tamanho: agora são desenhados na hora."
           }
         }
       }

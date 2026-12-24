@@ -66,6 +66,7 @@ internal fun SetRow(
     tint: Color = Palette.textSecondary,
     titleColor: Color = Palette.textPrimary,
     chevron: Boolean = true,
+    leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
 ) {
@@ -76,6 +77,7 @@ internal fun SetRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        leading?.invoke()
         if (icon != null) TileIcon(icon, tint, size = 34.dp)
         SetWords(title, sub, Modifier.weight(1f), titleColor)
         value?.let { Note(it, color = valueColor) }

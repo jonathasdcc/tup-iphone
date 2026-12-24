@@ -410,21 +410,23 @@ private struct EnergyPage: View {
 }
 
 /// A battery half full of moving water.
-private struct EnergyBattery: View {
+struct EnergyBattery: View {
     let level: Int
+    var height: CGFloat = 204
     var body: some View {
         Reveal(ms: 1500, delay: 150) { t in
             Pulse(ms: 4_200) { phase in
                 Canvas { ctx, size in
-                    ctx.fill(capsule(size.width / 3, 0, size.width / 3, 10, 4), with: .color(Palette.hairlineStrong))
-                    let body = CGRect(x: 2, y: 15, width: size.width - 4, height: size.height - 17)
-                    let inside = Path(roundedRect: body.insetBy(dx: 2, dy: 2), cornerRadius: 26)
+                    let k = size.height / 204
+                    ctx.fill(capsule(size.width / 3, 0, size.width / 3, 10 * k, 4 * k), with: .color(Palette.hairlineStrong))
+                    let body = CGRect(x: 2 * k, y: 15 * k, width: size.width - 4 * k, height: size.height - 17 * k)
+                    let inside = Path(roundedRect: body.insetBy(dx: 2 * k, dy: 2 * k), cornerRadius: 26 * k)
                     let surface = body.maxY - body.height * CGFloat(level) / 100 * t
                     func sea(_ shift: CGFloat, _ dy: CGFloat) -> Path {
                         Path { p in
                             p.move(to: CGPoint(x: 0, y: body.maxY))
                             for x in stride(from: CGFloat(0), through: size.width + 2, by: 2) {
-                                p.addLine(to: CGPoint(x: x, y: surface + dy + sin((x / size.width * 1.3 + shift) * 2 * .pi) * 5))
+                                p.addLine(to: CGPoint(x: x, y: surface + dy + sin((x / size.width * 1.3 + shift) * 2 * .pi) * 5 * k))
                             }
                             p.addLine(to: CGPoint(x: size.width, y: body.maxY))
                             p.closeSubpath()
@@ -433,12 +435,12 @@ private struct EnergyBattery: View {
                     ctx.drawLayer { l in
                         l.clip(to: inside)
                         l.fill(sea(-phase, 0), with: .color(energyDeep))
-                        l.fill(sea(phase + 0.45, 5), with: .color(energyCyan))
+                        l.fill(sea(phase + 0.45, 5 * k), with: .color(energyCyan))
                     }
-                    ctx.stroke(Path(roundedRect: body, cornerRadius: 28), with: .color(Palette.hairlineStrong), lineWidth: 4)
+                    ctx.stroke(Path(roundedRect: body, cornerRadius: 28 * k), with: .color(Palette.hairlineStrong), lineWidth: 4 * k)
                 }
             }
-        }.frame(width: 128, height: 204).accessibilityHidden(true)
+        }.frame(width: height * 128 / 204, height: height).accessibilityHidden(true)
     }
 }
 
@@ -614,23 +616,26 @@ private struct FactorRow: View {
 }
 
 /// One ring a year, like a trunk. Years the body has not "spent" (or has overspent) are dashed.
-private struct TreeRings: View {
+struct TreeRings: View {
     let age: Int
     let real: Int
+    var diameter: CGFloat = 264
+    /// Draws one ring in so many when it is small.
+    var every = 1
     var body: some View {
         Reveal(ms: 1600) { grow in
             Pulse(ms: 90_000) { turn in
                 Canvas { ctx, size in
                     let c = size.width / 2
                     let total = max(age, real, 1)
-                    let inner: CGFloat = 46
-                    let step = (c - 5 - inner) / CGFloat(total) / 1.06
+                    let inner: CGFloat = every == 1 ? 46 : diameter * 0.08
+                    let step = (c - diameter * 0.02 - inner) / CGFloat(total) / 1.06
                     var l = ctx
                     l.translateBy(x: c, y: c)
                     l.rotate(by: .degrees(Double(turn) * 360))
                     let count = Int((CGFloat(total) * grow).rounded())
                     guard count >= 1 else { return }
-                    for k in 1...count {
+                    for k in 1...count where k % every == 0 || k == age || k == total {
                         // Rings up to the smaller age are plain; between the two ages they show the difference.
                         let beyond = k > min(age, real)
                         let edge = k == age
@@ -639,7 +644,7 @@ private struct TreeRings: View {
                     }
                 }
             }
-        }.frame(width: 264, height: 264).accessibilityHidden(true)
+        }.frame(width: diameter, height: diameter).accessibilityHidden(true)
     }
 
     private func ring(_ r: CGFloat) -> Path {

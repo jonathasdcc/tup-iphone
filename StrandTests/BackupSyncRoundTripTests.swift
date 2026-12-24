@@ -130,8 +130,8 @@ final class BackupSyncRoundTripTests: XCTestCase {
         try makeNoopDatabase(at: liveDB, deviceRows: ["original"])
 
         let result = DataBackup.restore(from: backup, toDatabaseAt: liveDB.path, settingsDefaults: defaults)
-        guard case .failure = result else {
-            return XCTFail("Foreign backup must still be rejected, got \(result)")
+        guard case .fromNoop = result else {
+            return XCTFail("Foreign backup must never replace the store, got \(result)")
         }
         XCTAssertNil(defaults.object(forKey: "profile.age"),
                      "A rejected restore must never apply the backup's settings")
@@ -152,12 +152,37 @@ final class BackupSyncRoundTripTests: XCTestCase {
         let before = try Data(contentsOf: liveDB)
 
         let result = DataBackup.restore(from: foreign, toDatabaseAt: liveDB.path)
-        guard case .failure = result else {
-            return XCTFail("A foreign SQLite must be rejected, got \(result)")
+        guard case .fromNoop = result else {
+            return XCTFail("A foreign SQLite must never replace the store, got \(result)")
         }
         XCTAssertEqual(try Data(contentsOf: liveDB), before,
                        "The live DB must be byte-for-byte unchanged after a rejected restore")
         XCTAssertEqual(try deviceRows(in: liveDB), ["original"])
+    }
+
+    /// NOOP moves on by itself: its backups name migrations this app never had, and swapping one in would leave
+    /// the app unable to open. They are handed over to be added instead.
+    func testABackupWithMigrationsOfItsOwnIsHandedOverToBeAdded() throws {
+        let theirs = tmp.appendingPathComponent("theirs.sqlite")
+        try makeNoopDatabase(at: theirs, deviceRows: ["my-whoop"])
+        var db: OpaquePointer?
+        guard sqlite3_open(theirs.path, &db) == SQLITE_OK else { throw TestError("open failed") }
+        try exec(db, "INSERT INTO grdb_migrations (identifier) VALUES ('v99-from-another-app')")
+        sqlite3_close(db)
+        let backup = tmp.appendingPathComponent("theirs.noopbak")
+        try DataBackup.writeBackupForTesting(databaseAt: theirs, to: backup, settings: ["profile.age": 41])
+        let liveDB = tmp.appendingPathComponent("live.sqlite")
+        try makeNoopDatabase(at: liveDB, deviceRows: ["original"])
+
+        guard case .fromNoop(let copy) = DataBackup.restore(from: backup, toDatabaseAt: liveDB.path) else {
+            return XCTFail("must be handed over")
+        }
+        defer { try? FileManager.default.removeItem(at: copy) }
+        XCTAssertEqual(try deviceRows(in: liveDB), ["original"])
+        let opened = try XCTUnwrap(DataBackup.openNoopBackup(at: copy))
+        defer { opened.remove() }
+        XCTAssertEqual(try deviceRows(in: opened.database), ["my-whoop"])
+        XCTAssertEqual(opened.settings["profile.age"] as? Int, 41)
     }
 
     // MARK: - Corrupt file is rejected, live DB untouched

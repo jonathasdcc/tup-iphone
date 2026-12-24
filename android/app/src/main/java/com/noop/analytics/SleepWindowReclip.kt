@@ -16,11 +16,12 @@ import org.json.JSONObject
  * Two stagesJSON formats (matching the two writers):
  *   • Segment array `[{"start":epoch,"end":epoch,"stage":"wake"|"light"|"deep"|"rem"}]` — computed
  *     nights. Clip to [newStart]..[newEnd]: drop segments wholly outside it, clip a straddling
- *     segment's start up to [newStart] and end down to [newEnd]; if the window grew at the tail,
- *     append a trailing "wake" segment (extra time in bed reads as awake).
+ *     segment's start up to [newStart] and end down to [newEnd]; where the window grew, at either
+ *     end, fill it with "light". Tup: the times a person sets are when they fell asleep and woke, so
+ *     time they add is sleep; read as awake, it moved the clock and left the hours slept as they were.
  *   • Minute dict `{"awake":…,"light":…,"deep":…,"rem":…}` — imported nights. No timeline, so
  *     shift by the duration delta `(newEnd - newStart) - (oldEnd - sessionStart)`: trim from the
- *     tail-most stages (awake→light→rem→deep) when shortened, add to awake when lengthened.
+ *     tail-most stages (awake→light→rem→deep) when shortened, add to light when lengthened.
  *
  * Returns re-encoded JSON in the SAME shape received, or null when there is nothing usable to
  * reclip (callers then keep the existing JSON).
@@ -55,16 +56,20 @@ object SleepWindowReclip {
             if (end <= newStart) continue                        // wholly before the new bed time → drop
             val clippedStart = maxOf(start, newStart)            // clip the segment spanning the new bed time
             val clippedEnd = minOf(end, newEnd)
+            // The window grew at the front: the person says they were asleep already.
+            if (out.length() == 0 && clippedStart > newStart) {
+                out.put(JSONObject().put("start", newStart).put("end", clippedStart).put("stage", "light"))
+            }
             out.put(JSONObject().put("start", clippedStart).put("end", clippedEnd).put("stage", stage))
             if (clippedEnd > maxEnd) maxEnd = clippedEnd
         }
-        if (newEnd > maxEnd && maxEnd >= newStart) {             // window grew → trailing awake
-            out.put(JSONObject().put("start", maxEnd).put("end", newEnd).put("stage", "wake"))
+        if (newEnd > maxEnd && maxEnd >= newStart) {             // window grew at the back → still asleep
+            out.put(JSONObject().put("start", maxEnd).put("end", newEnd).put("stage", "light"))
         }
-        // If every segment trimmed away, emit a single wake covering the corrected window so the
+        // If every segment trimmed away, emit a single light one covering the corrected window so the
         // store's COALESCE doesn't keep the old segments extending past the new wake time.
         if (out.length() == 0 && newEnd > newStart) {
-            out.put(JSONObject().put("start", newStart).put("end", newEnd).put("stage", "wake"))
+            out.put(JSONObject().put("start", newStart).put("end", newEnd).put("stage", "light"))
         }
         return if (out.length() > 0) out.toString() else null
     }
@@ -76,7 +81,7 @@ object SleepWindowReclip {
         var rem = dict.optDouble("rem", 0.0)
         val deltaMin = deltaSeconds / 60.0
         if (deltaMin >= 0) {
-            awake += deltaMin                                     // extra time in bed = awake
+            light += deltaMin                                     // extra time asleep, of no known stage
         } else {
             var trim = -deltaMin
             fun cut(v: Double): Double { val c = minOf(v, maxOf(trim, 0.0)); trim -= c; return v - c }

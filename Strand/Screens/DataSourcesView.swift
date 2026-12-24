@@ -135,11 +135,11 @@ struct DataSourcesView: View {
 
     private var whoopCard: some View {
         let hasWhoop = !repo.days.isEmpty
-        return card(title: String(localized: "WHOOP Export"), icon: "square.and.arrow.down.fill",
+        return card(title: T("ios_nb_card"), icon: "square.and.arrow.down.fill",
              tint: StrandPalette.accent,
              status: StatePill(hasWhoop ? "Imported" : "Nothing imported",
                                tone: hasWhoop ? .accent : .neutral),
-             subtitle: String(localized: "Import your full WHOOP history (recovery, strain, sleep, workouts) from a data export (.zip). Works for WHOOP 4.0, 5.0 and MG. Get one at app.whoop.com → Data Management.")) {
+             subtitle: T("ios_nb_card_n")) {
             let importingWhoop = model.isImporting(.whoop)
             HStack(spacing: NoopMetrics.space3) {
                 Button {
@@ -768,7 +768,7 @@ struct DataSourcesView: View {
                 #if os(macOS)
                 return [.zip, .folder]
                 #else
-                return [.zip]
+                return NoopImport.fileTypes
                 #endif
             case .appleHealth:
                 #if os(macOS)

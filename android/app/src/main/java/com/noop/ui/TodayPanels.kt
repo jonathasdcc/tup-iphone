@@ -113,6 +113,15 @@ internal fun spanText(minutes: Double): String {
     return "${m / 60}h${(m % 60).toString().padStart(2, '0')}"
 }
 
+/** "16 min", or "1h05" from an hour on. */
+internal fun spanShort(minutes: Int): String = if (minutes < 60) "$minutes min" else spanText(minutes.toDouble())
+
+/** The minutes awake between two times of a night, so that the times and the hours slept add up on screen. */
+internal fun awakeMinutes(from: Long, to: Long, asleepMin: Double?): Int? {
+    val slept = asleepMin?.roundToInt()?.takeIf { it > 0 } ?: return null
+    return (Math.floorDiv(to, 60L) - Math.floorDiv(from, 60L) - slept).toInt().takeIf { it > 0 }
+}
+
 /** One letter for a weekday, in the phone's language. */
 internal fun dayLetter(day: LocalDate): String =
     day.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()).uppercase(Locale.getDefault())
@@ -464,9 +473,11 @@ internal fun MyDayCard(
             DayHours(Modifier.padding(top = 2.dp))
             if (heart.sleep != null || workouts.isNotEmpty() || heart.naps.isNotEmpty() || doubt != null) Spacer(Modifier.height(10.dp))
             heart.sleep?.let {
+                val awake = awakeMinutes(it.startTs, it.endTs, asleepMin)
                 EventRow(
                     Icons.Outlined.Bedtime, spanText(asleepMin ?: ((it.endTs - it.startTs) / 60.0)), Palette.restColor,
                     uiString(R.string.nav_sleep), "${clockOf(it.startTs)} \u2013 ${clockOf(it.endTs)}", onOpenSleep,
+                    under = awake?.let { m -> uiString(R.string.tuup_awake_min, spanShort(m)) },
                 )
             }
             // In the order they happened, whatever they are.

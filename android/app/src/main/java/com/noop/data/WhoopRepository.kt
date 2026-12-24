@@ -1029,7 +1029,7 @@ class WhoopRepository(
             startTs, endTs, System.currentTimeMillis() / 1000L,
         ) ?: return
         val computedId = computedDeviceId(strapDeviceId)
-        val stagesJSON = com.noop.analytics.SleepStageHealer.restageFromRaw(this, strapDeviceId, safeStartTs, safeEndTs)
+        val stagesJSON = com.noop.analytics.SleepStageHealer.restageFromRaw(this, strapDeviceId, safeStartTs, safeEndTs, useExperimentalSleepV2 = true)
             // Known to be sleep: a staging that reads most of it as awake is the staging being wrong.
             ?.takeIf { !asleep || (sleepEfficiency(it) ?: 0.0) >= 0.5 }
             ?: com.noop.analytics.AnalyticsEngine.encodeStages(

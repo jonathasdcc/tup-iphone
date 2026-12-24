@@ -13,11 +13,12 @@ import Foundation
 /// Two formats, mirroring the app's two writers (see SleepView.decodeSegments / decodeStages):
 ///   • segment array `[{"start":epoch,"end":epoch,"stage":"wake"|"light"|"deep"|"rem"}]` — computed
 ///     nights. Clip to `[newStart, newEnd]`: drop segments wholly outside it, clip a straddling
-///     segment's start up to `newStart` and end down to `newEnd`, and if the window grew at the tail
-///     append a trailing `wake` segment (extra time in bed reads as awake).
+///     segment's start up to `newStart` and end down to `newEnd`, and where the window grew,
+///     at either end, fill it with `light`. Tup: the times a person sets are when they fell asleep and
+///     woke, so time they add is sleep; read as awake, it moved the clock and left the hours as they were.
 ///   • minute dict `{"awake","light","deep","rem"}` — imported nights. No timeline, so shift by the
 ///     duration delta `(newEnd - newStart) - (oldEnd - sessionStart)`: trim from the tail-most stages
-///     (awake → light → rem → deep) when shortened, add to awake when lengthened.
+///     (awake → light → rem → deep) when shortened, add to light when lengthened.
 ///
 /// Returns the re-encoded JSON in the SAME shape it received, or nil when there's nothing usable to
 /// reclip (the caller then keeps the existing JSON).
@@ -48,17 +49,21 @@ public enum SleepWindowReclip {
             if end <= newStart { continue }                 // wholly before the new bed time → drop
             let clippedStart = max(start, newStart)         // clip the segment spanning the new bed time
             let clippedEnd = min(end, newEnd)               // clip the segment spanning the new wake
+            // The window grew at the front: the person says they were asleep already.
+            if out.isEmpty, clippedStart > newStart {
+                out.append(["start": newStart, "end": clippedStart, "stage": "light"])
+            }
             out.append(["start": clippedStart, "end": clippedEnd, "stage": stage])
             maxEnd = max(maxEnd, clippedEnd)
         }
-        if newEnd > maxEnd, maxEnd >= newStart {            // window grew → trailing time in bed = awake
-            out.append(["start": maxEnd, "end": newEnd, "stage": "wake"])
+        if newEnd > maxEnd, maxEnd >= newStart {            // window grew at the back → still asleep
+            out.append(["start": maxEnd, "end": newEnd, "stage": "light"])
         }
         // If every segment was trimmed away (the corrected window lands outside every stage), don't
         // return nil — that would let the store's COALESCE keep the OLD stages, which then extend PAST
-        // the new wake. Emit a single wake segment covering the (valid, ≥60s) corrected window instead.
+        // the new wake. Emit a single light segment covering the (valid, ≥60s) corrected window instead.
         if out.isEmpty, newEnd > newStart {
-            out.append(["start": newStart, "end": newEnd, "stage": "wake"])
+            out.append(["start": newStart, "end": newEnd, "stage": "light"])
         }
         guard !out.isEmpty, let d = try? JSONSerialization.data(withJSONObject: out) else { return nil }
         return String(data: d, encoding: .utf8)
@@ -69,7 +74,7 @@ public enum SleepWindowReclip {
         var awake = val("awake"), light = val("light"), deep = val("deep"), rem = val("rem")
         let deltaMin = Double(deltaSeconds) / 60.0
         if deltaMin >= 0 {
-            awake += deltaMin                               // extra time in bed reads as awake
+            light += deltaMin                               // extra time asleep, of no known stage
         } else {
             var trim = -deltaMin                            // remove from the tail-most stages first
             func cut(_ v: Double) -> Double { let c = min(v, max(trim, 0)); trim -= c; return v - c }

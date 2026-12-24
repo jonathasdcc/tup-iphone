@@ -742,6 +742,7 @@ fun TodayScreen(
     var carriedSleepDismissed by remember {
         mutableStateOf(TodayCardDismissal.isDismissed(context, CARD_CARRIED_SLEEP))
     }
+    var refusedAlertDay by remember { mutableStateOf(TodayCardDismissal.refusedAlert(context)) }
     // Dismiss a Today info-card INTO the inbox: persist its flag, hide it, and post a restorable
     // `.dismissedCard` update carrying the card id. Mirrors the iOS `dismissTodayCard`.
     val dismissTodayCard: (String, String, String) -> Unit = { id, title, message ->
@@ -1412,6 +1413,7 @@ fun TodayScreen(
     ) {
         item {
             val dayTitle = dayName(selectedDay, todayDate)
+            Column(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().staggeredAppear(0)) {
                 TodayTopBar(
                     dayTitle = dayTitle,
@@ -1441,6 +1443,20 @@ fun TodayScreen(
                         textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                     )
                 }
+            }
+            // The alert belongs to the newest banked night: a past day, or a new day without its own night
+            // yet, must not show it. Swiped away, it stays away until another night raises one. It lives in
+            // this row, and not in one of its own, so its gap closes together with it; outside the column above, whose
+            // entrance fade clips at the sides.
+            val alertDay = days.lastOrNull()?.day
+            if (selectedDayOffset == 0 && alert != null && today != null && alertDay != null && alertDay != refusedAlertDay &&
+                alertDay == resolveTodayRow(days, todayDate.toString(), LocalDate.now().toString())?.day
+            ) SwipeAway(
+                key = alertDay, label = uiString(R.string.tuup_swipe_away),
+                onGone = { TodayCardDismissal.refuseAlert(context, alertDay); refusedAlertDay = alertDay },
+            ) {
+                Box(Modifier.padding(top = 12.dp)) { IllnessBanner(com.noop.notif.Notices.illnessWords(alert!!)) }
+            }
             }
         }
 
@@ -1528,12 +1544,6 @@ fun TodayScreen(
             }
             }
         }
-
-        // The alert belongs to the newest banked night. A past-day view or a day
-        // rollover without a new row must not keep showing yesterday's warning.
-        if (selectedDayOffset == 0 && alert != null && today != null &&
-            days.lastOrNull()?.day == resolveTodayRow(days, todayDate.toString(), LocalDate.now().toString())?.day
-        ) item { IllnessBanner(com.noop.notif.Notices.illnessWords(alert!!)) }
 
         // #486: the "Arrange" affordance moved UP into the header/wordmark cluster (see above) so it no
         // longer sits alone in its own full-width band here. It stays pinned; only its position changed.
@@ -5839,6 +5849,7 @@ private fun HeartRateTrendCard(
                         buckets = visBuckets,
                         bpm = visBpm,
                         sleep = sleepToday,
+                        asleepMin = displayMetric?.totalSleepMin,
                         workouts = workoutsToday,
                         recovery = displayMetric?.recovery,
                         strain = effortForDay ?: displayMetric?.strain,   // #1001
@@ -6079,6 +6090,8 @@ private fun OverviewHRChart(
     buckets: List<HrBucket>,
     bpm: List<Double>,
     sleep: SleepSession?,
+    /** Time really asleep, which is what the night is called by everywhere else. */
+    asleepMin: Double?,
     workouts: List<WorkoutRow>,
     recovery: Double?,
     strain: Double?,
@@ -6146,7 +6159,7 @@ private fun OverviewHRChart(
     val markerDescription = run {
         buildList {
             add(uiString(R.string.today_hr_a11y_24_hour))
-            if (sleep != null) add(uiString(R.string.today_hr_a11y_sleep_band, hrHoursMinutes((sleep.endTs - sleep.effectiveStartTs).toInt())))
+            if (sleep != null) add(uiString(R.string.today_hr_a11y_sleep_band, hrHoursMinutes(sleptSeconds(sleep, asleepMin))))
             if (recovery != null) add(uiString(R.string.today_hr_a11y_charge_at_wake, recovery.roundToInt()))
             if (strain != null) add(uiString(R.string.today_hr_a11y_effort_now, UnitFormatter.effortDisplay(strain, effortScale)))
             if (workouts.isNotEmpty()) add(uiPlural(R.plurals.today_hr_a11y_workouts_marked, workouts.size, workouts.size))
@@ -6270,7 +6283,7 @@ private fun OverviewHRChart(
             val topPadDp = 10.dp
             // Sleep duration pill at the band's leading edge.
             if (sleepStartX != null && (sleepEndX ?: 0f) > (sleepStartX)) {
-                val durLabel = hrHoursMinutes((sleep.endTs - sleep.effectiveStartTs).toInt())
+                val durLabel = hrHoursMinutes(sleptSeconds(sleep, asleepMin))
                 ChartMarkerPill(
                     text = durLabel,
                     color = Palette.sleepLight,
@@ -6309,6 +6322,9 @@ private fun OverviewHRChart(
         }
     }
 }
+
+private fun sleptSeconds(sleep: SleepSession, asleepMin: Double?): Int =
+    asleepMin?.takeIf { it > 0 }?.let { it.roundToInt() * 60 } ?: (sleep.endTs - sleep.effectiveStartTs).toInt()
 
 /** "H:MM" for a duration in seconds (e.g. a 6h06m night → "6:06"). Mirrors TodayView.hoursMinutes. */
 private fun hrHoursMinutes(seconds: Int): String {

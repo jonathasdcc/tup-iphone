@@ -602,6 +602,7 @@ enum DemoScreens {
         case "chargebreakdown": return AnyView(ChargeBreakdownDemoHost())
         case "devices":  return AnyView(DevicesView())
         case "welcome":  return AnyView(Onboarding(page: .welcome, onFinished: {}).toolbar(.hidden))
+        case "copy":     return AnyView(Onboarding(page: .copy, onFinished: {}).toolbar(.hidden))
         case "before":   return AnyView(Onboarding(page: .bluetooth, onFinished: {}).toolbar(.hidden))
         case "connect":  return AnyView(Onboarding(page: .connect, onFinished: {}).toolbar(.hidden))
         case "bonded":   return AnyView(Onboarding(page: .bonded, onFinished: {}).toolbar(.hidden))

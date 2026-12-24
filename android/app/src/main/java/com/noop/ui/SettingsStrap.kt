@@ -40,6 +40,7 @@ import com.noop.R
 import com.noop.ble.BackgroundHealth
 import com.noop.ble.LiveState
 import com.noop.ble.SyncMode
+import com.noop.ble.WhoopModel
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -75,6 +76,7 @@ internal fun StrapPage(vm: AppViewModel, live: LiveState, go: (String) -> Unit) 
             NoopButton(uiString(R.string.tuup_aj_s_disconnect), kind = NoopButtonKind.Secondary, enabled = live.connected || live.bonded, modifier = Modifier.weight(1f)) { vm.disconnect() }
         }
     }
+    StrapNow(vm, live)
 
     var naming by remember { mutableStateOf(false) }
     if (naming) NameDialog(vm, live) { naming = false }
@@ -109,6 +111,38 @@ internal fun StrapPage(vm: AppViewModel, live: LiveState, go: (String) -> Unit) 
         ) { go(Destination.PowerSaving.route) }
     })
     BackgroundAllowance()
+}
+
+/** What the strap is doing and what can be asked of it now; without a link, which model to look for and why it may not answer. */
+@Composable
+private fun StrapNow(vm: AppViewModel, live: LiveState) {
+    val linked = live.connected && live.bonded
+    SetGroup(
+        null,
+        {
+            val ready = live.bonded && live.historyReady && !live.backfilling
+            val chunks = live.syncChunksThisSession.takeIf { live.backfilling && it > 0 }
+            SetRow(
+                uiString(R.string.tuup_sync), live.lastSyncAt?.let { agoLabel(it) } ?: uiString(R.string.tuup_never),
+                value = uiString(if (live.backfilling) R.string.tuup_syncing_now else R.string.tuup_sync_now) + if (chunks != null) " · $chunks" else "",
+                valueColor = if (ready) Palette.accent else Palette.textTertiary, chevron = false, onClick = if (ready) ({ vm.syncNow() }) else null,
+            )
+        },
+        {
+            SetRow(
+                uiString(R.string.tuup_live_buzz), value = uiString(R.string.tuup_buzz),
+                valueColor = if (live.bonded) Palette.accent else Palette.textTertiary, chevron = false, onClick = if (live.bonded) ({ vm.buzzStrapOnce() }) else null,
+            )
+        },
+        if (!linked) null else { { SetRow(uiString(R.string.tuup_worn), value = uiString(if (live.worn) R.string.tuup_yes else R.string.tuup_no), chevron = false) } },
+    )
+    if (linked) return
+    val model by vm.selectedModel.collectAsStateWithLifecycle()
+    live.statusNote?.let { SetNote(it) }
+    SegmentedPillControl(items = WhoopModel.entries.toList(), selection = model, label = { it.displayName }, onSelect = { vm.setSelectedModel(it) })
+    // The strap pairs with one host at a time (#130).
+    if (model == WhoopModel.WHOOP5_MG) SetNote(uiString(R.string.l10n_live_screen_whoop_5_0_mg_pairs_with_b93143f2))
+    ConnectionHelp(vm, Modifier.fillMaxWidth())
 }
 
 /** Shown only while Android still puts the app to sleep; once allowed there is nothing to say. */

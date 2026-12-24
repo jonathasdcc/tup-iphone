@@ -133,6 +133,7 @@ private struct NapBody: View {
         RowLine()
         SheetFact(T("tuup_ed_time"), "\(clockOf(start)) \u{2013} \(clockOf(nap.endTs))")
         SheetFact(T("tuup_ed_length"), minutesText(nap.endTs - start))
+        if let awake = awakeMinutes(start, nap.endTs, Double(slept)) { SheetFact(T("tuup_tr_awake"), spanShort(awake)) }
         if let mean = meanHeart(heart) { SheetFact(T("tuup_ed_mean"), "\(mean) bpm") }
         if slept > 0 {
             HStack(spacing: 16) {

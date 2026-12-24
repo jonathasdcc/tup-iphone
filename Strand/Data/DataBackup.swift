@@ -55,6 +55,9 @@ enum DataBackup {
         /// archive, and a backup the user just picked out of their own files is a different threat model
         /// than the one it defends against. (#1807)
         case restoreTooLarge(name: String, limit: Int64)
+        /// The backup is NOOP's own (another set of migrations, or its Android app) and cannot replace this store.
+        /// `copy` is a private copy of it, whose history can be ADDED instead: hand it to `AppModel.bringHistory`.
+        case fromNoop(copy: URL)
         /// Something went wrong; `message` is user-facing.
         case failure(String)
     }
@@ -458,7 +461,14 @@ enum DataBackup {
         let backupTables = sqliteTableNames(at: source)
         let origin = backupOrigin(of: backupTables)
         let holdsData = backupTables.contains("device") || backupTables.contains("hrSample")
-        if origin == .android || (origin == .unknown && holdsData) {
+        if NoopImport.isFromAnotherApp(migrations: sqliteMigrations(at: source), tables: backupTables) {
+            let copy = NoopScratch.file("noop-\(UUID().uuidString)").appendingPathExtension("noopbak")
+            do { try fm.copyItem(at: pickedSource, to: copy) } catch {
+                return .failure(String(localized: "Couldn't open the backup archive: \(error.localizedDescription)"))
+            }
+            return .fromNoop(copy: copy)
+        }
+        if origin == .unknown && holdsData {
             return .failure(String(localized: "This isn't a NOOP backup from this app. It's missing the migration bookkeeping a NOOP backup carries (it looks like an Android backup or another app's database), and restoring it would strand your store. To move your history across platforms, export the WHOOP-format CSV on the other device (Settings → Export data) and import that here, or import your original WHOOP / Apple Health export."))
         }
 
@@ -644,6 +654,35 @@ enum DataBackup {
     /// file is never mutated. Returns an empty set on any failure — the caller treats that as
     /// `.unknown` and falls through to the existing behaviour.
     private static func sqliteTableNames(at url: URL) -> Set<String> {
+        sqliteStrings(at: url, "SELECT name FROM sqlite_master WHERE type = 'table'")
+    }
+
+    /// The migrations a GRDB database says it has run; empty for any other file.
+    private static func sqliteMigrations(at url: URL) -> Set<String> {
+        sqliteStrings(at: url, "SELECT identifier FROM grdb_migrations")
+    }
+
+    /// The history inside a NOOP backup (its archive, or the bare database), taken out to read. nil when `url`
+    /// is something else, such as the WHOOP export, which is a ZIP too.
+    static func openNoopBackup(at url: URL) throws -> NoopCopy? {
+        guard isZipFile(at: url) else {
+            return isSQLiteFile(at: url) ? NoopCopy(database: url, settings: [:], folder: nil) : nil
+        }
+        guard let archive = try? Archive(url: url, accessMode: .read),
+              archive.contains(where: { ($0.path as NSString).lastPathComponent == backupEntryName }) else { return nil }
+        let folder = NoopScratch.subdirectory("noop-\(UUID().uuidString)")
+        do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try extractBackupZip(at: url, into: folder)
+        } catch {
+            try? FileManager.default.removeItem(at: folder)
+            throw error
+        }
+        let settings = (try? Data(contentsOf: folder.appendingPathComponent(BackupSettings.entryName))).map(BackupSettings.decode) ?? [:]
+        return NoopCopy(database: folder.appendingPathComponent(backupEntryName), settings: settings, folder: folder)
+    }
+
+    private static func sqliteStrings(at url: URL, _ sql: String) -> Set<String> {
         var db: OpaquePointer?
         guard sqlite3_open_v2(url.path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else {
             sqlite3_close(db)
@@ -651,7 +690,6 @@ enum DataBackup {
         }
         defer { sqlite3_close(db) }
         var stmt: OpaquePointer?
-        let sql = "SELECT name FROM sqlite_master WHERE type = 'table'"
         guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return [] }
         defer { sqlite3_finalize(stmt) }
         var names: Set<String> = []

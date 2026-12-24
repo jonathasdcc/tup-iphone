@@ -67,6 +67,45 @@ internal object NightWear {
         }
     }
 
+    private const val JOIN_MAX_S = 90 * MINUTE
+    private const val JOIN_AWAKE_MAX_S = 15 * MINUTE
+
+    /**
+     * Gives a night back the short pieces before it that only a silence in the recording cut off. They used to
+     * be thrown away for being short, and the night began when the recording came back. [asleep] is asked of the
+     * earlier piece; a strap taken off in between, or a real stretch of moving about, keeps them apart. Only the
+     * start moves, and only for pieces that begin at night: by day a silence says nothing.
+     */
+    fun joinAcrossSilence(
+        runs: List<SleepStager.Period>, grav: List<GravitySample>, wristOff: List<Pair<Long, Long>>,
+        tzOffsetSeconds: Long, asleep: (SleepStager.Period) -> Boolean,
+    ): List<SleepStager.Period> {
+        val silent = SleepStager.maxGapMin * MINUTE
+        val silences = ArrayList<Pair<Long, Long>>()
+        for (i in 1 until grav.size) if (grav[i].ts - grav[i - 1].ts > silent) silences.add(grav[i - 1].ts to grav[i].ts)
+        if (silences.isEmpty()) return runs
+        val whole = SleepStager.minSleepMin * MINUTE
+        fun belongs(piece: SleepStager.Period, night: SleepStager.Period): Boolean {
+            val gap = night.start - piece.end
+            if (gap !in 0..JOIN_MAX_S || night.end - night.start <= whole || piece.end - piece.start > whole) return false
+            val quiet = silences.sumOf { (a, b) -> maxOf(0L, minOf(b, night.start) - maxOf(a, piece.end)) }
+            return quiet > silent && gap - quiet <= JOIN_AWAKE_MAX_S &&
+                wristOff.none { (a, b) -> a < night.start && b > piece.end } &&
+                SleepStager.isOvernightOnset(piece.start, tzOffsetSeconds) && asleep(piece)
+        }
+        val out = ArrayDeque<SleepStager.Period>()
+        for (run in runs.asReversed()) {
+            // Between two pieces of sleep there may be a run of moving; a joined night swallows it.
+            val at = out.indexOfFirst { it.stage == "sleep" }
+            val night = out.getOrNull(at)
+            if (run.stage == "sleep" && night != null && belongs(run, night)) {
+                repeat(at + 1) { out.removeFirst() }
+                out.addFirst(night.copy(start = run.start))
+            } else out.addFirst(run)
+        }
+        return out.toList()
+    }
+
     private const val POSTURE_BIN_S = 5 * MINUTE
     private const val POSTURE_TURN_DEG = 12.0
     private const val HOURS_PER_TURN = 3.0

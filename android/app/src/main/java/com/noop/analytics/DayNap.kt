@@ -2,6 +2,7 @@ package com.noop.analytics
 
 import com.noop.data.GravitySample
 import com.noop.data.HrRow
+import com.noop.data.HrSample
 
 /**
  * Finds a nap in the day so far: a stretch where the wrist barely moves while the heart settles near its
@@ -95,17 +96,22 @@ object DayNap {
         }
         if (from >= 0) runs += from to to
 
+        val sorted = gravity.sortedBy { it.ts }
+        val pulse = hr.map { HrSample("", it.ts, it.bpm) }
         for ((a, b) in runs.asReversed()) {
             if (last - b <= BREAK_MINUTES + 1) continue
             val minutes = b - a + 1
             if (minutes !in MIN_MINUTES..MAX_MINUTES) continue
-            val start = a * 60
             val end = (b + 1) * 60
+            // The rest before the nap is still too: it starts where the sleep does.
+            val start = SleepOnset.find(a * 60, end, sorted, pulse, keep = 0)
+            if (end - start < MIN_MINUTES * 60) continue
+            val asleepFrom = start / 60
             if (taken.any { (s, e) -> start < e && s < end }) continue
-            val inside = (a..b).filter { beatsN[it] != null }
-            if (inside.size < minutes / 2) continue
+            val inside = (asleepFrom..b).filter { beatsN[it] != null }
+            if (inside.size < (b - asleepFrom + 1) / 2) continue
             val mean = inside.sumOf { beats.getValue(it) } / inside.sumOf { beatsN.getValue(it) }
-            val quiet = (a..b).mapNotNull(::still).average()
+            val quiet = (asleepFrom..b).mapNotNull(::still).average()
             val sure = restingHr != null && mean <= restingHr + SURE_ABOVE_RESTING && quiet <= VERY_STILL_G
             return Found(NapCandidate(start, end, mean.toInt(), if (sure) 0.9 else 0.5), sure)
         }

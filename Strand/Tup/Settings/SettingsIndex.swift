@@ -133,11 +133,11 @@ private struct SettingsIndexBody: View {
     @AppStorage(UnitPrefs.effortScaleKey) private var scaleRaw = EffortScale.whoop.rawValue
     @AppStorage("inactivity.enabled") private var sitting = false
     @State private var seen: Featured?
-    @State private var backedUp = FolderBackup.autoEnabled && FolderBackup.hasFolder
 
     var body: some View {
         TupTabPage(title: T("tuup_settings"), onRefresh: { await repo.refresh(); await load() }, onAvatar: { open(.settings(.profile)) }) { EmptyView() } content: {
             StrapSummaryCard { open(.settings(.strap)) }
+            CopyCard { open(.settings(.data)) }
             SetSection(T("tuup_aj_sec_body"))
             tomorrow
             features
@@ -147,7 +147,6 @@ private struct SettingsIndexBody: View {
             more
         }
         .task(id: repo.days.last?.day) { await load() }
-        .onAppear { backedUp = FolderBackup.autoEnabled && FolderBackup.hasFolder }
     }
 
     private func load() async { seen = await Featured.read(repo) }
@@ -222,7 +221,7 @@ private struct SettingsIndexBody: View {
     private var more: some View {
         SetGroup(nil, [
             SetRow(T("tuup_le_title"), value: T("tuup_aj_learn_sum"), icon: "SchoolOutline", tint: Palette.statusWarning, onTap: { open(.learn(nil)) }).row,
-            link(.data, T(backedUp ? "tuup_aj_data_auto" : "tuup_aj_data_none"), "CloudUploadOutline", Palette.metricCyan, valueColor: backedUp ? Palette.textSecondary : Palette.statusWarning),
+            link(.data, T("tuup_cp_data_sum"), "CloudUploadOutline", Palette.metricCyan),
             link(.about, nil, "InfoOutline"),
             link(.advanced, nil, "BuildOutline"),
         ])

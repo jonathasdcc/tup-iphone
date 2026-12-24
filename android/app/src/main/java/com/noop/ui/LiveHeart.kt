@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
@@ -33,7 +32,7 @@ import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
-// The Live screen's heart: the dial with the rate, its zone and nothing that moves on its own.
+// The heart rate's colours and zones, and the dial that explains them in Learn.
 
 // MARK: - The dial
 
@@ -117,28 +116,6 @@ internal fun HeartDial(bpm: Int, zone: Int, zones: HrZoneSet, modifier: Modifier
                 if (zone >= 1) uiString(R.string.tuup_zone_named, zone, zoneWord(zone)) else zoneWord(0),
                 Modifier.offset(y = 93.dp * k), style = fixedNumber(15.dp * k), color = tint, maxLines = 1, softWrap = false,
             )
-        }
-    }
-}
-
-/** The dial while the strap has no pulse to show yet. */
-@Composable
-internal fun HeartDialWaiting(modifier: Modifier = Modifier) {
-    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val k = min(1f, maxWidth / 312.dp)
-        Box(Modifier.size(312.dp * k, 250.dp * k), contentAlignment = Alignment.Center) {
-            Canvas(Modifier.size(312.dp * k, 250.dp * k).clearAndSetSemantics {}) {
-                val u = 1.dp.toPx() * k
-                drawArc(
-                    Palette.surfaceInset, DIAL_START, DIAL_SWEEP, false, Offset(center.x - 116 * u, center.y - 116 * u), Size(232 * u, 232 * u),
-                    style = Stroke(7 * u, cap = StrokeCap.Round),
-                )
-                translate(center.x - 12 * u, center.y - 62 * u) {
-                    drawPath(heartPath(Size(24 * u, 24 * u)), Palette.textSecondary)
-                }
-            }
-            Text(uiString(R.string.tuup_live_searching), Modifier.offset(y = (-8).dp * k), style = fixedNumber(20.dp * k), color = Palette.textPrimary, maxLines = 1)
-            Text(uiString(R.string.tuup_live_hold_still), Modifier.offset(y = 18.dp * k), style = fixedNumber(14.dp * k, FontWeight.Normal), color = Palette.textSecondary, maxLines = 1)
         }
     }
 }

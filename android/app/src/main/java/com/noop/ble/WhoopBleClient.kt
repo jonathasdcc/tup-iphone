@@ -3649,6 +3649,12 @@ class WhoopBleClient(
     // A strength workout ([com.noop.train.TrainHub]): the double tap marks a set, the movement counts repetitions.
     /** Called on every fresh double tap. [LiveState.lastEvent] cannot say so: two taps in a row read the same. */
     @Volatile var onDoubleTap: (() -> Unit)? = null
+
+    /** Asked first: while a call rings the taps are about the call. True = taken. */
+    @Volatile var onCallTap: (() -> Boolean)? = null
+
+    /** The link was opened just to buzz ([com.noop.notif.WristAlerts]): leave the history to the next visit. */
+    @Volatile var alertOnly: Boolean = false
     /** Receives the live movement packets (type 43) while a workout wants them. */
     @Volatile var onMotionFrame: ((ByteArray) -> Unit)? = null
     @Volatile private var workoutWantsMotion = false
@@ -4681,6 +4687,15 @@ class WhoopBleClient(
         val n = loops.coerceIn(0, 255)
         send(CommandNumber.RUN_HAPTICS_PATTERN, byteArrayOf(2, n.toByte(), 0, 0, 0))
         log("Buzz: patternId=2 loops=$n")
+    }
+
+    /** The link was told to close; it can still read as connected for a moment. */
+    val lettingGo: Boolean get() = intentionalDisconnect && gatt != null
+
+    /** [buzz], but acknowledged by the strap: on a link that has just come up a plain write can be dropped in silence. */
+    fun buzzFelt(loops: Int) {
+        send(CommandNumber.RUN_HAPTICS_PATTERN, byteArrayOf(2, loops.coerceIn(1, 7).toByte(), 0, 0, 0), withResponse = true)
+        log("Buzz: patternId=2 loops=$loops (acked)")
     }
 
     /**
@@ -9084,7 +9099,7 @@ class WhoopBleClient(
                             _state.update { it.copy(lastEvent = ev) }
                             when {
                                 ev.startsWith("DOUBLE_TAP") -> {
-                                    onDoubleTap?.let { tapped -> handler.post { tapped() } }
+                                    handler.post { if (onCallTap?.invoke() != true) onDoubleTap?.invoke() }
                                     // Surfaced via lastEvent only — the decode is unchanged. AppViewModel's
                                     // LiveState collector (dispatchDoubleTap) debounces on the event identity
                                     // and runs the user's chosen DoubleTapAction (parity since 4.2.8).
@@ -10953,6 +10968,10 @@ class WhoopBleClient(
     private fun requestSync(trigger: BackfillTrigger) {
         val s = _state.value
         if (!canRequestSync(s.connected, s.bonded, backfilling)) return
+        if (alertOnly && trigger != BackfillTrigger.FOREGROUND && trigger != BackfillTrigger.MANUAL) {
+            log("Backfill: skipped ($trigger) - connected only to buzz")
+            return
+        }
         if (workoutWantsMotion) {
             log("Backfill: skipped ($trigger) - a workout is reading movement")
             return

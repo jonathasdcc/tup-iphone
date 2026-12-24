@@ -3,7 +3,8 @@ import StrandAnalytics
 import StrandDesign
 import SwiftUI
 
-// The Live page: the dial with the pulse, the strap, the session and the ways to connect.
+// The heart rate's colours and zones, the dial that explains them in Learn, the pieces of the Live page and what to
+// do when the strap does not answer. Twin of the Android files LiveHeart.kt, LiveFace.kt, LiveBeat.kt and LiveLink.kt.
 
 // MARK: - The dial
 
@@ -120,20 +121,6 @@ struct HeartDial: View {
     }
 }
 
-/// The dial while the strap has no pulse to show yet.
-struct HeartDialWaiting: View {
-    var body: some View {
-        DialStage { k in
-            Canvas { ctx, size in
-                ctx.stroke(arc(CGPoint(x: size.width / 2, y: size.height / 2), 116 * k, dialStart, dialSweep), with: .color(Palette.surfaceInset), style: StrokeStyle(lineWidth: 7 * k, lineCap: .round))
-                ctx.fill(heartPath(size.width / 2 - 12 * k, size.height / 2 - 62 * k, 24 * k), with: .color(Palette.textSecondary))
-            }.accessibilityHidden(true)
-            Text(T("tuup_live_searching")).nt(fixedNumber(20 * k)).lineLimit(1).offset(y: -8 * k)
-            Text(T("tuup_live_hold_still")).nt(fixedNumber(14 * k, .regular), Palette.textSecondary).lineLimit(1).offset(y: 18 * k)
-        }.accessibilityElement(children: .combine)
-    }
-}
-
 // MARK: - Small pieces
 
 /// "2 min", "3 h", "2 d": short enough to sit beside another figure.
@@ -220,120 +207,262 @@ struct LiveNotice: View {
     }
 }
 
-/// What to press while nothing is connected.
-struct LiveCallout<Action: View>: View {
-    let title: String
-    let text: String
-    @ViewBuilder let action: () -> Action
+// MARK: - The page's face
+
+// Every piece keeps its place and height with or without a pulse, so connecting fills the page in instead of
+// rearranging it.
+
+private let blank = "\u{2013}"
+
+/// The last minutes of heart rate, one reading a second at most, oldest first. Not published: the page reads it once
+/// a second, and a beat has no business redrawing the whole app.
+@MainActor final class LivePulse {
+    struct Point: Equatable { let sec: Int; let bpm: Int }
+    /// Seconds of pulse the chart shows.
+    nonisolated static let window = 300
+    private(set) var points: [Point] = []
+
+    func add(_ bpm: Int, at now: Int) { points = Self.adding(bpm, at: now, to: points) }
+    /// Stored readings go under the live ones.
+    func recall(_ stored: [Point], now: Int) { points = Self.merging(stored, under: points, now: now) }
+
+    nonisolated static func adding(_ bpm: Int, at now: Int, to points: [Point]) -> [Point] {
+        points.filter { $0.sec < now && now - $0.sec <= window } + [Point(sec: now, bpm: bpm)]
+    }
+    /// Where both have a second, the live one stays.
+    nonisolated static func merging(_ stored: [Point], under live: [Point], now: Int) -> [Point] {
+        var bySecond: [Int: Int] = [:]
+        for p in stored + live where (0...window).contains(now - p.sec) { bySecond[p.sec] = p.bpm }
+        return bySecond.sorted { $0.key < $1.key }.map { Point(sec: $0.key, bpm: $0.value) }
+    }
+    /// Now against a minute ago, each as the mean of ten seconds so one odd beat does not decide it.
+    nonisolated static func minuteChange(_ points: [Point], now: Int) -> Int? {
+        func mean(_ ages: ClosedRange<Int>) -> Double? {
+            let v = points.filter { ages.contains(now - $0.sec) }.map(\.bpm)
+            return v.isEmpty ? nil : Double(v.reduce(0, +)) / Double(v.count)
+        }
+        guard let late = mean(0...9), let early = mean(55...64) else { return nil }
+        return Int((late - early).rounded())
+    }
+}
+
+/// The little heart over the number, squeezing at the rate being read. A new rate is taken at the next beat, so it
+/// never jumps, and nothing is drawn between squeezes.
+private struct BeatingHeart: View {
+    let bpm: Int?
+    let tint: Color
+    @State private var rate = LatestRate()
+    @State private var beat = 0
+    private final class LatestRate { var bpm = 60 }
+
+    private static func period(_ bpm: Int) -> Double { 60 / Double(min(max(bpm, 30), 220)) }
+    /// About as long as a real squeeze, and always over before the next beat.
+    private static func squeeze(_ bpm: Int) -> Double { min(0.42, period(bpm) * 0.6) }
+
     var body: some View {
-        TCard {
-            HStack(spacing: 10) {
-                TIcon("Bluetooth", 20, Palette.accent)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).nt(.headline)
-                    Text(text).nt(.subhead, Palette.textSecondary).fixedSize(horizontal: false, vertical: true)
-                }.frame(maxWidth: .infinity, alignment: .leading)
-            }.padding(.bottom, 8)
-            action()
+        let s = Self.squeeze(bpm ?? 60)
+        TIcon("Favorite", 22, tint)
+            .keyframeAnimator(initialValue: CGFloat(1), trigger: beat) { heart, scale in heart.scaleEffect(scale) } keyframes: { _ in
+                // The two steps of a beat, kept small (`beatScale`).
+                LinearKeyframe(1.12, duration: s * 0.25)
+                LinearKeyframe(1.015, duration: s * 0.25)
+                LinearKeyframe(1.075, duration: s * 0.20)
+                LinearKeyframe(1, duration: s * 0.30)
+            }
+            .onAppear { rate.bpm = bpm ?? 60 }
+            .onChange(of: bpm) { _, b in if let b { rate.bpm = b } }
+            .task(id: bpm != nil) {
+                guard bpm != nil, !poseStill else { return }
+                while !Task.isCancelled {
+                    beat += 1
+                    try? await Task.sleep(for: .seconds(Self.period(rate.bpm)))
+                }
+            }
+            .accessibilityHidden(true)
+    }
+}
+
+/// The rate, its zone in words and on a bar, and the last minutes.
+struct LivePulseCard: View {
+    let bpm: Int?
+    let waiting: String
+    let zones: HRZoneSet
+    let points: [LivePulse.Point]
+    let now: Int
+    let onOpen: () -> Void
+    var body: some View {
+        let zone = bpm.map { zones.zoneNumber(forBPM: Double($0)) } ?? 0
+        let tint = bpm == nil ? Palette.textSecondary : heartColor(zone)
+        TapCard(onOpen) {
+            VStack(spacing: 0) {
+                BeatingHeart(bpm: bpm, tint: tint).padding(.top, 6)
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    // The same width on the left keeps the number itself in the middle.
+                    Text("bpm").nt(fixedNumber(17, .regular), .clear).accessibilityHidden(true)
+                    Text(bpm.map { "\($0)" } ?? blank).nt(fixedNumber(96), bpm == nil ? Palette.textTertiary : Palette.textPrimary)
+                    Text("bpm").nt(fixedNumber(17, .regular), Palette.textSecondary)
+                }.lineLimit(1).fixedSize()
+                Text(bpm == nil ? waiting : zone >= 1 ? T("tuup_zone_named", zone, zoneWord(zone)) : zoneWord(0)).nt(.headline, tint).lineLimit(1)
+            }.frame(maxWidth: .infinity)
+            ZoneStrip(bpm: bpm, zones: zones).padding(.top, 20)
+            HStack(spacing: 8) {
+                Note(T("tuup_live_last5")).frame(maxWidth: .infinity, alignment: .leading)
+                Note(points.count < 2 ? blank : T("tuup_live_low_high", points.map(\.bpm).min() ?? 0, points.map(\.bpm).max() ?? 0))
+            }.padding(.top, 24).padding(.bottom, 10)
+            LiveTrace(points: points, now: now, color: Palette.metricRose)
         }
     }
 }
 
-// MARK: - Cards that follow the strap
+/// Calm and the five zones side by side, as wide as they are in beats, with a dot where the heart is.
+private struct ZoneStrip: View {
+    let bpm: Int?
+    let zones: HRZoneSet
+    var body: some View {
+        let parts = heartDial(zones)
+        let at = bpm.map { CGFloat(heartFraction(Double($0), zones)) }
+        Canvas { ctx, size in
+            let h: CGFloat = 6
+            var from: CGFloat = 0
+            for p in parts {
+                let end = CGFloat(p.end)
+                let on = at.map { $0 >= from && ($0 < end || end == 1) } ?? false
+                let x = size.width * from + (from > 0 ? 1.5 : 0)
+                let to = size.width * end - (end < 1 ? 1.5 : 0)
+                ctx.fill(capsule(x, (size.height - h) / 2, to - x, h, h / 2), with: .color(p.color.opacity(on ? 1 : 0.28)))
+                from = end
+            }
+            if let at {
+                let r = size.height / 2
+                let c = CGPoint(x: min(max(size.width * at, r), size.width - r), y: r)
+                ctx.fill(dot(c, r), with: .color(Palette.surfaceRaised))
+                ctx.fill(dot(c, r - 3), with: .color(Palette.textPrimary))
+            }
+        }.frame(height: 16).accessibilityHidden(true)
+    }
+}
 
-/// The pulse and the three figures under it. It alone reads the live state, so a beat redraws only this card.
-struct LivePulseCard: View {
-    let activeConnection: Bool
-    let activeIsOura: Bool
-    let ringPhase: OuraLiveSource.LinkPhase
+/// The last five minutes, newest at the right edge. A silence is left open.
+private struct LiveTrace: View {
+    let points: [LivePulse.Point]
+    let now: Int
+    let color: Color
+    var body: some View {
+        Canvas { ctx, size in
+            for at in [CGFloat(0), 0.5, 1] {
+                let y = (size.height - 1) * at + 0.5
+                ctx.stroke(straight(CGPoint(x: 0, y: y), CGPoint(x: size.width, y: y)), with: .color(Palette.hairline), lineWidth: 1)
+            }
+            guard points.count > 1, let low = points.map(\.bpm).min(), let high = points.map(\.bpm).max() else { return }
+            let mid = CGFloat(low + high) / 2
+            let half = max(15, CGFloat(high - low) / 2 + 5)
+            let at = points.map { p in
+                CGPoint(x: (size.width - 6) * (1 - CGFloat(now - p.sec) / CGFloat(LivePulse.window)), y: size.height * (0.5 - (CGFloat(p.bpm) - mid) / half / 2))
+            }
+            var from = 0
+            for i in 1...at.count where i == at.count || points[i].sec - points[i - 1].sec > 15 {
+                let part = Array(at[from..<i])
+                from = i
+                guard part.count > 1, let first = part.first, let last = part.last else { continue }
+                let line = smoothPath(part)
+                var area = line
+                area.addLine(to: CGPoint(x: last.x, y: size.height))
+                area.addLine(to: CGPoint(x: first.x, y: size.height))
+                area.closeSubpath()
+                ctx.fill(area, with: .color(color.opacity(0.18)))
+                ctx.stroke(line, with: .color(color), style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
+            }
+            if let last = at.last { ctx.fill(dot(last, 4), with: .color(color)) }
+        }.frame(height: 92).accessibilityHidden(true)
+    }
+}
+
+/// How far above resting the heart is, and where it went in the last minute.
+struct LiveDuo: View {
+    let bpm: Int?
+    let resting: Int?
+    let points: [LivePulse.Point]
+    let now: Int
+    private func signed(_ n: Int) -> String { n > 0 ? "+\(n)" : n < 0 ? "\u{2212}\(-n)" : "0" }
+    var body: some View {
+        let change = bpm == nil ? nil : LivePulse.minuteChange(points, now: now)
+        HStack(spacing: TM.gap) {
+            figure(T("tuup_live_above"), resting.flatMap { r in bpm.map { signed($0 - r) } } ?? blank, resting.map { T("tuup_live_rest_is", $0) } ?? blank)
+            figure(T("tuup_live_minute"), change.map(signed) ?? blank,
+                   change.map { T($0 <= -4 ? "tuup_live_falling" : $0 >= 4 ? "tuup_live_rising" : "tuup_live_steady") } ?? blank)
+        }
+    }
+    private func figure(_ name: String, _ value: String, _ under: String) -> some View {
+        TCard {
+            VStack(alignment: .leading, spacing: 4) {
+                Caption(name)
+                ValueUnit(value, "bpm", 26, value == blank ? Palette.textTertiary : Palette.textPrimary)
+                Caption(under)
+            }
+        }
+    }
+}
+
+/// The strap in one line; its page has the rest.
+struct LiveStrapRow: View {
+    let name: String
+    let state: (word: String, color: Color)
+    let battery: Int?
+    let onOpen: () -> Void
+    var body: some View {
+        TapCard(onOpen) {
+            HStack(spacing: 0) {
+                TIcon("Watch", 18, Palette.textSecondary).padding(.trailing, 9)
+                Text(name).nt(.headline).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
+                Note(state.word, state.color)
+                Text(battery.map { "\($0)%" } ?? blank).nt(.number(16), battery == nil ? Palette.textTertiary : Palette.textPrimary).padding(.leading, 12).padding(.trailing, 4)
+                Chevron()
+            }.frame(height: 24)
+        }
+    }
+}
+
+/// The link in a word and its colour.
+@MainActor func liveLink(_ live: LiveState, connecting: Bool) -> (word: String, color: Color) {
+    if live.connected && live.backfilling { return (T("tuup_syncing_now"), Palette.textSecondary) }
+    if live.connected && (live.encryptedBond || live.streamingLiveHR) { return (T("tuup_connected"), Palette.chargeColor) }
+    if live.connected && live.bonded { return (T("tuup_pulse_only"), Palette.statusWarning) }
+    if live.connected || connecting { return (T("tuup_connecting"), Palette.statusWarning) }
+    return (T("tuup_disconnected"), Palette.textSecondary)
+}
+
+/// The figures behind the big number: how the beats vary, and the limits they are read against.
+struct LiveDetailsPage: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var live: LiveState
+    @Environment(\.tupOpen) private var open
     var body: some View {
         let zones = model.profile.hrZoneSet
-        let bpm = model.bpm
-        let zone = bpm.map { zones.zoneNumber(forBPM: Double($0)) } ?? 0
-        let linked = activeConnection || live.connected
-        TCard {
-            VStack(spacing: 8) {
-                if let bpm { HeartDial(bpm: bpm, zone: zone, zones: zones) } else if linked { HeartDialWaiting() }
-                if activeIsOura {
-                    status(LiveRingCopy.status(ringPhase, streaming: live.connected && live.streamingLiveHR))
-                } else if !linked {
-                    status(T("tuup_disconnected"))
-                }
-            }.frame(maxWidth: .infinity)
-            if linked {
-                let measuring = T("tuup_live_measuring")
-                let hrv = HRVAnalyzer.analyze(rawRR: live.rrRecent.map { Double($0) }, maxRejectedFraction: HRVAnalyzer.defaultSpotMaxRejectedFraction).rmssd
-                RowLine().padding(.top, 12)
-                HStack(spacing: 0) {
-                    LiveFigure(T("tuup_hrv"), zone >= 1 ? T("tuup_live_at_rest") : (hrv.map { "\(Int($0.rounded()))" } ?? measuring), "ms", Palette.metricCyan)
-                    LiveFigure(T("tuup_beat_gap"), live.rr.last.map { "\($0)" } ?? measuring, "ms")
-                    LiveFigure(T("tuup_of_max"), bpm.map { "\(Int(Double($0) * 100 / max(1, zones.maxHR)))" } ?? measuring, "%")
-                }.padding(.top, 14)
-            }
-        }
-    }
-    private func status(_ text: String) -> some View {
-        Text(text).nt(.subhead, Palette.textSecondary).multilineTextAlignment(.center)
-    }
-}
-
-/// The device the page is reading. The charge is always the active device's own.
-struct LiveStrapCard: View {
-    let name: String
-    let activeConnection: Bool
-    let activeIsWhoop: Bool
-    let onManage: () -> Void
-    @EnvironmentObject private var live: LiveState
-    private var streaming: Bool { live.connected && live.streamingLiveHR }
-    private var link: (String, Color) {
-        if live.encryptedBond && live.backfilling { return (T("tuup_syncing_now"), Palette.accent) }
-        if live.encryptedBond && live.connected { return (T("tuup_connected"), Palette.statusPositive) }
-        if live.bonded && live.connected { return (T("tuup_pulse_only"), Palette.statusWarning) }
-        if streaming { return (T("tuup_connected"), Palette.statusPositive) }
-        if live.connected { return (T("tuup_connecting"), Palette.statusWarning) }
-        return (T("tuup_disconnected"), Palette.textSecondary)
-    }
-    private var worn: String {
-        guard activeConnection || streaming else { return "\u{2013}" }
-        return T((live.ouraWearState.map { $0 == .worn } ?? live.worn) ? "tuup_yes" : "tuup_no")
-    }
-    private func tint(_ pct: Int?) -> Color {
-        guard let pct else { return Palette.textTertiary }
-        return pct <= 15 ? Palette.metricRose : (pct <= 30 ? Palette.statusWarning : Palette.chargeColor)
-    }
-    var body: some View {
-        let battery = LiveConsoleReadout.batteryPercent(activeIsWhoop: activeIsWhoop, whoopPct: live.batteryPct, ringPct: live.ouraBatteryPct)
-        let (word, color) = link
-        TapCard(onManage) {
-            CardHead(name, "Watch") {
-                HStack(spacing: 6) {
-                    Circle().fill(color).frame(width: 7, height: 7)
-                    Note(word, color)
-                    Chevron()
+        let shown = live.connected ? model.bpm : nil
+        let waiting = live.connected ? T("tuup_live_measuring") : blank
+        TupPage(title: T("tuup_live_details")) { EmptyView() } content: {
+            TCard {
+                HStack(spacing: TM.gap) {
+                    LiveFigure(T("tuup_hrv"), variation(shown, zones, waiting), "ms", Palette.metricCyan)
+                    LiveFigure(T("tuup_beat_gap"), live.rr.last.map { "\($0)" } ?? waiting, "ms")
+                    LiveFigure(T("tuup_of_max"), shown.map { "\(Int(Double($0) * 100 / max(1, zones.maxHR)))" } ?? waiting, "%")
                 }
             }
-            HStack(spacing: 0) {
-                LiveFigure(T("tuup_battery"), battery.map { "\($0)%" } ?? "\u{2013}", "", tint(battery))
-                LiveFigure(T("tuup_worn"), worn)
-                LiveFigure(T("tuup_sync"), live.lastSyncedAt.map { agoLabel($0) } ?? T("tuup_never"))
-            }.padding(.top, 12)
+            SetGroup(nil, [
+                SetRow(T("tuup_max_pulse"), value: "\(Int(zones.maxHR.rounded())) bpm").row,
+                SetRow(T("tuup_top_zone"), value: "\(Int((zones.zones.first { $0.number == 5 }?.lower ?? 0).rounded())) \(T("tuup_live_bpm_up"))").row,
+                SetRow(T("tuup_live_buzz_zone"), value: T(model.behavior.zoneCoaching ? "tuup_yes" : "tuup_no"), onTap: { open(.settings(.alerts)) }).row,
+            ])
         }
+        .onAppear { model.startRealtimeHR() }
+        .onDisappear { model.stopRealtimeHR() }
     }
-}
-
-struct LiveZoneCard: View {
-    let zones: HRZoneSet
-    let coaching: Bool
-    var body: some View {
-        TCard {
-            HStack(spacing: 0) {
-                LiveFigure(T("tuup_max_pulse"), "\(Int(zones.maxHR.rounded()))", "bpm")
-                LiveFigure(T("tuup_top_zone"), "\(Int((zones.zones.first { $0.number == 5 }?.lower ?? 0).rounded()))", T("tuup_live_bpm_up"), Palette.hrZoneColor(5))
-                LiveFigure(T("tuup_live_buzz_zone"), T(coaching ? "tuup_yes" : "tuup_no"), "", coaching ? Palette.accent : Palette.textSecondary)
-            }
-        }
+    /// Beat-to-beat variation only means something at rest, and only from clean beats.
+    private func variation(_ bpm: Int?, _ zones: HRZoneSet, _ waiting: String) -> String {
+        guard live.connected else { return blank }
+        if let bpm, zones.zoneNumber(forBPM: Double(bpm)) >= 1 { return T("tuup_live_at_rest") }
+        return HRVAnalyzer.analyze(rawRR: live.rrRecent.map { Double($0) }, maxRejectedFraction: HRVAnalyzer.defaultSpotMaxRejectedFraction).rmssd
+            .map { "\(Int($0.rounded()))" } ?? waiting
     }
 }
 

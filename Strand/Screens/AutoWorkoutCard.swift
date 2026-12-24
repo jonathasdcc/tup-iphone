@@ -30,7 +30,7 @@ struct AutoWorkoutCard: View {
     var body: some View {
         Group {
             if autoDetectEnabled, !handledThisSession, let w = candidate {
-                card(for: w)
+                SwipeAway(label: String(localized: "Dismiss this workout suggestion"), onGone: { dismiss(w) }) { card(for: w) }.id(w.startSec)
             }
         }
         // Re-scan whenever the data refreshes (a sync bumps refreshSeq) or the toggle flips on.

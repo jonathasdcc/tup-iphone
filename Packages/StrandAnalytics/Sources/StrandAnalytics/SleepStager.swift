@@ -1501,9 +1501,14 @@ public enum SleepStager {
         var minSleepDrops = 0
         var firstSleepStart = Int.max
         var lastSleepEnd = 0
+        runs = NightWear.joinAcrossSilence(runs, grav, wristOff, tzOffsetSeconds: tzOffsetSeconds) {
+            confirmSleepWithHR($0, hr: hrS, baseline: baseline)
+        }
         for run in NightWear.splitAtHoles(runs, grav) {
             if run.stage != "sleep" { continue }
-            let p = NightWear.trimmed(run, grav, deltas, hrS)
+            var p = NightWear.trimmed(run, grav, deltas, hrS)
+            // Lying down is not falling asleep: the night begins with the sleep.
+            p.start = SleepOnset.find(start: p.start, end: p.end, gravity: grav, hr: hrS, keep: minSleepS + 60)
             runIndex += 1
             sleepRunsSeen += 1
             firstSleepStart = min(firstSleepStart, p.start)

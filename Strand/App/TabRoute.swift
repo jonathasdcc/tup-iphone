@@ -47,6 +47,8 @@ enum TabRoute: Hashable {
     /// A page of the Training tab.
     case train(TrainRoute)
     case awards
+    /// The figures behind the pulse of the Live page.
+    case liveDetails
     case settings(SettingsPage)
     /// How it works; nil is its first page.
     case learn(Learn?)
@@ -98,6 +100,7 @@ extension View {
             case .healthPart(let part): HealthPartPage(part: part)
             case .train(let page): TrainPageView(route: page)
             case .awards: AwardsPage()
+            case .liveDetails: LiveDetailsPage()
             case .settings(let page): SettingsPageView(page: page)
             case .learn(let page): LearnPage(page: page)
             case .forecast: ForecastPage()

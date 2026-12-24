@@ -2,8 +2,8 @@ import StrandAnalytics
 import StrandDesign
 import SwiftUI
 
-// Trends: how each day of the last months went, is this week or month better than the last one, what changed, what is
-// usual, and the six longer metrics. Twin of the Android file TrendsTab.kt.
+// Trends: the six metrics first, then whether this week or month is better than the last one with each figure
+// against its usual range, how each day of the last months went, and what helps. Twin of the Android file TrendsTab.kt.
 
 /// The pages a tap in Trends can open.
 enum TrendsRoute: Hashable { case figure(Figure), strong, still, energy, bodyAge, nightHeart, records, helps }
@@ -115,22 +115,21 @@ struct TupTrendsView: View {
             await store.refresh(repo, profile)
         }) { Note(dayAndMonth(today)) } content: {
             if let data, !data.isEmpty {
+                SectionTitle(T("tuup_tr_metrics"))
+                SixTiles(data: data, onOpen: go)
+                let read = TrendsMath.read(data.figures, today: data.today, period: period)
+                SectionTitle(T("tuup_tr_progress")) {
+                    TupSegments([TrendsPeriod.week, .month], period, label: { T($0 == .week ? "tuup_week" : "tuup_tr_month") }) { period = $0 }.frame(width: 176)
+                }
+                Verdict(read: read, period: period, today: data.today).id(period)
+                FiguresCard(read: read) { go(.figure($0)) }
+                SectionTitle(T("tuup_tr_day_by_day"))
                 RecoveryMapCard(recovery: data.of(.recovery), today: data.today) {
                     MonthDays(recovery: data.of(.recovery), today: data.today) { day in
                         TodayPages.shared.requestedDay = day
                         open.tab(.today)
                     }
                 }
-            }
-            TupSegments([TrendsPeriod.week, .month], period, label: { T($0 == .week ? "tuup_week" : "tuup_tr_month") }) { period = $0 }
-            if let data, !data.isEmpty {
-                let read = TrendsMath.read(data.figures, today: data.today, period: period)
-                Verdict(read: read, period: period, today: data.today).id(period)
-                Movers(read: read) { go(.figure($0)) }
-                SectionTitle(T("tuup_tr_usual"), T("tuup_tr_usual_note"))
-                UsualCard(read: read) { go(.figure($0)) }
-                SectionTitle(T("tuup_tr_metrics"))
-                SixTiles(data: data, onOpen: go)
                 HelpCard(data: data) { go(.helps) }
             } else {
                 PageEmpty("TupRise", Palette.chargeColor, loading: data == nil, T("tuup_tr_empty"))
@@ -139,14 +138,14 @@ struct TupTrendsView: View {
     }
 }
 
-struct SectionTitle: View {
+struct SectionTitle<Trailing: View>: View {
     let title: String
-    var note = ""
-    init(_ title: String, _ note: String = "") { self.title = title; self.note = note }
+    @ViewBuilder let trailing: () -> Trailing
+    init(_ title: String, @ViewBuilder trailing: @escaping () -> Trailing = { EmptyView() }) { self.title = title; self.trailing = trailing }
     var body: some View {
-        HStack(spacing: 0) {
-            Text(title).nt(.title2).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
-            if !note.isEmpty { Caption(note).fixedSize() }
+        HStack(spacing: 8) {
+            Text(title).nt(.title2).lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity, alignment: .leading)
+            trailing()
         }.padding(.horizontal, 2).padding(.top, 8)
     }
 }
@@ -221,52 +220,6 @@ private struct Verdict: View {
     }
 }
 
-private func beforeNow(_ f: Figure, _ c: TrendCompare.Change) -> String { "\(figureText(f, c.before)) \u{2192} \(figureText(f, c.now))" }
-
-private struct Movers: View {
-    let read: TrendsRead
-    let onOpen: (Figure) -> Void
-    var body: some View {
-        let up = Array(read.better.prefix(3))
-        if !up.isEmpty {
-            HStack(spacing: TM.gap) {
-                ForEach(up, id: \.figure) { r in
-                    if let c = r.change {
-                        let l = look(r.figure)
-                        let d = figureDelta(r.figure, c)
-                        TileButton(padding: 12, action: { onOpen(r.figure) }) {
-                            HStack(spacing: 0) {
-                                TIcon(l.icon, 18, l.tint)
-                                Spacer(minLength: 0)
-                                TrendGlyph(trend: c.delta > 0 ? .up : .down, color: Palette.chargeColor)
-                            }.padding(.bottom, 8)
-                            ValueUnit(d.text, d.unit, 19, Palette.chargeColor)
-                            Text(l.name).nt(.caption).lineLimit(1)
-                            Text(beforeNow(r.figure, c)).nt(NT.caption.scaled(0.92), Palette.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
-                        }
-                    }
-                }
-            }.fixedSize(horizontal: false, vertical: true)
-        }
-        ForEach(Array(read.worse.prefix(2)), id: \.figure) { r in
-            if let c = r.change {
-                let d = figureDelta(r.figure, c)
-                TapCard({ onOpen(r.figure) }) {
-                    HStack(spacing: 0) {
-                        TileIcon(look(r.figure).icon, Palette.statusWarning, 40)
-                        VStack(alignment: .leading, spacing: 0) {
-                            Text(r.figure == .steps ? T("tuup_tr_steps_a_day") : look(r.figure).name).nt(NT.body.bold()).lineLimit(1)
-                            Caption(beforeNow(r.figure, c))
-                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 12)
-                        ValueUnit(d.text, d.unit, 19, Palette.statusWarning)
-                        TrendGlyph(trend: c.delta > 0 ? .up : .down, color: Palette.statusWarning).padding(.leading, 8)
-                    }
-                }
-            }
-        }
-    }
-}
-
 /// A tight card that fills the height of its row and answers to a tap.
 struct TileButton<Content: View>: View {
     var padding: CGFloat = 14
@@ -283,11 +236,13 @@ struct TileButton<Content: View>: View {
 
 // MARK: - Your usual
 
-private struct UsualCard: View {
+/// One line a figure: the period's mean against the usual range, and what changed since the period before.
+private struct FiguresCard: View {
     let read: TrendsRead
     let onOpen: (Figure) -> Void
     var body: some View {
         TCard {
+            Caption(T("tuup_tr_usual_note")).padding(.bottom, 4)
             ForEach(Array(read.figures.enumerated()), id: \.element.figure) { i, r in
                 if i > 0 { RowLine() }
                 Button { onOpen(r.figure) } label: { row(r) }.buttonStyle(.plain)
@@ -297,22 +252,35 @@ private struct UsualCard: View {
 
     private func row(_ r: FigureRead) -> some View {
         let l = look(r.figure)
-        let word: (text: String, color: Color)? = {
-            guard let now = r.now, let usual = r.usual else { return nil }
-            return standingWord(TrendCompare.standing(now, usual, higherIsBetter: r.figure.rule.higherIsBetter))
-        }()
         return HStack(spacing: 0) {
-            TIcon(l.icon, 17, Palette.textSecondary).padding(.trailing, 9)
-            Text(l.name).nt(.subhead).lineLimit(1).frame(width: 94, alignment: .leading)
-            Group {
-                if let now = r.now, let usual = r.usual, let word {
+            TIcon(l.icon, 19, l.tint).padding(.trailing, 11)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(l.name).nt(NT.subhead.bold()).lineLimit(1).minimumScaleFactor(0.8)
+                if let c = r.change { Caption(T("tuup_tr_before", figureText(r.figure, c.before))) }
+            }.frame(width: 102, alignment: .leading)
+            VStack(spacing: 3) {
+                if let now = r.now, let usual = r.usual {
+                    let word = standingWord(TrendCompare.standing(now, usual, higherIsBetter: r.figure.rule.higherIsBetter))
                     RangeBar(at: CGFloat(usual.position(now)), usual: 0.333...0.667, color: word.color == Palette.textSecondary ? Palette.textPrimary : word.color)
+                    Caption(word.text, word.color)
                 } else { Color.clear.frame(height: 1) }
-            }.frame(maxWidth: .infinity)
-            ValueUnit(r.now.map { figureText(r.figure, $0) } ?? T(r.figure == .recovery ? "tuup_cal_title" : "tuup_waiting"), r.now == nil ? "" : figureUnit(r.figure), 15.5)
-                .frame(width: 76, alignment: .trailing)
-            Text(word?.text ?? "").nt(NT.caption.bold(), word?.color ?? Palette.textSecondary).lineLimit(1).minimumScaleFactor(0.8).frame(width: 50, alignment: .trailing)
-        }.frame(height: 50).contentShape(Rectangle())
+            }.frame(maxWidth: .infinity).padding(.horizontal, 4)
+            VStack(alignment: .trailing, spacing: 0) {
+                ValueUnit(r.now.map { figureText(r.figure, $0) } ?? T(r.figure == .recovery ? "tuup_cal_title" : "tuup_waiting"), r.now == nil ? "" : figureUnit(r.figure), r.now == nil ? 14 : 19)
+                if let c = r.change { changed(r.figure, c) }
+            }.frame(width: 92, alignment: .trailing)
+        }.frame(minHeight: 62).contentShape(Rectangle())
+    }
+
+    @ViewBuilder private func changed(_ f: Figure, _ c: TrendCompare.Change) -> some View {
+        if c.verdict == .same { Caption(T("tuup_tr_same"), Palette.textSecondary) } else {
+            let ink = c.verdict == .better ? Palette.chargeColor : Palette.statusWarning
+            let d = figureDelta(f, c)
+            HStack(spacing: 5) {
+                TrendGlyph(trend: c.delta > 0 ? .up : .down, color: ink)
+                Caption("\(d.text) \(d.unit)".trimmingCharacters(in: .whitespaces), ink, bold: true)
+            }
+        }
     }
 }
 
@@ -376,6 +344,17 @@ private struct SixTiles: View {
         let waiting = T("tuup_waiting")
         VStack(spacing: TM.gap) {
             HStack(spacing: TM.gap) {
+                let e = (m?.energyToday?.now).map { whole($0) }
+                BigTile("TupBattery", T("tuup_tr_energy"), energyCyan, e.map { "\($0)" } ?? waiting, e == nil ? "" : T("tuup_out_of", 100), { onOpen(.energy) }) { size in
+                    EnergyBattery(level: e ?? 0, height: size)
+                }
+                let b = m?.bodyAge?.result
+                BigTile("TupRings", T("tuup_tr_body_age"), Palette.sleepREM, b.map { "\(whole($0.body))" } ?? waiting,
+                        m?.bodyAge?.settling != nil ? T("tuup_cal_short") : b.map { ageGap($0.body, $0.real) } ?? "", { onOpen(.bodyAge) }) { size in
+                    if let b { TreeRings(age: whole(b.body), real: whole(b.real), diameter: size, every: 3) }
+                }
+            }.fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: TM.gap) {
                 let known = m?.strongWeek(0).compactMap { $0 } ?? []
                 let points: Int? = known.isEmpty ? nil : known.reduce(0) { $0 + $1.points }
                 Tile("TupFlame", T("tuup_tr_strong"), Palette.effortColor, points.map(String.init) ?? waiting, points == nil ? "" : T("tuup_out_of", DayMetrics.weeklyGoal), { onOpen(.strong) }) {
@@ -389,15 +368,6 @@ private struct SixTiles: View {
                         SlimBars(values: hours.map { $0.map { Double($0) / 45 } }, color: { (hours[$0] ?? 0) >= DayMetrics.movingHourMinutes ? Palette.chargeColor : Palette.statusWarning }, height: 16)
                     }
                 }
-            }.fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: TM.gap) {
-                let e = m?.energyToday
-                Tile("TupBattery", T("tuup_tr_energy"), energyCyan, e.map { "\(whole($0.now))" } ?? waiting, e == nil ? "" : T("tuup_out_of", 100), { onOpen(.energy) }) {
-                    FillBar((e?.now ?? 0) / 100, energyCyan, height: 13)
-                }
-                let b = m?.bodyAge?.result
-                Tile("TupRings", T("tuup_tr_body_age"), Palette.sleepREM, b.map { "\(whole($0.body))" } ?? waiting,
-                     m?.bodyAge?.settling != nil ? T("tuup_cal_short") : b.map { ageGap($0.body, $0.real) } ?? "", { onOpen(.bodyAge) }) { AgeRuler(body: b?.body, real: b?.real) }
             }.fixedSize(horizontal: false, vertical: true)
             HStack(spacing: TM.gap) {
                 let n = m?.night
@@ -443,23 +413,33 @@ private struct Tile<Foot: View>: View {
     }
 }
 
-/// Years side by side: the tall purple mark is the body's age, the tall white one the real age.
-private struct AgeRuler: View {
-    let body_: Double?
-    let real: Double?
-    init(body: Double?, real: Double?) { body_ = body; self.real = real }
+/// The two metrics that open the tab: the figure large, its own picture beside it.
+private struct BigTile<Picture: View>: View {
+    let icon: String
+    let name: String
+    let tint: Color
+    let value: String
+    let side: String
+    let action: () -> Void
+    @ViewBuilder let picture: (CGFloat) -> Picture
+    init(_ icon: String, _ name: String, _ tint: Color, _ value: String, _ side: String, _ action: @escaping () -> Void, @ViewBuilder picture: @escaping (CGFloat) -> Picture) {
+        self.icon = icon; self.name = name; self.tint = tint; self.value = value; self.side = side; self.action = action; self.picture = picture
+    }
     var body: some View {
-        Canvas { ctx, size in
-            let n = 21
-            let mid = body_.flatMap { b in real.map { whole((b + $0) / 2) } } ?? 0
-            for i in 0..<n {
-                let year = mid - n / 2 + i
-                var mark: Color?
-                if let b = body_, let r = real { mark = year == whole(b) ? Palette.sleepREM : year == whole(r) ? Palette.textPrimary : nil }
-                let h = mark != nil ? size.height : size.height / 2
-                ctx.fill(capsule((size.width - 2) * CGFloat(i) / CGFloat(n - 1), size.height - h, 2, h, 1), with: .color(mark ?? Palette.hairlineStrong))
+        TileButton(action: action) {
+            HStack(spacing: 0) {
+                TIcon(icon, 17, tint).padding(.trailing, 7)
+                Text(name).nt(NT.subhead.bold()).lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity, alignment: .leading)
+                Chevron()
             }
-        }.frame(height: 16).accessibilityHidden(true)
+            HStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
+                    ValueUnit(value, "", value.count > 3 ? 15 : 38)
+                    Text(side).nt(NT.caption.bold(), tint).lineLimit(1).minimumScaleFactor(0.7)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+                picture(94)
+            }.padding(.top, 10).frame(height: 106)
+        }
     }
 }
 

@@ -30,7 +30,7 @@ object AppChangelog {
      * Bump this when you add a release below. The "What's New" sheet shows automatically when the
      * stored last-seen version is behind this. (Decoupled from the bundle version on purpose.)
      */
-    const val CURRENT_VERSION = "0.4.2.5"
+    const val CURRENT_VERSION = "0.4.4"
 
     data class Release(
         val version: String,
@@ -41,6 +41,33 @@ object AppChangelog {
 
     /** Newest first. */
     val releases: List<Release> = listOf(
+        Release(
+            version = "0.4.4",
+            title = uiString(R.string.tuup_v44_title),
+            date = uiString(R.string.tuup_v_date),
+            items = listOf(
+                uiString(R.string.tuup_v44_d),
+                uiString(R.string.tuup_v44_e),
+                uiString(R.string.tuup_v44_a),
+                uiString(R.string.tuup_v44_b),
+                uiString(R.string.tuup_v44_c),
+                uiString(R.string.tuup_v44_f),
+                uiString(R.string.tuup_v44_g),
+                uiString(R.string.tuup_v44_h),
+                uiString(R.string.tuup_v44_i),
+                uiString(R.string.tuup_v44_j),
+            ),
+        ),
+        Release(
+            version = "0.4.3",
+            title = uiString(R.string.tuup_v43_title),
+            date = uiString(R.string.tuup_v_date),
+            items = listOf(
+                uiString(R.string.tuup_v43_a),
+                uiString(R.string.tuup_v43_b),
+                uiString(R.string.tuup_v43_c),
+            ),
+        ),
         Release(
             version = "0.4.2.5",
             title = uiString(R.string.tuup_v425_title),
@@ -306,7 +333,7 @@ object AppChangelog {
         Expectation(
             icon = Icons.Outlined.Shield,
             title = uiString(R.string.l10n_app_changelog_everything_stays_on_your_device_575125e9),
-            body = uiString(R.string.onboarding_expectation_local_body),
+            body = uiString(R.string.tuup_cp_local),
         ),
     )
 }

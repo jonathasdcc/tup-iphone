@@ -34,8 +34,14 @@ internal object StrapSync {
     /** Let the last buffered readings reach the database before the process can be frozen. */
     private const val FLUSH_MS = 1_500L
 
+    private const val CLOSING_MS = 3_000L
+
     private val lock = Mutex()
     @Volatile private var lastVisitAt = 0L
+
+    /** A visit owns the link, so an alert that ends meanwhile does not close it. */
+    @Volatile var visiting = false
+        private set
 
     /**
      * Runs a visit of at most [budgetMs]. [finishing] = the app just left the screen: drain what is in
@@ -51,17 +57,23 @@ internal object StrapSync {
             val ble = app.ble
             // Again: the app may have come on screen while this waited for the main thread.
             if (link.held) return@withContext
+            // An alert is just closing its link: wait for that, or this visit would mistake it for its own.
+            withTimeoutOrNull(CLOSING_MS) { while (ble.lettingGo) delay(100L) }
             val now = SystemClock.elapsedRealtime()
             val connected = ble.state.value.connected
             if (!connected && lastVisitAt > 0L && now - lastVisitAt < MIN_BETWEEN_VISITS_MS) return@withContext
             try {
                 if (!connected && finishing) return@withContext
+                visiting = true
+                ble.alertOnly = false
                 withTimeoutOrNull(budgetMs) { drain(app, ble, saved.first, saved.second, finishing) }
                     ?: ble.externalLog("Background sync: out of time, the rest stays on the strap")
             } finally {
                 // Also on cancellation, so a frozen process is never left owning a live link.
                 withContext(NonCancellable) {
-                    if (!link.held) {
+                    visiting = false
+                    // A call is ringing on the strap: the alert lets go when it is done.
+                    if (!link.held && !app.wrist.busy) {
                         ble.releaseLink()
                         delay(FLUSH_MS)
                     }

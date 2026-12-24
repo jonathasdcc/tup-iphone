@@ -1795,7 +1795,7 @@ final class Repository: ObservableObject {
     /// Extracted from `editSleepTimes` so the post-sync self-heal reuses the exact density gate +
     /// staging. Stages OFF the main actor , Repository is `@MainActor` and a multi-hour window is tens of
     /// thousands of samples, which would otherwise freeze the UI.
-    private func restageFromRaw(start: Int, end: Int) async -> String? {
+    private func restageFromRaw(start: Int, end: Int, openStart: Bool = true, openEnd: Bool = true) async -> String? {
         guard let store = await ensureStore() else { return nil }
         let lo = start - 3_600, hi = end + 3_600
         let grav = (try? await store.gravitySamples(deviceId: deviceId, from: lo, to: hi, limit: 200_000)) ?? []
@@ -1831,7 +1831,7 @@ final class Repository: ObservableObject {
             // as every other Experimental switch here.
             return WakeMotionRefinement.apply(staged, grav: grav, steps: steps, enabled: useMotionAwareWake)
         }.value
-        return AnalyticsEngine.encodeStages(segs)
+        return AnalyticsEngine.encodeStages(EditedNight.asleepAtEnds(segs, openStart: openStart, openEnd: openEnd))
     }
 
     /// Self-heal pass for the edit-races-sync bug. A night edited BEFORE the strap sync imported its raw
@@ -1857,8 +1857,16 @@ final class Repository: ObservableObject {
         for row in edited {
             // Re-derive over the LOCKED corrected window (effective onset → wake). Skip when the raw
             // isn't dense yet, or when the result already matches what's stored (steady state , no write).
-            guard let newJSON = await restageFromRaw(start: row.effectiveStartTs, end: row.endTs),
+            // Where the night goes on in another piece, that end is not one the person set.
+            let from = row.effectiveStartTs, to = row.endTs
+            let others = edited.filter { $0.startTs != row.startTs }
+            guard let newJSON = await restageFromRaw(
+                    start: from, end: to,
+                    openStart: !others.contains { $0.endTs <= from && from - $0.endTs < EditedNight.sameNight },
+                    openEnd: !others.contains { $0.effectiveStartTs >= to && $0.effectiveStartTs - to < EditedNight.sameNight }),
                   newJSON != row.stagesJSON else { continue }
+            // Known to be sleep: a staging that reads most of it as awake is the staging being wrong.
+            if EditedNight.mostlyAwake(newJSON) && !EditedNight.mostlyAwake(row.stagesJSON) { continue }
             let n = (try? await store.updateSleepStages(deviceId: computedDeviceId,
                                                         detectedStartTs: row.startTs,
                                                         stagesJSON: newJSON)) ?? 0
@@ -3278,22 +3286,27 @@ final class Repository: ObservableObject {
     /// Select the newest published suggestion after applying BOTH durable dismissal contracts. The
     /// suggestion detector historically used exact span tokens; engine-created rows used half-open overlap
     /// tombstones because a re-score could shift the inferred boundary by a few seconds. Preserve both
-    /// semantics so neither kind of prior dismissal can reappear during the unification.
+    /// semantics so neither kind of prior dismissal can reappear during the unification. (Tup: both by overlap.)
     nonisolated static func selectAutoDetectCandidate(
         _ candidates: [DetectedWorkout],
         autoDismissedTokens: [String],
         detectedDismissedTokens: [String]
     ) -> DetectedWorkout? {
-        let exact = Set(autoDismissedTokens)
-        let legacy = WorkoutSource.parseDismissedSpans(detectedDismissedTokens)
+        openAutoDetectCandidates(candidates, autoDismissedTokens: autoDismissedTokens,
+                                 detectedDismissedTokens: detectedDismissedTokens).first
+    }
+
+    /// The suggestions that share no time with something already refused, newest first. The strap hands its
+    /// history over in pieces, so the same stretch comes back a few seconds longer or shorter after each visit;
+    /// asking for the exact same start and end made a refused workout return again and again. Spans that only
+    /// touch at an endpoint are different workouts.
+    nonisolated static func openAutoDetectCandidates(
+        _ candidates: [DetectedWorkout], autoDismissedTokens: [String], detectedDismissedTokens: [String]
+    ) -> [DetectedWorkout] {
+        let refused = WorkoutSource.parseDismissedSpans(autoDismissedTokens + detectedDismissedTokens)
         return candidates
-            .filter { candidate in
-                !exact.contains(autoDetectToken(candidate))
-                    && !legacy.contains { span in
-                        candidate.startSec < span.end && span.start < candidate.endSec
-                    }
-            }
-            .max(by: { $0.startSec < $1.startSec })
+            .filter { c in !refused.contains { c.startSec < $0.end && $0.start < c.endSec } }
+            .sorted { $0.startSec > $1.startSec }
     }
 
     /// Hard cap on the dismissed-span list , a backstop so the UserDefaults array can't grow without
@@ -3381,10 +3394,14 @@ final class Repository: ObservableObject {
                                                     motion: nil, savedSpans: savedSpans,
                                                     minimumSustainedMinutes: AutoWorkoutDetector.minSustainedMin)
         }
-        return Self.selectAutoDetectCandidate(
-            candidates,
-            autoDismissedTokens: autoDetectDismissedSpans,
-            detectedDismissedTokens: dismissedDetectedSpans)
+        // Asking has a cost: only a measured effort, with movement, is worth the question.
+        let maxHr = strainProfile.map { Int($0.hrMax) } ?? 190
+        for found in Self.openAutoDetectCandidates(candidates, autoDismissedTokens: autoDetectDismissedSpans,
+                                                   detectedDismissedTokens: dismissedDetectedSpans) {
+            let gravity = await gravitySamplesUnion(from: found.startSec, to: found.endSec)
+            if WorkoutAsk.worthAsking(found, hr: samples, gravity: gravity, restingHr: restingBpm, maxHr: maxHr, now: now) { return found }
+        }
+        return nil
     }
 
     /// SAVE a suggested window as a manual-style "Workout" (generic sport , we don't claim a sport we

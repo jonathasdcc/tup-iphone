@@ -9,12 +9,12 @@ import UserNotifications
 
 struct Onboarding: View {
     enum Page: Int, CaseIterable {
-        case welcome, bluetooth, connect, bonded, profile, history, alerts
+        case welcome, copy, bluetooth, connect, bonded, profile, history, alerts
         /// Lays itself out over the whole height instead of scrolling.
-        var fills: Bool { self == .welcome || self == .connect || self == .bonded }
+        var fills: Bool { self == .welcome || self == .copy || self == .connect || self == .bonded }
         var action: String? {
             switch self {
-            case .welcome, .connect: return nil
+            case .welcome, .copy, .connect: return nil
             case .bonded, .alerts: return "tuup_enter"
             case .profile: return "onboarding_cta_save_continue"
             case .bluetooth, .history: return "onboarding_cta_continue"
@@ -34,7 +34,7 @@ struct Onboarding: View {
             } else {
                 VStack(spacing: 0) {
                     ZStack {
-                        if !page.fills { StepDots(index: page.rawValue, count: Page.allCases.count) }
+                        if !page.fills || page == .copy { StepDots(index: page.rawValue, count: Page.allCases.count) }
                         if page != .bonded { TupBack { back() }.frame(maxWidth: .infinity, alignment: .leading) }
                     }.frame(height: 44)
                     if page.fills { content.frame(maxWidth: .infinity, maxHeight: .infinity) } else {
@@ -50,6 +50,7 @@ struct Onboarding: View {
     @ViewBuilder private var content: some View {
         switch page {
         case .welcome: EmptyView()
+        case .copy: CopyStep(onNext: advance)
         case .bluetooth: BeforePage()
         case .connect: ConnectPage(onNext: advance)
         case .bonded: BondedPage()
@@ -358,12 +359,14 @@ private struct HistoryPage: View {
             TCard {
                 VStack(spacing: 10) {
                     TButton(T("l10n_onboarding_screen_import_whoop_export_zip_16f4176b"), "FileUpload") { apple = false; picking = true }
+                    // Either button takes either file.
+                    TButton(T("tuup_nh_button"), "FileUpload") { apple = false; picking = true }
                     TButton(T("l10n_onboarding_screen_import_apple_health_export_077b5624"), "FavoriteBorder") { apple = true; picking = true }
                 }.disabled(model.hasActiveImport)
             }
             if let words { Text(words.text).nt(.footnote, words.bad ? Palette.statusWarning : Palette.textSecondary).multilineTextAlignment(.center) }
         }
-        .fileImporter(isPresented: $picking, allowedContentTypes: apple ? [.zip, .xml] : [.zip]) { result in
+        .fileImporter(isPresented: $picking, allowedContentTypes: apple ? [.zip, .xml] : NoopImport.fileTypes) { result in
             guard case .success(let url) = result else { return }
             if apple { model.importAppleHealth(url: url) } else { model.importWhoop(url: url) }
         }

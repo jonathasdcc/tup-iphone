@@ -78,6 +78,7 @@ import com.noop.ble.WhoopModel
 import com.noop.data.ImportSummary
 import com.noop.ingest.AppleHealthImporter
 import com.noop.ingest.HealthConnectImporter
+import com.noop.ingest.NoopBackupImporter
 import com.noop.ingest.WhoopCsvImporter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -96,7 +97,8 @@ fun OnboardingScreen(viewModel: AppViewModel, onFinished: () -> Unit) {
     val pages = remember { OnboardingPage.entries }
     // rememberSaveable so a config change (rotation, dark-mode, font-scale, locale,
     // multi-window) doesn't recreate the Activity and throw the user back to page 1.
-    var pageIndex by rememberSaveable { mutableIntStateOf(0) }
+    // Bringing a copy back restarts the app in the middle of the introduction: go on after that step.
+    var pageIndex by rememberSaveable { mutableIntStateOf(if (NoopPrefs.of(context).getBoolean(KEY_BROUGHT_BACK, false)) OnboardingPage.Bluetooth.ordinal else 0) }
     val page = pages[pageIndex]
     val live by viewModel.live.collectAsState()
 
@@ -108,6 +110,7 @@ fun OnboardingScreen(viewModel: AppViewModel, onFinished: () -> Unit) {
     }
 
     fun complete() {
+        NoopPrefs.of(context).edit().remove(KEY_BROUGHT_BACK).apply()
         onFinished()
     }
 
@@ -173,7 +176,7 @@ fun OnboardingScreen(viewModel: AppViewModel, onFinished: () -> Unit) {
         ) {
             Box(Modifier.fillMaxWidth().height(44.dp)) {
                 if (page != OnboardingPage.Bonded) BackButton({ back() })
-                if (!page.fills) StepDots(pageIndex, pages.size, Modifier.align(Alignment.Center))
+                if (!page.fills || page == OnboardingPage.Copy) StepDots(pageIndex, pages.size, Modifier.align(Alignment.Center))
             }
             Column(
                 modifier = Modifier
@@ -184,6 +187,7 @@ fun OnboardingScreen(viewModel: AppViewModel, onFinished: () -> Unit) {
             ) {
                 when (page) {
                     OnboardingPage.Welcome -> Unit
+                    OnboardingPage.Copy -> CopyStep(onRestored = { NoopPrefs.of(context).edit().putBoolean(KEY_BROUGHT_BACK, true).commit() }, onNext = { advance() })
                     OnboardingPage.Bluetooth -> BluetoothStep()
                     OnboardingPage.Connect -> ConnectStep(viewModel, onSkip = { advance() })
                     OnboardingPage.Bonded -> BondedStep(viewModel)
@@ -199,9 +203,12 @@ fun OnboardingScreen(viewModel: AppViewModel, onFinished: () -> Unit) {
     }
 }
 
+private const val KEY_BROUGHT_BACK = "noop.onboarding.broughtBack"
+
 /** [fills] pages lay themselves out over the whole height instead of scrolling. */
 private enum class OnboardingPage(val ctaRes: Int?, val fills: Boolean = false) {
     Welcome(null, fills = true),
+    Copy(null, fills = true),
     Bluetooth(R.string.onboarding_cta_continue),
     Connect(null, fills = true),
     Bonded(R.string.tuup_enter, fills = true),
@@ -567,9 +574,16 @@ private fun ImportStep(viewModel: AppViewModel) {
         }
     }
 
+    val noopHistory = rememberNoopHistory(viewModel)
+    // Someone may pick the NOOP backup here: it is taken just the same.
     val whoopImportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
-    ) { uri -> if (uri != null) runImport { WhoopCsvImporter.importZip(context, uri, viewModel.repo) } }
+    ) { uri ->
+        if (uri != null) scope.launch {
+            if (withContext(Dispatchers.IO) { NoopBackupImporter.isBackup(context, uri) }) noopHistory.open(uri)
+            else runImport { WhoopCsvImporter.importZip(context, uri, viewModel.repo) }
+        }
+    }
 
     val appleImportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
@@ -632,6 +646,11 @@ private fun ImportStep(viewModel: AppViewModel) {
                         icon = Icons.Filled.FileUpload,
                         enabled = !busy,
                     ) { whoopImportLauncher.launch(arrayOf("*/*")) }
+                    OnboardingActionButton(
+                        label = uiString(R.string.tuup_nh_button),
+                        icon = Icons.Filled.FileUpload,
+                        enabled = !busy,
+                    ) { noopHistory.pick() }
                     OnboardingActionButton(
                         label = uiString(R.string.l10n_onboarding_screen_import_from_health_connect_35d55e21),
                         icon = Icons.Filled.MonitorHeart,

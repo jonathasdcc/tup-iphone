@@ -235,6 +235,8 @@ final class AppModel: ObservableObject {
     /// Smoothed, display-ready live heart rate , median over a short window, spike-filtered.
     /// Every screen should show THIS, not the raw per-beat value (which swings with HRV).
     @Published var bpm: Int?
+    /// Its last minutes, for the Live page.
+    let pulse = LivePulse()
     private var hrWindow: [(t: Date, v: Double)] = []
     private var hrCancellables = Set<AnyCancellable>()
     /// Drives the READ spine off the registry's active device (#814 HIGH-1). A Devices-screen
@@ -814,6 +816,7 @@ final class AppModel: ObservableObject {
         // unconditional assign re-renders every bpm observer (Live, menu bar, widgets) for nothing.
         let smoothed = vals.isEmpty ? nil : Int(vals[vals.count / 2].rounded())
         if bpm != smoothed { bpm = smoothed }
+        if let smoothed { pulse.add(smoothed, at: Int(now.timeIntervalSince1970)) }
         captureWorkoutSample()
         evaluateStress()
     }
@@ -1158,9 +1161,12 @@ final class AppModel: ObservableObject {
         let chosen = model
             ?? UserDefaults.standard.string(forKey: "selectedWhoopModel").flatMap(WhoopModel.init(rawValue:))
             ?? .whoop4
+        strapLetGo = false
         ble.connect(model: chosen)
     }
-    func disconnect() { ble.disconnect() }
+    /// Whether the person sent the strap away; until they ask for it again, nobody is waiting for it.
+    private(set) var strapLetGo = false
+    func disconnect() { strapLetGo = true; ble.disconnect() }
     /// Restart the connected strap (user-initiated, confirmation-gated in DevicesView). Non-destructive —
     /// the strap keeps its data and re-advertises after boot; NOOP auto-reconnects. See BLEManager.rebootStrap().
     func rebootStrap() { ble.rebootStrap() }
@@ -1413,8 +1419,17 @@ final class AppModel: ObservableObject {
         if realtimeWanters == 0 {
             resetSmoothing()
             ble.startRealtime()
+            recallPulse()
         }
         realtimeWanters += 1
+    }
+    /// What the strap already stored of the last minutes, so the chart does not start empty.
+    private func recallPulse() {
+        Task {
+            let now = Int(Date().timeIntervalSince1970)
+            let stored = await repo.hrSamples(from: now - LivePulse.window, to: now)
+            pulse.recall(stored.map { LivePulse.Point(sec: $0.ts, bpm: $0.bpm) }, now: now)
+        }
     }
     /// A live-HR surface went away. Stops the realtime stream only when the last one leaves (1→0 edge);
     /// the lightweight 0x2A37 HR keeps recording regardless. Clamped at 0 so an unbalanced extra stop
@@ -2437,32 +2452,60 @@ final class AppModel: ObservableObject {
         #endif
     }
 
-    func importWhoop(url: URL) {
+    func importWhoop(url: URL) { Task { await bringHistory(url: url) } }
+
+    /// The WHOOP export or a NOOP backup, whichever `url` turns out to be. The outcome is in `whoopImportSummary`,
+    /// which stays empty when the person decides not to go ahead.
+    func bringHistory(url: URL) async {
         beginImport(.whoop)
-        Task {
-            let scoped = url.startAccessingSecurityScopedResource()
-            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            do {
-                guard let store = await repo.storeHandle() else {
-                    finishImport(.whoop, summary: "Couldn't open the local store.", failed: true)
-                    return
-                }
-                let local = try await Self.materializeForImport(url)
-                defer { local.cleanup() }
-                emitImportFileMeta(kind: .whoopExport, url: local.url)
-                let summary = try await WhoopImporter.importExport(url: local.url, into: store,
-                                                                   deviceId: deviceId, trace: importTraceSink())
-                try? await store.checkpointWAL()   // reclaim the WAL a bulk import grew (#590)
-                await repo.refresh()
-                let span: String
-                if let a = summary.earliest, let b = summary.latest {
-                    let f = DateFormatter(); f.dateFormat = "MMM yyyy"
-                    span = " · \(f.string(from: a))-\(f.string(from: b))"
-                } else { span = "" }
-                finishImport(.whoop, summary: "Imported \(summary.recordCount) records\(span)")
-            } catch {
-                finishImport(.whoop, summary: "Import failed: \(error)", failed: true)
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        do {
+            guard let store = await repo.storeHandle() else {
+                finishImport(.whoop, summary: "Couldn't open the local store.", failed: true)
+                return
             }
+            let local = try await Self.materializeForImport(url)
+            defer { local.cleanup() }
+            let file = local.url
+            if let copy = try await Task.detached(priority: .utility, operation: { try DataBackup.openNoopBackup(at: file) }).value {
+                defer { copy.remove() }
+                await addNoop(copy, into: store)
+                return
+            }
+            emitImportFileMeta(kind: .whoopExport, url: local.url)
+            let summary = try await WhoopImporter.importExport(url: local.url, into: store,
+                                                               deviceId: deviceId, trace: importTraceSink())
+            try? await store.checkpointWAL()   // reclaim the WAL a bulk import grew (#590)
+            await repo.refresh()
+            let span: String
+            if let a = summary.earliest, let b = summary.latest {
+                let f = DateFormatter(); f.dateFormat = "MMM yyyy"
+                span = " · \(f.string(from: a))-\(f.string(from: b))"
+            } else { span = "" }
+            finishImport(.whoop, summary: "Imported \(summary.recordCount) records\(span)")
+        } catch {
+            finishImport(.whoop, summary: "Import failed: \(error)", failed: true)
+        }
+    }
+
+    /// Asks first, with what would come in: once added, it cannot be told apart from what Tup measured.
+    private func addNoop(_ copy: NoopCopy, into store: WhoopStore) async {
+        let removed = repo.dismissedSleepWindows().filter { $0.start <= $0.end }.map { $0.start...$0.end }
+        let path = copy.database.path
+        do {
+            let found = try await store.previewNoopBackup(at: path, removed: removed)
+            guard !found.isEmpty else { finishImport(.whoop, summary: T("tuup_nh_same_n")); return }
+            guard await NoopImport.confirm(found) else { activeImportSource = nil; return }
+            let added = try await store.mergeNoopBackup(at: path, removed: removed)
+            NoopImport.fill(profile, from: copy.settings)
+            try? await store.checkpointWAL()
+            await repo.refresh()
+            finishImport(.whoop, summary: T("tuup_nh_done") + "\n" + NoopImport.summary(added))
+        } catch let refusal as NoopBackupMerge.Refusal {
+            finishImport(.whoop, summary: T(refusal == .damaged ? "tuup_nh_e_damaged" : "tuup_nh_e_other"), failed: true)
+        } catch {
+            finishImport(.whoop, summary: T("tuup_nh_e_join"), failed: true)
         }
     }
 

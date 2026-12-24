@@ -267,6 +267,9 @@ struct BackupSyncView: View {
             }.value
             await MainActor.run {
                 switch result {
+                case .fromNoop(let copy):
+                    model.importWhoop(url: copy)
+                    return
                 case .imported:
                     alertTitle = String(localized: "Restored")
                     alertMessage = String(localized: "Fully quit and reopen NOOP to load it.")

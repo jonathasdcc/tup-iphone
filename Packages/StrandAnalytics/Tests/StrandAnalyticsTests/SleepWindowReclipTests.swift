@@ -33,13 +33,13 @@ final class SleepWindowReclipTests: XCTestCase {
                 #"[{"start":-10,"end":10,"stage":"light"}]"#,
                 0,
                 20,
-                [Segment(start: 0, end: 20, stage: "wake")]
+                [Segment(start: 0, end: 20, stage: "light")]
             ),
             (
                 #"[{"start":100,"end":200,"stage":""}]"#,
                 100,
                 300,
-                [Segment(start: 100, end: 300, stage: "wake")]
+                [Segment(start: 100, end: 300, stage: "light")]
             ),
             (
                 #"[{"start":50,"end":200,"stage":"light"}]"#,
@@ -47,7 +47,7 @@ final class SleepWindowReclipTests: XCTestCase {
                 300,
                 [
                     Segment(start: 100, end: 200, stage: "light"),
-                    Segment(start: 200, end: 300, stage: "wake"),
+                    Segment(start: 200, end: 300, stage: "light"),
                 ]
             ),
         ]
@@ -79,7 +79,7 @@ final class SleepWindowReclipTests: XCTestCase {
         XCTAssertEqual(segs[1].end, 2500, "the segment spanning the new wake is clipped to it")
     }
 
-    func testSegmentExtendAppendsTrailingWake() throws {
+    func testSegmentExtendIsAsleep() throws {
         let json = """
         [{"start":1000,"end":2000,"stage":"light"},
          {"start":2000,"end":3000,"stage":"deep"}]
@@ -88,7 +88,7 @@ final class SleepWindowReclipTests: XCTestCase {
             stagesJSON: json, sessionStart: 1000, oldEnd: 3000, newStart: 1000, newEnd: 3600))
         let segs = segments(out)
         XCTAssertEqual(segs.count, 3)
-        XCTAssertEqual(segs.last?.stage, "wake")
+        XCTAssertEqual(segs.last?.stage, "light")
         XCTAssertEqual(segs.last?.start, 3000)
         XCTAssertEqual(segs.last?.end, 3600)
     }
@@ -107,18 +107,18 @@ final class SleepWindowReclipTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(m["rem"]), 90, accuracy: 0.001)
     }
 
-    func testMinutesExtendAddsToAwake() throws {
+    func testMinutesExtendAddsToSleep() throws {
         let json = #"{"awake":30,"light":200,"deep":80,"rem":90}"#
         let out = try XCTUnwrap(SleepWindowReclip.reclip(
             stagesJSON: json, sessionStart: 0, oldEnd: 8 * 3600, newStart: 0, newEnd: 8 * 3600 + 20 * 60))
         let m = minutes(out)
-        XCTAssertEqual(try XCTUnwrap(m["awake"]), 50, accuracy: 0.001)
-        XCTAssertEqual(try XCTUnwrap(m["light"]), 200, accuracy: 0.001)
+        XCTAssertEqual(try XCTUnwrap(m["awake"]), 30, accuracy: 0.001)
+        XCTAssertEqual(try XCTUnwrap(m["light"]), 220, accuracy: 0.001)
     }
 
-    func testSegmentTrimBeforeAllSegmentsReturnsWakeFillNotNil() throws {
+    func testSegmentTrimBeforeAllSegmentsReturnsAsleepFillNotNil() throws {
         // Corrected wake lands before every stage → instead of returning nil (which would let the store's
-        // COALESCE keep the OLD stages extending PAST the new wake), emit a single wake segment that
+        // COALESCE keep the OLD stages extending PAST the new wake), emit a single light segment that
         // covers exactly the corrected window. (#318 review #8)
         let json = """
         [{"start":2000,"end":3000,"stage":"light"},{"start":3000,"end":4000,"stage":"deep"}]
@@ -127,8 +127,17 @@ final class SleepWindowReclipTests: XCTestCase {
             stagesJSON: json, sessionStart: 1000, oldEnd: 4000, newStart: 1000, newEnd: 1500))
         let segs = segments(out)
         XCTAssertEqual(segs.count, 1)
-        XCTAssertEqual(segs[0].stage, "wake")
+        XCTAssertEqual(segs[0].stage, "light")
         XCTAssertEqual(segs.map { $0.end }.max(), 1500, "no stage extends past the corrected wake")
+    }
+
+    func testAnEarlierBedAddsTheSameTimeToTheHoursSlept() throws {
+        let json = #"[{"start":10000,"end":16000,"stage":"light"},{"start":16000,"end":16900,"stage":"wake"},{"start":16900,"end":20000,"stage":"deep"}]"#
+        let out = try XCTUnwrap(SleepWindowReclip.reclip(stagesJSON: json, sessionStart: 10_000, oldEnd: 20_000, newStart: 5_500, newEnd: 20_000))
+        XCTAssertEqual(segments(out).map(\.start).min(), 5_500)
+        let slept = { (s: String) in SleepStageTotals.minutes(fromStagesJSON: s)?.asleep ?? 0 }
+        XCTAssertEqual(slept(out) - slept(json), 75, accuracy: 0.01)
+        XCTAssertEqual(segments(out).reduce(0) { $0 + $1.end - $1.start }, 14_500)
     }
 
     // MARK: - degenerate input

@@ -614,8 +614,12 @@ fun AppRoot(viewModel: AppViewModel = viewModel(), covered: Boolean = false) {
                     LiveScreen(
                         viewModel = viewModel,
                         onManageDevices = { nav.navigateTopLevel(Destination.Devices.route) },
+                        onOpenDetails = { nav.navigate(LIVE_DETAILS_ROUTE) { launchSingleTop = true } },
+                        onOpenStrap = { nav.navigate(LIVE_STRAP_ROUTE) { launchSingleTop = true } },
                     )
                 }
+                composable(LIVE_DETAILS_ROUTE) { LiveDetailsScreen(viewModel, onOpenAlerts = { nav.navigate(Destination.Automations.route) }) { nav.popBackStack() } }
+                composable(LIVE_STRAP_ROUTE) { settings(SettingsPage.STRAP) }
                 composable(Destination.Sleep.route) {
                     SleepScreen(
                         vm = viewModel,
@@ -1004,9 +1008,12 @@ private val navFadeSpec = tween<Float>(durationMillis = 240, easing = NavEasing)
 
 /** Navigate to a top-level destination with single-top + state save/restore. */
 /** A tab tap: from a page opened out of Trends it goes back to Trends, not to that page again. */
+private val LIVE_DETAILS_ROUTE = "${Destination.Live.route}/details"
+private val LIVE_STRAP_ROUTE = "${Destination.Live.route}/strap"
+
 private fun NavHostController.openTab(route: String, current: String?) {
     if (route == current) return
-    if (route == Destination.Trends.route && current?.startsWith("$route/") == true && popBackStack(route, false)) return
+    if ((route == Destination.Trends.route || route == Destination.Live.route) && current?.startsWith("$route/") == true && popBackStack(route, false)) return
     navigateTopLevel(route)
 }
 

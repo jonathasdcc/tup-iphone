@@ -23,7 +23,6 @@ import androidx.compose.material.icons.automirrored.outlined.ShowChart
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.CloudUpload
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.GridView
@@ -88,9 +87,11 @@ internal enum class SettingsPage(@StringRes val titleRes: Int, val parent: Setti
     ALARM_DAYS(R.string.tuup_aj_days_time, ALARM),
     ALERTS(R.string.tuup_aj_alerts, INDEX),
     SITTING(R.string.tuup_aj_sit, ALERTS),
+    WRIST(R.string.tuup_wr_title, ALERTS),
     PERSONAL(R.string.tuup_personal, INDEX),
     LOOK(R.string.tuup_aj_look, PERSONAL),
     DATA(R.string.tuup_aj_data, INDEX),
+    COPY(R.string.tuup_cp_title, INDEX),
     ABOUT(R.string.tuup_aj_about, INDEX),
     CREDITS(R.string.tuup_aj_credits, ABOUT),
     ADVANCED(R.string.tuup_aj_adv, INDEX),
@@ -137,9 +138,11 @@ internal fun SettingsScreen(
                 SettingsPage.ALARM_DAYS -> AlarmDaysPage(vm)
                 SettingsPage.ALERTS -> AlertsPage(vm, open)
                 SettingsPage.SITTING -> SittingPage()
+                SettingsPage.WRIST -> WristPage(vm, live)
                 SettingsPage.PERSONAL -> PersonalPage(open)
                 SettingsPage.LOOK -> LookPage()
-                SettingsPage.DATA -> DataPage(vm, onNavigate)
+                SettingsPage.DATA -> DataPage(vm, open, onNavigate)
+                SettingsPage.COPY -> CopyPage()
                 SettingsPage.ABOUT -> AboutPage(vm, open, unread, onOpenUpdates)
                 SettingsPage.CREDITS -> CreditsPage()
                 SettingsPage.ADVANCED -> AdvancedPage(vm, open, onNavigate)
@@ -184,6 +187,7 @@ private fun MainPage(vm: AppViewModel, live: LiveState, open: (SettingsPage) -> 
     LaunchedEffect(days) { seen = runCatching { readFeatured(vm, days, context) }.getOrNull() ?: seen }
 
     StrapSummaryCard(live) { open(SettingsPage.STRAP) }
+    CopyCard { open(SettingsPage.COPY) }
 
     SetSection(R.string.tuup_aj_sec_body)
     val planned = 7.0
@@ -284,10 +288,7 @@ private fun MainPage(vm: AppViewModel, live: LiveState, open: (SettingsPage) -> 
     SetGroup(
         null,
         { SetRow(uiString(R.string.tuup_le_title), value = uiString(R.string.tuup_aj_learn_sum), icon = Icons.Outlined.School, tint = Palette.statusWarning) { go("${Destination.More.route}/learn") } },
-        {
-            val auto = BackupSyncPrefs.autoEnabled(context) && BackupSyncPrefs.treeUri(context) != null
-            SetRow(uiString(SettingsPage.DATA.titleRes), value = if (auto) uiString(R.string.tuup_aj_data_auto) else uiString(R.string.tuup_aj_data_none), valueColor = if (auto) Palette.textSecondary else Palette.statusWarning, icon = Icons.Outlined.CloudUpload, tint = Palette.metricCyan) { open(SettingsPage.DATA) }
-        },
+        { SetRow(uiString(SettingsPage.DATA.titleRes), value = uiString(R.string.tuup_cp_data_sum), icon = Icons.AutoMirrored.Outlined.CompareArrows, tint = Palette.metricCyan) { open(SettingsPage.DATA) } },
         { SetRow(uiString(SettingsPage.ABOUT.titleRes), icon = Icons.Outlined.Info) { open(SettingsPage.ABOUT) } },
         { SetRow(uiString(SettingsPage.ADVANCED.titleRes), icon = Icons.Outlined.Build) { open(SettingsPage.ADVANCED) } },
     )

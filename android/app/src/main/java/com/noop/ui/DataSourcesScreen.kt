@@ -72,6 +72,7 @@ import com.noop.ingest.ActivityFileImporter
 import com.noop.ingest.LiftingImporter
 import com.noop.ingest.NutritionCsvImporter
 import com.noop.ingest.XiaomiBandImporter
+import com.noop.ingest.NoopBackupImporter
 import com.noop.ingest.WhoopCsvImporter
 import com.noop.ingest.WearableExportImporter
 import kotlinx.coroutines.Dispatchers
@@ -230,9 +231,16 @@ fun DataSourcesScreen(vm: AppViewModel) {
     }
 
     // SAF pickers — the importers auto-detect zip vs csv/xml from the file's content.
+    val noopHistory = rememberNoopHistory(vm)
+    // Someone may pick the NOOP backup here: it is taken just the same.
     val whoopImportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
-    ) { uri -> if (uri != null) runImport { WhoopCsvImporter.importZip(context, uri, vm.repo) } }
+    ) { uri ->
+        if (uri != null) scope.launch {
+            if (withContext(Dispatchers.IO) { NoopBackupImporter.isBackup(context, uri) }) noopHistory.open(uri)
+            else runImport { WhoopCsvImporter.importZip(context, uri, vm.repo) }
+        }
+    }
 
     val appleImportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
@@ -444,6 +452,22 @@ fun DataSourcesScreen(vm: AppViewModel) {
                 enabled = !busy,
                 modifier = Modifier.fillMaxWidth(),
             ) { whoopImportLauncher.launch(arrayOf("*/*")) }
+        }
+        }
+
+        // --- NOOP backup ---
+        item {
+        SourceCard(
+            title = uiString(R.string.tuup_nh_card),
+            icon = Icons.Filled.FileUpload,
+            subtitle = uiString(R.string.tuup_nh_card_n),
+        ) {
+            BackupButton(
+                label = uiString(R.string.tuup_nh_button),
+                icon = Icons.Filled.FileUpload,
+                enabled = !busy,
+                modifier = Modifier.fillMaxWidth(),
+            ) { noopHistory.pick() }
         }
         }
 

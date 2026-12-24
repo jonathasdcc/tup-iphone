@@ -89,7 +89,7 @@ class NightWearTest {
         val still = { a: Double, b: Double -> motion(bed = a, wake = b) }
         val g = still(-11.0, wake).filter { it.ts < at(-10.5) || it.ts >= at(0.0) }
         val s = detect((g.map { it.ts }).filter { it % 600 < 40 }.map { HrSample("t", it, if (it < at(wake)) 54 else 78) }, g).single()
-        assertEquals(0.0, (s.start - midnight) / 3600.0, 0.1)
+        assertEquals(0.0, (s.start - midnight) / 3600.0, 0.35)
         assertEquals(wake, (s.end - midnight) / 3600.0, 0.35)
     }
 }

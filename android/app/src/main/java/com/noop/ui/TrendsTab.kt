@@ -48,6 +48,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.noop.R
@@ -76,8 +79,8 @@ internal fun rememberTrends(vm: AppViewModel): TrendsData? {
 }
 
 /**
- * Trends: how each day of the last months went, is this week or month better than the last one, what changed,
- * what is usual, and the six longer metrics.
+ * Trends: the six metrics first, then whether this week or month is better than the last one with each figure
+ * against its usual range, how each day of the last months went, and what helps.
  */
 @Composable
 fun TrendsScreen(vm: AppViewModel, onOpen: (String) -> Unit = {}, onOpenDay: (LocalDate) -> Unit = {}, onOpenSettings: (() -> Unit)? = null) {
@@ -89,34 +92,33 @@ fun TrendsScreen(vm: AppViewModel, onOpen: (String) -> Unit = {}, onOpenDay: (Lo
         leading = onOpenSettings?.let { open -> { AvatarButton(open) } },
         trailing = { Note(dayAndMonth(today)) },
     ) {
-        if (data != null && !data.isEmpty) {
-            val recovery = data.figures.getValue(Figure.RECOVERY)
-            RecoveryMapCard(recovery, data.today) { MonthDays(recovery, data.today, onOpenDay) }
-        }
-        SegmentedPillControl(
-            items = TrendsPeriod.entries, selection = period, adaptsToAvailableWidth = true,
-            label = { uiString(if (it == TrendsPeriod.WEEK) R.string.tuup_week else R.string.tuup_tr_month) }, onSelect = { period = it },
-        )
         if (data == null || data.isEmpty) {
             PageEmpty(TuupIcons.Rise, Palette.chargeColor, data == null, uiString(R.string.tuup_tr_empty))
             return@ScreenScaffold
         }
-        val read = remember(data.figures, period) { trendsRead(data.figures, data.today, period) }
-        Verdict(read, period, data.today)
-        Movers(read, onOpen)
-        SectionTitle(uiString(R.string.tuup_tr_usual), uiString(R.string.tuup_tr_usual_note))
-        UsualCard(read, onOpen)
         SectionTitle(uiString(R.string.tuup_tr_metrics))
         SixTiles(data, onOpen)
+        val read = remember(data.figures, period) { trendsRead(data.figures, data.today, period) }
+        SectionTitle(uiString(R.string.tuup_tr_progress)) {
+            SegmentedPillControl(
+                items = TrendsPeriod.entries, selection = period,
+                label = { uiString(if (it == TrendsPeriod.WEEK) R.string.tuup_week else R.string.tuup_tr_month) }, onSelect = { period = it },
+            )
+        }
+        Verdict(read, period, data.today)
+        FiguresCard(read, onOpen)
+        val recovery = data.figures.getValue(Figure.RECOVERY)
+        SectionTitle(uiString(R.string.tuup_tr_day_by_day))
+        RecoveryMapCard(recovery, data.today) { MonthDays(recovery, data.today, onOpenDay) }
         HelpCard(data) { onOpen(TrendsRoute.HELPS.route) }
     }
 }
 
 @Composable
-private fun SectionTitle(title: String, note: String = "") {
+private fun SectionTitle(title: String, trailing: @Composable () -> Unit = {}) {
     Row(Modifier.fillMaxWidth().padding(start = 2.dp, end = 2.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, style = NoopType.title2, color = Palette.textPrimary, maxLines = 1, modifier = Modifier.weight(1f))
-        Caption(note)
+        trailing()
     }
 }
 
@@ -202,53 +204,6 @@ private fun Verdict(read: TrendsRead, period: TrendsPeriod, today: LocalDate) {
     }
 }
 
-@Composable
-private fun Movers(read: TrendsRead, onOpen: (String) -> Unit) {
-    val up = read.better.take(3)
-    if (up.isNotEmpty()) Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(Metrics.gap)) {
-        up.forEach { r ->
-            val c = r.change!!
-            val l = look(r.figure)
-            val (delta, unit) = figureDelta(r.figure, c)
-            TapCardTight({ onOpen(chartRoute(r.figure)) }, Modifier.weight(1f).fillMaxHeight()) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Icon(l.icon, null, tint = l.tint, modifier = Modifier.size(18.dp))
-                    TrendGlyph(if (c.delta > 0) Trend.UP else Trend.DOWN, Palette.chargeColor)
-                }
-                Spacer(Modifier.height(8.dp))
-                ValueUnit(delta, unit, 19f, Palette.chargeColor)
-                Text(uiString(l.name), style = NoopType.caption, color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(beforeNow(r.figure, c), style = NoopType.caption.copy(fontSize = NoopType.caption.fontSize * 0.92f), color = Palette.textSecondary, maxLines = 1)
-            }
-        }
-    }
-    read.worse.take(2).forEach { r ->
-        val c = r.change!!
-        val (delta, unit) = figureDelta(r.figure, c)
-        TapCard({ onOpen(chartRoute(r.figure)) }) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TileIcon(look(r.figure).icon, Palette.statusWarning, size = 40.dp)
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(uiString(if (r.figure == Figure.STEPS) R.string.tuup_tr_steps_a_day else look(r.figure).name), style = NoopType.body.copy(fontWeight = FontWeight.SemiBold), color = Palette.textPrimary, maxLines = 1)
-                    Caption(beforeNow(r.figure, c))
-                }
-                ValueUnit(delta, unit, 19f, Palette.statusWarning)
-                Spacer(Modifier.width(8.dp))
-                TrendGlyph(if (c.delta > 0) Trend.UP else Trend.DOWN, Palette.statusWarning)
-            }
-        }
-    }
-}
-
-private fun beforeNow(f: Figure, c: TrendCompare.Change) = "${figureText(f, c.before)} \u2192 ${figureText(f, c.now)}"
-
-@Composable
-private fun TapCardTight(onClick: () -> Unit, modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
-    val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-    NoopCard(modifier.liquidPress(press).clickable(press, null, role = Role.Button, onClick = onClick), padding = 12.dp) { Column(Modifier.fillMaxWidth(), content = content) }
-}
-
 // MARK: - Your usual
 
 @Composable
@@ -259,28 +214,56 @@ internal fun standingWord(s: TrendCompare.Standing): Pair<String, Color> = when 
     TrendCompare.Standing.HIGH -> uiString(R.string.tuup_high) to Palette.statusWarning
 }
 
+/** One line a figure: the period's mean against the usual range, and what changed since the period before. */
 @Composable
-private fun UsualCard(read: TrendsRead, onOpen: (String) -> Unit) {
+private fun FiguresCard(read: TrendsRead, onOpen: (String) -> Unit) {
     NoopCard {
         Column {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Caption(uiString(R.string.tuup_tr_usual_note))
+            }
+            Spacer(Modifier.height(4.dp))
             read.figures.forEachIndexed { i, r ->
                 if (i > 0) RowLine()
-                val l = look(r.figure)
-                val word = if (r.now != null && r.usual != null) standingWord(TrendCompare.standing(r.now, r.usual, r.figure.rule.higherIsBetter)) else null
-                Row(
-                    Modifier.fillMaxWidth().clickable(role = Role.Button) { onOpen(chartRoute(r.figure)) }.height(50.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(l.icon, null, tint = Palette.textSecondary, modifier = Modifier.size(17.dp))
-                    Spacer(Modifier.width(9.dp))
-                    Text(uiString(l.name), style = NoopType.subhead, color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(94.dp))
-                    Box(Modifier.weight(1f)) {
-                        if (r.now != null && r.usual != null) RangeBar(
-                            r.usual.position(r.now), 0.333f..0.667f, word!!.second.let { if (it == Palette.textSecondary) Palette.textPrimary else it }, Modifier.fillMaxWidth(),
-                        )
-                    }
-                    Box(Modifier.width(76.dp), contentAlignment = Alignment.CenterEnd) { ValueUnit(r.now?.let { figureText(r.figure, it) } ?: uiString(if (r.figure == Figure.RECOVERY) R.string.tuup_cal_title else R.string.tuup_waiting), if (r.now == null) "" else figureUnit(r.figure), 15.5f) }
-                    Text(word?.first ?: "", style = NoopType.caption.copy(fontWeight = FontWeight.SemiBold), color = word?.second ?: Palette.textSecondary, textAlign = TextAlign.End, maxLines = 1, modifier = Modifier.width(50.dp))
+                FigureRow(r) { onOpen(chartRoute(r.figure)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FigureRow(r: FigureRead, onOpen: () -> Unit) {
+    val l = look(r.figure)
+    val c = r.change
+    val (word, wordInk) = if (r.now != null && r.usual != null) standingWord(TrendCompare.standing(r.now, r.usual, r.figure.rule.higherIsBetter)) else "" to Palette.textSecondary
+    Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen).heightIn(min = 62.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(l.icon, null, tint = l.tint, modifier = Modifier.size(19.dp))
+        Spacer(Modifier.width(11.dp))
+        Column(Modifier.width(102.dp * LocalDensity.current.fontScale)) {
+            Text(uiString(l.name), style = NoopType.subhead.copy(fontWeight = FontWeight.SemiBold), color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (c != null) Caption(uiString(R.string.tuup_tr_before, figureText(r.figure, c.before)))
+        }
+        Column(Modifier.weight(1f).padding(horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (r.now != null && r.usual != null) {
+                RangeBar(r.usual.position(r.now), 0.333f..0.667f, if (wordInk == Palette.textSecondary) Palette.textPrimary else wordInk, Modifier.fillMaxWidth())
+                Spacer(Modifier.height(3.dp))
+                Caption(word, color = wordInk)
+            }
+        }
+        Column(Modifier.width(92.dp), horizontalAlignment = Alignment.End) {
+            ValueUnit(r.now?.let { figureText(r.figure, it) } ?: uiString(if (r.figure == Figure.RECOVERY) R.string.tuup_cal_title else R.string.tuup_waiting), if (r.now == null) "" else figureUnit(r.figure), if (r.now == null) 14f else 19f)
+            if (c != null) {
+                val ink = when (c.verdict) {
+                    TrendCompare.Verdict.BETTER -> Palette.chargeColor
+                    TrendCompare.Verdict.WORSE -> Palette.statusWarning
+                    TrendCompare.Verdict.SAME -> Palette.textSecondary
+                }
+                if (c.verdict == TrendCompare.Verdict.SAME) Caption(uiString(R.string.tuup_tr_same), color = ink)
+                else Row(verticalAlignment = Alignment.CenterVertically) {
+                    val (delta, unit) = figureDelta(r.figure, c)
+                    TrendGlyph(if (c.delta > 0) Trend.UP else Trend.DOWN, ink)
+                    Spacer(Modifier.width(5.dp))
+                    Caption("$delta $unit".trim(), color = ink, bold = true)
                 }
             }
         }
@@ -339,6 +322,20 @@ private fun SixTiles(data: TrendsData, onOpen: (String) -> Unit) {
     val waiting = uiString(R.string.tuup_waiting)
     Pair2(
         { mod ->
+            val e = m?.energyToday?.now?.roundToInt()
+            BigTile(mod, TuupIcons.Battery, uiString(R.string.tuup_tr_energy), EnergyCyan, e?.toString() ?: waiting, if (e == null) "" else uiString(R.string.tuup_out_of, 100), { onOpen(TrendsRoute.ENERGY.route) }) { size ->
+                EnergyBattery(e ?: 0, size)
+            }
+        },
+        { mod ->
+            val b = m?.bodyAge?.result
+            BigTile(mod, TuupIcons.Rings, uiString(R.string.tuup_tr_body_age), Palette.sleepREM, b?.body?.roundToInt()?.toString() ?: waiting, if (m?.bodyAge?.settling != null) uiString(R.string.tuup_cal_short) else b?.let { ageGap(it.body, it.real) } ?: "", { onOpen(TrendsRoute.BODY_AGE.route) }) { size ->
+                if (b != null) TreeRings(b.body.roundToInt(), b.real.roundToInt(), size, every = 3)
+            }
+        },
+    )
+    Pair2(
+        { mod ->
             val points = m?.strongWeek(0)?.filterNotNull()?.takeIf { it.isNotEmpty() }?.sumOf { it.points }
             Tile(mod, TuupIcons.Flame, uiString(R.string.tuup_tr_strong), Palette.effortColor, points?.toString() ?: waiting, if (points == null) "" else uiString(R.string.tuup_out_of, DayMetrics.weeklyGoal), { onOpen(TrendsRoute.STRONG.route) }) {
                 FillBar((points ?: 0) / DayMetrics.weeklyGoal.toFloat(), Palette.effortColor)
@@ -352,18 +349,6 @@ private fun SixTiles(data: TrendsData, onOpen: (String) -> Unit) {
                 val few = Palette.statusWarning
                 if (hours.isEmpty()) FillBar(0f, few) else SlimBars(hours.map { it?.div(45f) }, { if ((hours[it] ?: 0) >= DayMetrics.movingHourMinutes) good else few }, 16.dp)
             }
-        },
-    )
-    Pair2(
-        { mod ->
-            val e = m?.energyToday
-            Tile(mod, TuupIcons.Battery, uiString(R.string.tuup_tr_energy), EnergyCyan, e?.now?.roundToInt()?.toString() ?: waiting, if (e == null) "" else uiString(R.string.tuup_out_of, 100), { onOpen(TrendsRoute.ENERGY.route) }) {
-                FillBar(((e?.now ?: 0.0) / 100).toFloat(), EnergyCyan, height = 13.dp)
-            }
-        },
-        { mod ->
-            val b = m?.bodyAge?.result
-            Tile(mod, TuupIcons.Rings, uiString(R.string.tuup_tr_body_age), Palette.sleepREM, b?.body?.roundToInt()?.toString() ?: waiting, if (m?.bodyAge?.settling != null) uiString(R.string.tuup_cal_short) else b?.let { ageGap(it.body, it.real) } ?: "", { onOpen(TrendsRoute.BODY_AGE.route) }) { AgeRuler(b?.body, b?.real) }
         },
     )
     Pair2(
@@ -403,38 +388,59 @@ private fun Pair2(a: @Composable (Modifier) -> Unit, b: @Composable (Modifier) -
 @Composable
 private fun Tile(modifier: Modifier, icon: ImageVector, name: String, tint: Color, value: String, side: String, onClick: () -> Unit, foot: @Composable () -> Unit) {
     val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val tight = tightTiles()
     NoopCard(modifier.liquidPress(press).clickable(press, null, role = Role.Button, onClick = onClick), padding = 14.dp) {
         Column(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(icon, null, tint = tint, modifier = Modifier.size(17.dp))
                 Spacer(Modifier.width(7.dp))
-                Text(name, style = NoopType.subhead.copy(fontWeight = FontWeight.SemiBold), color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                Chevron()
+                TileName(name, tight, Modifier.weight(1f))
+                if (!tight) Chevron()
             }
-            Row(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = if (tight) 0.dp else 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f).heightIn(min = 28.dp), contentAlignment = Alignment.CenterStart) { ValueUnit(value, size = 22f) }
-                Text(side, style = NoopType.caption.copy(fontWeight = FontWeight.SemiBold), color = tint, maxLines = 1)
+                if (!tight) TileSide(side, tint)
             }
+            if (tight) Box(Modifier.padding(bottom = 10.dp)) { TileSide(side, tint) }
             Box(Modifier.fillMaxWidth().heightIn(min = 16.dp), contentAlignment = Alignment.CenterStart) { foot() }
         }
     }
 }
 
-/** Years side by side: the tall purple mark is the body's age, the tall white one the real age. */
 @Composable
-private fun AgeRuler(body: Double?, real: Double?) {
-    val purple = Palette.sleepREM
-    val white = Palette.textPrimary
-    val off = Palette.hairlineStrong
-    Canvas(Modifier.fillMaxWidth().height(16.dp).clearAndSetSemantics {}) {
-        val n = 21
-        val mid = if (body != null && real != null) ((body + real) / 2).roundToInt() else 0
-        repeat(n) { i ->
-            val year = mid - n / 2 + i
-            val mark = if (body == null || real == null) null else if (year == body.roundToInt()) purple else if (year == real.roundToInt()) white else null
-            val h = if (mark != null) size.height else size.height / 2
-            val w = 2.dp.toPx()
-            drawRoundRect(mark ?: off, Offset((size.width - w) * i / (n - 1), size.height - h), androidx.compose.ui.geometry.Size(w, h), androidx.compose.ui.geometry.CornerRadius(w / 2))
+private fun TileName(name: String, tight: Boolean, modifier: Modifier) = Text(
+    name, style = (if (tight) NoopType.caption else NoopType.subhead).copy(fontWeight = FontWeight.SemiBold),
+    color = Palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier,
+)
+
+@Composable
+private fun TileSide(side: String, tint: Color) = Text(side, style = NoopType.caption.copy(fontWeight = FontWeight.SemiBold), color = tint, maxLines = 1)
+
+/** A narrow phone or large text: the tiles stack what would not fit side by side. */
+@Composable
+private fun tightTiles(): Boolean = LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 370f
+
+/** The two metrics that open the tab: the figure large, its own picture beside it. */
+@Composable
+private fun BigTile(modifier: Modifier, icon: ImageVector, name: String, tint: Color, value: String, side: String, onClick: () -> Unit, picture: @Composable (Dp) -> Unit) {
+    val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val tight = tightTiles()
+    NoopCard(modifier.liquidPress(press).clickable(press, null, role = Role.Button, onClick = onClick), padding = 14.dp) {
+        Column(Modifier.fillMaxWidth()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(icon, null, tint = tint, modifier = Modifier.size(17.dp))
+                Spacer(Modifier.width(7.dp))
+                TileName(name, tight, Modifier.weight(1f))
+                if (!tight) Chevron()
+            }
+            Row(Modifier.fillMaxWidth().padding(top = 10.dp).height(if (tight) 76.dp else 96.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    ValueUnit(value, size = if (value.length > 3) 15f else 38f)
+                    if (!tight) TileSide(side, tint)
+                }
+                picture(if (tight) 74.dp else 94.dp)
+            }
+            if (tight) Box(Modifier.padding(top = 6.dp)) { TileSide(side, tint) }
         }
     }
 }

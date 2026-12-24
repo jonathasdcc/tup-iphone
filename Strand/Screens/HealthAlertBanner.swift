@@ -34,6 +34,18 @@ struct HealthAlertBanner: View {
     }
 }
 
+/// The alert on Today. It belongs to the newest banked night; swiped away, it stays away until another night raises one.
+struct TodayAlert: View {
+    let day: String
+    @EnvironmentObject private var model: AppModel
+    @AppStorage(TodayCardDismissal.refusedAlertKey) private var refused = ""
+    var body: some View {
+        if model.healthAlert != nil, day != refused {
+            SwipeAway(label: T("tuup_swipe_away"), onGone: { refused = day }) { HealthAlertBanner().padding(.top, TM.gap) }.id(day)
+        }
+    }
+}
+
 /// Home-facing rendering of the semantic illness result. Both Today variants share this banner,
 /// so neither can accidentally expose the analytics engine's English notification copy.
 func localizedHealthAlertCopy(_ alert: AppModel.HealthAlert) -> String {

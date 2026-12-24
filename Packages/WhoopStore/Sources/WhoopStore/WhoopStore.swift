@@ -9,6 +9,10 @@ public enum WhoopStoreInfo {
     /// export records the platform's schema version (a platform-scoped indicator — Android reports its Room
     /// version independently; the two numbering schemes are not expected to match).
     public static let schemaVersion = 18
+
+    /// Every migration this app can have run. A backup that names another one was written by a different app
+    /// (or a newer version) and must never take the place of the store.
+    public static let knownMigrations = Set(WhoopStore.makeMigrator().migrations)
 }
 
 /// Serializes `DatabasePool` creation + migration so two concurrent opens of the SAME file can never

@@ -41,19 +41,25 @@ object AutoWorkoutPrefs {
     /** Parse only the suffix after the last colon, exactly like Swift's pruning path. */
     private fun tokenEnd(token: String): Long? = token.substringAfterLast(':', "").toLongOrNull()
 
+    /** The span a token names, or null when it cannot be read. */
+    private fun span(token: String): Pair<Long, Long>? {
+        val start = token.substringBefore(':').toLongOrNull() ?: return null
+        val end = tokenEnd(token) ?: return null
+        return (start to end).takeIf { start < end }
+    }
+
     /**
-     * Preserve the published semantics of each dismissal store. This card's SharedPreferences entries
-     * suppress only the exact detector token that was dismissed. The analytics detector's durable legacy
-     * markers use half-open interval overlap, so a drifted candidate is suppressed but two spans that only
-     * touch at an endpoint are not treated as the same workout.
+     * True when [w] shares any time with something the person already refused. The strap hands its history
+     * over in pieces, so the same stretch comes back a few seconds longer or shorter after each visit; asking
+     * for the exact same start and end made a refused workout return again and again. Spans that only touch at
+     * an endpoint are different workouts.
      */
     internal fun isDismissed(
         w: AutoWorkoutDetector.DetectedWorkout,
         legacyTokens: Set<String>,
         detectedSpans: List<Pair<Long, Long>>,
     ): Boolean {
-        if (token(w) in legacyTokens) return true
-        return detectedSpans.any { (start, end) ->
+        return (legacyTokens.mapNotNull(::span) + detectedSpans).any { (start, end) ->
             w.startSec < end && start < w.endSec
         }
     }

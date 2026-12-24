@@ -52,6 +52,40 @@ enum NightWear {
         }
     }
 
+    private static let joinMax = 90 * minute
+    private static let joinAwakeMax = 15 * minute
+
+    /// Gives a night back the short pieces before it that only a silence in the recording cut off. They used to
+    /// be thrown away for being short, and the night began when the recording came back. `asleep` is asked of the
+    /// earlier piece; a strap taken off in between, or a real stretch of moving about, keeps them apart. Only the
+    /// start moves, and only for pieces that begin at night: by day a silence says nothing.
+    static func joinAcrossSilence(_ runs: [SleepStager.Period], _ grav: [GravitySample], _ wristOff: [(start: Int, end: Int)],
+                                  tzOffsetSeconds: Int, asleep: (SleepStager.Period) -> Bool) -> [SleepStager.Period] {
+        let silent = SleepStager.maxGapMin * minute
+        let silences = zip(grav, grav.dropFirst()).filter { $1.ts - $0.ts > silent }.map { (from: $0.ts, to: $1.ts) }
+        if silences.isEmpty { return runs }
+        let whole = SleepStager.minSleepMin * minute
+        func belongs(_ piece: SleepStager.Period, _ night: SleepStager.Period) -> Bool {
+            let gap = night.start - piece.end
+            if gap < 0 || gap > joinMax || night.end - night.start <= whole || piece.end - piece.start > whole { return false }
+            let quiet = silences.reduce(0) { $0 + max(0, min($1.to, night.start) - max($1.from, piece.end)) }
+            return quiet > silent && gap - quiet <= joinAwakeMax
+                && !wristOff.contains { $0.start < night.start && $0.end > piece.end }
+                && SleepStager.isOvernightOnset(piece.start, tzOffsetSeconds: tzOffsetSeconds) && asleep(piece)
+        }
+        var out: [SleepStager.Period] = []
+        for run in runs.reversed() {
+            // Between two pieces of sleep there may be a run of moving; a joined night swallows it.
+            if run.stage == "sleep", let at = out.firstIndex(where: { $0.stage == "sleep" }), belongs(run, out[at]) {
+                let night = out[at]
+                out.replaceSubrange(0...at, with: [.init(stage: night.stage, start: run.start, end: night.end)])
+            } else {
+                out.insert(run, at: 0)
+            }
+        }
+        return out
+    }
+
     private static let postureBin = 5 * minute
     private static let postureTurnDeg = 12.0
     private static let hoursPerTurn = 3.0

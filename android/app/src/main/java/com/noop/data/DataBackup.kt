@@ -443,10 +443,7 @@ object DataBackup {
                 return rejectForeign(
                     tempSqlite,
                     tempSettings,
-                    "This isn't a NOOP backup from this app. It looks like a backup from the Mac or " +
-                        "iOS NOOP app (it carries that platform's migration bookkeeping). Restoring it here " +
-                        "would strand your store. To move your history across platforms, export the " +
-                        "WHOOP-format CSV on the other device (Settings → Export data) and import that here.",
+                    com.noop.ui.uiString(com.noop.R.string.tuup_nh_r_iphone),
                 )
             BackupOrigin.UNKNOWN ->
                 if (holdsData(backupTables)) {
@@ -458,7 +455,11 @@ object DataBackup {
                             "strand your store.",
                     )
                 }
-            BackupOrigin.ANDROID -> Unit // our own backup, proceed.
+            // Our own kind of backup. One written by a newer NOOP cannot be opened by this version: put in
+            // place of the store, it would stop the app at every start.
+            BackupOrigin.ANDROID -> if (userVersion(tempSqlite) > WhoopDatabase.SCHEMA_VERSION) {
+                return rejectForeign(tempSqlite, tempSettings, com.noop.ui.uiString(com.noop.R.string.tuup_nh_r_newer))
+            }
         }
 
         // 3c. #1014 defence-in-depth: gates 3 and 3b read only the FIRST pages of the file — the
@@ -785,6 +786,11 @@ object DataBackup {
             runCatching { db.close() }
         }
     }
+
+    /** The schema version Room wrote in [file], or 0 when it cannot be read. */
+    private fun userVersion(file: File): Int = runCatching {
+        SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY, PRESERVE_ON_CORRUPTION).use { it.version }
+    }.getOrDefault(0)
 
     /** Delete the staged temp files and return a Failed result, keeping the live DB untouched. */
     private fun rejectForeign(tempSqlite: File, tempSettings: File, message: String): ImportResult {

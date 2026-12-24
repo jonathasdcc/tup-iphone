@@ -41,6 +41,7 @@ struct StrapPage: View {
                 TButton(T("tuup_aj_s_disconnect"), nil, Palette.textPrimary) { model.disconnect() }.disabled(!live.connected && !live.bonded)
             }
         }
+        StrapNow()
         SetGroup(nil, [
             live.whoop5Variant != nil ? nil : SetRow(T("tuup_aj_s_name"), live.bonded ? nil : T("tuup_aj_s_name_off"), value: live.advertisingName, onTap: live.bonded ? { name = live.advertisingName ?? ""; naming = true } : nil).row,
             SetRow(T("tuup_aj_s_swap"), onTap: { open(.old(.devices)) }).row,
@@ -52,6 +53,35 @@ struct StrapPage: View {
             Button(T("tuup_aj_cancel"), role: .cancel) {}
             Button(T("tuup_aj_s_save")) { let n = String(name.trimmingCharacters(in: .whitespaces).prefix(24)); if !n.isEmpty { model.ble.renameStrap(n) } }
         } message: { Text(live.renameStatus ?? "") }
+    }
+}
+
+/// What the strap is doing and what can be asked of it now; without a link, which model to look for and why it may not answer.
+private struct StrapNow: View {
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var live: LiveState
+    @AppStorage("selectedWhoopModel") private var chosen = WhoopModel.whoop4.rawValue
+    var body: some View {
+        let linked = live.connected && live.bonded
+        let ready = live.bonded && live.historyReady && !live.backfilling
+        let chunks = live.backfilling && live.syncChunksThisSession > 0 ? " \u{00B7} \(live.syncChunksThisSession)" : ""
+        SetGroup(nil, [
+            SetRow(T("tuup_sync"), live.lastSyncedAt.map { agoLabel($0) } ?? T("tuup_never"), value: T(live.backfilling ? "tuup_syncing_now" : "tuup_sync_now") + chunks,
+                   valueColor: ready ? Palette.accent : Palette.textTertiary, chevron: false, onTap: ready ? { model.ble.syncNow() } : nil).row,
+            SetRow(T("tuup_live_buzz"), value: T("tuup_buzz"), valueColor: live.bonded ? Palette.accent : Palette.textTertiary, chevron: false,
+                   onTap: live.bonded ? { model.buzzStrapOnce() } : nil).row,
+            linked ? SetRow(T("tuup_worn"), value: T((live.ouraWearState.map { $0 == .worn } ?? live.worn) ? "tuup_yes" : "tuup_no")).row : nil,
+        ])
+        if !linked {
+            let selection = WhoopModel(rawValue: chosen) ?? .whoop4
+            TupSegments(WhoopModel.allCases, selection, label: { $0.displayName }) { picked in
+                guard picked.rawValue != chosen else { return }
+                chosen = picked.rawValue
+                model.prepareStrapSwitch()   // the next search must not cling to the strap left behind
+            }
+            if selection == .whoop5mg { SetNote(T("l10n_live_screen_whoop_5_0_mg_pairs_with_b93143f2")) }
+            ConnectionHelp { model.scan(model: selection) }
+        }
     }
 }
 

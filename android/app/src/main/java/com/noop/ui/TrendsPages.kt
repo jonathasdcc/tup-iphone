@@ -57,6 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.noop.R
 import com.noop.analytics.BodyAge
@@ -468,19 +469,20 @@ private fun EnergyPage(m: TrendsMinutes?, today: LocalDate, onBack: () -> Unit) 
 
 /** A battery half full of moving water. */
 @Composable
-private fun EnergyBattery(level: Int) {
+internal fun EnergyBattery(level: Int, height: Dp = 204.dp) {
     val still = rememberPoseStill()
     val t = rememberReveal(1500, 150)
     val phase = if (still) 0.2f else rememberInfiniteTransition(label = "sea").animateFloat(0f, 1f, infiniteRepeatable(tween(4_200, easing = LinearEasing), RepeatMode.Restart), label = "sea").value
     val shell = Palette.hairlineStrong
-    Canvas(Modifier.size(width = 128.dp, height = 204.dp).clearAndSetSemantics {}) {
-        val cap = 10.dp.toPx()
-        val gap = 3.dp.toPx()
-        drawRoundRect(shell, Offset(size.width / 3, 0f), Size(size.width / 3, cap), CornerRadius(4.dp.toPx()))
-        val pen = 4.dp.toPx()
+    Canvas(Modifier.size(width = height * 128 / 204, height = height).clearAndSetSemantics {}) {
+        val k = size.height / 204
+        val cap = 10 * k
+        val gap = 3 * k
+        drawRoundRect(shell, Offset(size.width / 3, 0f), Size(size.width / 3, cap), CornerRadius(4 * k))
+        val pen = 4 * k
         val body = Size(size.width - pen, size.height - cap - gap - pen)
         val at = Offset(pen / 2, cap + gap + pen / 2)
-        val r = 28.dp.toPx()
+        val r = 28 * k
         val inside = Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(at.x + pen / 2, at.y + pen / 2, at.x + body.width - pen / 2, at.y + body.height - pen / 2, CornerRadius(r - pen / 2))) }
         val bottom = at.y + body.height
         val surface = bottom - body.height * (level / 100f) * t
@@ -488,14 +490,14 @@ private fun EnergyBattery(level: Int) {
             moveTo(0f, bottom)
             var x = 0f
             while (x <= size.width + 6f) {
-                lineTo(x, surface + dy + sin((x / size.width * 1.3f + shift) * 2 * PI).toFloat() * 5.dp.toPx())
+                lineTo(x, surface + dy + sin((x / size.width * 1.3f + shift) * 2 * PI).toFloat() * 5 * k)
                 x += 6f
             }
             lineTo(size.width, bottom); close()
         }
         clipPath(inside) {
             drawPath(sea(-phase, 0f), EnergyDeep)
-            drawPath(sea(phase + 0.45f, 5.dp.toPx()), EnergyCyan)
+            drawPath(sea(phase + 0.45f, 5 * k), EnergyCyan)
         }
         drawRoundRect(shell, at, body, CornerRadius(r), style = Stroke(pen))
     }
@@ -671,20 +673,20 @@ private fun FactorRow(f: BodyAge.Factor, value: String, share: Float) {
     }
 }
 
-/** One ring a year, like a trunk. Years the body has not "spent" (or has overspent) are dashed. */
+/** One ring a year, like a trunk; [every] draws fewer of them when it is small. Years the body has not "spent" (or has overspent) are dashed. */
 @Composable
-private fun TreeRings(body: Int, real: Int) {
+internal fun TreeRings(body: Int, real: Int, diameter: Dp = 264.dp, every: Int = 1) {
     val purple = Palette.sleepREM
     val grey = Palette.textTertiary
     val over = Palette.statusWarning
     val grow = rememberReveal(1600)
     val still = rememberPoseStill()
     val turn = if (still) 0f else rememberInfiniteTransition(label = "trunk").animateFloat(0f, 360f, infiniteRepeatable(tween(90_000, easing = LinearEasing)), label = "trunk").value
-    Canvas(Modifier.size(264.dp).clearAndSetSemantics {}) {
+    Canvas(Modifier.size(diameter).clearAndSetSemantics {}) {
         val c = size.width / 2
         val total = maxOf(body, real)
-        val inner = 46.dp.toPx()
-        val step = (c - 5.dp.toPx() - inner) / total / 1.06f
+        val inner = (if (every == 1) 46.dp else diameter * 0.08f).toPx()
+        val step = (c - diameter.toPx() * 0.02f - inner) / total / 1.06f
         fun ring(k: Int) = Path().apply {
             val r = inner + step * k
             val n = 48
@@ -700,6 +702,7 @@ private fun TreeRings(body: Int, real: Int) {
         rotate(turn) {
             for (k in 1..(total * grow).roundToInt()) {
                 // Rings up to the smaller age are plain; between the two ages they show the difference.
+                if (k % every != 0 && k != body && k != total) continue
                 val beyond = k > minOf(body, real)
                 val edge = k == body
                 val color = if (edge) purple else if (!beyond) purple.copy(alpha = 0.28f + 0.5f * ((k * 7) % 5) / 5f) else if (body < real) grey else over.copy(alpha = 0.8f)

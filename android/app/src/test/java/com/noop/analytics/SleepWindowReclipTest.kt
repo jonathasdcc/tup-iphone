@@ -43,19 +43,19 @@ class SleepWindowReclipTest {
                 json = """[{"start":-10,"end":10,"stage":"light"}]""",
                 newStart = 0,
                 newEnd = 20,
-                expected = listOf(Seg(0, 20, "wake")),
+                expected = listOf(Seg(0, 20, "light")),
             ),
             Case(
                 json = """[{"start":100,"end":200,"stage":""}]""",
                 newStart = 100,
                 newEnd = 300,
-                expected = listOf(Seg(100, 300, "wake")),
+                expected = listOf(Seg(100, 300, "light")),
             ),
             Case(
                 json = """[{"start":50,"end":200,"stage":"light"}]""",
                 newStart = 100,
                 newEnd = 300,
-                expected = listOf(Seg(100, 200, "light"), Seg(200, 300, "wake")),
+                expected = listOf(Seg(100, 200, "light"), Seg(200, 300, "light")),
             ),
         )
 
@@ -87,7 +87,7 @@ class SleepWindowReclipTest {
     }
 
     @Test
-    fun segmentExtendAppendsTrailingWake() {
+    fun segmentExtendIsAsleep() {
         val json = """
             [{"start":1000,"end":2000,"stage":"light"},
              {"start":2000,"end":3000,"stage":"deep"}]
@@ -95,20 +95,20 @@ class SleepWindowReclipTest {
         val out = SleepWindowReclip.reclip(json, 1000, 3000, 1000, 3600)!!
         val segs = segments(out)
         assertEquals(3, segs.size)
-        assertEquals("wake", segs.last().stage)
+        assertEquals("light", segs.last().stage)
         assertEquals(3000, segs.last().start)
         assertEquals(3600, segs.last().end)
     }
 
     @Test
-    fun segmentTrimBeforeAllSegmentsReturnsWakeFillNotNull() {
-        // Corrected wake lands before every stage → emit a single wake covering the corrected window so
+    fun segmentTrimBeforeAllSegmentsReturnsAsleepFillNotNull() {
+        // Corrected wake lands before every stage → emit a single light segment covering the corrected window so
         // the store's COALESCE doesn't keep the OLD stages extending past the new wake time.
         val json = """[{"start":2000,"end":3000,"stage":"light"},{"start":3000,"end":4000,"stage":"deep"}]"""
         val out = SleepWindowReclip.reclip(json, 1000, 4000, 1000, 1500)!!
         val segs = segments(out)
         assertEquals(1, segs.size)
-        assertEquals("wake", segs[0].stage)
+        assertEquals("light", segs[0].stage)
         assertEquals("no stage extends past the corrected wake", 1500, segs.maxOf { it.end })
     }
 
@@ -127,12 +127,12 @@ class SleepWindowReclipTest {
     }
 
     @Test
-    fun minutesExtendAddsToAwake() {
+    fun minutesExtendAddsToSleep() {
         val json = """{"awake":30,"light":200,"deep":80,"rem":90}"""
         val out = SleepWindowReclip.reclip(json, 0, 8 * 3600, 0, 8 * 3600 + 20 * 60)!!
         val m = minutes(out)
-        assertEquals(50.0, m["awake"]!!, 0.001)
-        assertEquals(200.0, m["light"]!!, 0.001)
+        assertEquals(30.0, m["awake"]!!, 0.001)
+        assertEquals(220.0, m["light"]!!, 0.001)
     }
 
     // ── bed (onset) edits: START-AWARE reclip (#0) ───────────────────────────────────────────────
@@ -175,6 +175,16 @@ class SleepWindowReclipTest {
         val total = m.values.sum()
         assertEquals("imported-night total trims by the onset delta (400 to 360), not the window",
             360.0, total, 0.001)
+    }
+
+    @Test
+    fun anEarlierBedAddsTheSameTimeToTheHoursSlept() {
+        val json = """[{"start":10000,"end":16000,"stage":"light"},{"start":16000,"end":16900,"stage":"wake"},{"start":16900,"end":20000,"stage":"deep"}]"""
+        val out = SleepWindowReclip.reclip(json, 10000, 20000, 5500, 20000)!!
+        assertEquals(5500, segments(out).minOf { it.start })
+        assertEquals("75 minutes earlier is 75 minutes more slept", 75.0,
+            SleepStageTotals.minutes(out)!!.asleep - SleepStageTotals.minutes(json)!!.asleep, 0.01)
+        assertEquals(20000L - 5500L, segments(out).sumOf { it.end - it.start })
     }
 
     // ── degenerate input ─────────────────────────────────────────────────────────────────────────

@@ -8,8 +8,9 @@ import WhoopProtocol
 import WhoopStore
 import OuraProtocol
 
-/// Live, in Android's design. The cards that follow the strap second by second read `LiveState` for themselves
-/// (Strand/Tup/TupLive.swift); this page holds the connection, the session and the sheets they open.
+/// Live, in Android's design: the heart rate now, its last minutes and what they say, with a workout or a still
+/// reading one tap away. The figures behind it are on `LiveDetailsPage`, the strap's controls on its own page in
+/// Settings. The cards are in Strand/Tup/TupLive.swift.
 struct LiveView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var live: LiveState
@@ -17,6 +18,9 @@ struct LiveView: View {
     /// manager (where bands are paired / switched). The shell (sidebar on macOS, a sheet on iOS) routes
     /// the request; LiveView never needs to know which.
     @EnvironmentObject private var router: NavRouter
+    @EnvironmentObject private var repo: Repository
+    @Environment(\.tupOpen) private var open
+    @Environment(\.scenePhase) private var scenePhase
 
     /// Which strap the user is pairing — persists across launches. Drives which
     /// BLE service we scan for so a WHOOP 4.0 scan never hangs on a WHOOP 5 wrist.
@@ -93,33 +97,50 @@ struct LiveView: View {
     /// the Session console and is only enabled while bonded (the reading needs the live R-R stream).
     @State private var showHRVSnapshot = false
 
-    /// The search has no end of its own to watch, so the button says so for as long as one usually takes.
-    @State private var searching = false
+    /// Whether the app still expects to reach the strap by itself; past that, the page offers a button.
+    @State private var patient = true
+    private struct Wait: Equatable { let connected: Bool; let onScreen: Bool; let asked: Int }
+    @State private var asked = 0
+    private var connecting: Bool { !live.connected && patient }
 
     private func connect() {
         model.scan(model: selectedModel)
-        searching = true
-        Task {
-            try? await Task.sleep(for: .seconds(20))
-            searching = false
-        }
+        asked += 1
     }
 
-    private var connectWord: String { T(searching && !live.connected ? "tuup_searching" : live.connected ? "tuup_rescan" : "tuup_connect") }
+    private var waiting: String {
+        T(live.connected ? "tuup_live_hold_still" : connecting ? "tuup_live_connecting" : "tuup_live_away")
+    }
 
     var body: some View {
         TupTabPage(title: T("nav_live"), onRefresh: { model.getBattery() }, avatar: false) { EmptyView() } content: {
-            LivePulseCard(activeConnection: activeConnection, activeIsOura: activeIsOura, ringPhase: ringPhase)
-            LiveStrapCard(name: activeDeviceName, activeConnection: activeConnection, activeIsWhoop: activeIsWhoop) { router.openDevices() }
-            linkState
-            LiveZoneCard(zones: model.profile.hrZoneSet, coaching: model.behavior.zoneCoaching)
-            Text(T("tuup_session")).nt(.title2).padding(.top, 8)
+            // The four cards below are always here, each at the height it will keep: a strap that connects fills them
+            // in. Whatever only shows at times (a warning, the last workout) goes under them, never between.
+            let resting = repo.days.last { $0.restingHr != nil }?.restingHr
+            let bpm = live.connected ? model.bpm : nil
+            TimelineView(.periodic(from: .now, by: 1)) { t in
+                let now = Int(t.date.timeIntervalSince1970)
+                let points = model.pulse.points.filter { now - $0.sec < LivePulse.window }
+                VStack(spacing: TM.gap) {
+                    LivePulseCard(bpm: bpm, waiting: waiting, zones: model.profile.hrZoneSet, points: points, now: now) { open(.liveDetails) }
+                    LiveDuo(bpm: bpm, resting: resting, points: points, now: now)
+                }
+            }
             session
-            connection
-            if !live.bonded && !ringStreaming { ConnectionHelp { connect() } }
+            LiveStrapRow(name: activeIsWhoop ? T("tuup_strap") : activeDeviceName, state: liveLink(live, connecting: connecting),
+                         battery: live.connected || !activeIsWhoop ? LiveConsoleReadout.batteryPercent(activeIsWhoop: activeIsWhoop, whoopPct: live.batteryPct, ringPct: live.ouraBatteryPct) : nil) {
+                if activeIsWhoop { open(.settings(.strap)) } else { router.openDevices() }
+            }
+            notices
         }
         .onAppear { refreshLiveSession(); consumeActiveWorkoutRequest() }
         .onDisappear { model.stopRealtimeHR() }
+        // Counted afresh every time the app comes back, since the strap may be let go while it is away.
+        .task(id: Wait(connected: live.connected, onScreen: scenePhase != .background, asked: asked)) {
+            patient = !model.strapLetGo
+            try? await Task.sleep(for: .seconds(20))
+            if !Task.isCancelled { patient = false }
+        }
         // A fresh bond/connection re-arms the BLE stream (Apple must re-send startRealtime on a new
         // connection) WITHOUT bumping the ref-count — `refreshLiveSession`'s `startRealtimeHR` already
         // counted this screen once on `.onAppear`, balanced by the single `stopRealtimeHR` above.
@@ -160,40 +181,36 @@ struct LiveView: View {
 
     // MARK: - The page's parts
 
-    /// Anything standing between the strap and a working link, right under it.
-    @ViewBuilder private var linkState: some View {
-        if activeIsWhoop, !live.connected {
-            LiveCallout(title: T("l10n_live_screen_start_a_live_stream_419bf5aa"), text: T("l10n_live_screen_scan_and_connect_to_start_a_3e27b47b")) {
-                TButton(main: connectWord, "Bluetooth") { connect() }.disabled(searching)
-            }
-        }
-        if activeIsOura, ringPhase != .authenticated {
-            LiveCallout(title: LiveRingCopy.status(ringPhase, streaming: false), text: T("l10n_live_screen_reconnect_drops_the_current_link_if_afc27801")) { ringReconnect }
+    /// What stands between the strap and a working link, and what to do about it.
+    @ViewBuilder private var notices: some View {
+        if activeIsOura {
+            Text(LiveRingCopy.status(ringPhase, streaming: ringStreaming)).nt(.footnote, Palette.textSecondary)
+            TButton(main: T("l10n_live_screen_reconnect_ring_3111ab8f"), "Refresh") { model.reconnectOuraRing() }
         }
         if let guide = live.reconnectGuide { LiveNotice(title: T("l10n_live_screen_can_t_connect_your_strap_s_cf78be83"), text: guide) }
         if let hint = live.pairingHint { LiveNotice(title: T("ios_live_unlock"), text: hint) }
         if Self.shouldShowStandardHRNote(live.standardHRMode) {
             LiveNotice(title: T("ios_live_standard"), text: live.standardHRMode ?? "", edge: Palette.accent)
         }
-        if live.backfilling {
-            HStack(spacing: 8) {
-                ProgressView().controlSize(.mini).tint(Palette.accent)
-                Text(T("tuup_syncing_now") + (live.syncChunksThisSession > 0 ? " · \(live.syncChunksThisSession)" : "")).nt(.footnote, Palette.textSecondary)
-            }
-        } else if let error = live.lastSyncError {
+        if !live.backfilling, let error = live.lastSyncError {
             Text(error).nt(.footnote, Palette.statusWarning).fixedSize(horizontal: false, vertical: true)
+        }
+        if model.activeWorkout == nil, let row = model.lastWorkout {
+            Text(saved(row)).nt(.footnote, Palette.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
     }
 
     @ViewBuilder private var session: some View {
         if let w = model.activeWorkout {
             LiveWorkoutCard(workout: w, scale: effortScale, onOpen: { showLiveWorkout = true }, onEnd: { confirmingEndWorkout = true })
+        } else if activeIsWhoop && !live.connected && !connecting {
+            // Both need the live link. Without one, and once the app stopped trying by itself, the same row offers it.
+            TButton(main: T("tuup_connect")) { connect() }
         } else {
             HStack(spacing: TM.gap) {
                 TButton(main: T("l10n_live_screen_start_workout_d0f3f2cd")) { showStartSport = true }
                 TButton(T("tuup_measure_hrv"), nil, Palette.textPrimary) { showHRVSnapshot = true }
             }.disabled(!activeConnection)
-            if let row = model.lastWorkout { Text(saved(row)).nt(.footnote, Palette.textSecondary).fixedSize(horizontal: false, vertical: true) }
         }
     }
 
@@ -201,29 +218,6 @@ struct LiveView: View {
         let parts = ["\(Int((row.durationS ?? 0) / 60)) min", row.avgHr.map { "\($0) bpm" },
                      row.strain.map { T("today_metric_effort") + " " + UnitFormatter.effortDisplay($0, scale: effortScale) }].compactMap { $0 }
         return T("live_workout_saved_summary", WorkoutSource.displaySport(row.sport), parts.joined(separator: " · "))
-    }
-
-    @ViewBuilder private var connection: some View {
-        if activeIsWhoop, !activeConnection { modelPicker }
-        if activeIsWhoop {
-            HStack(spacing: TM.gap) {
-                TButton(main: connectWord, "Bluetooth") { connect() }.disabled(searching && !live.connected)
-                TButton(T("tuup_buzz"), "GraphicEq") { model.buzzStrapOnce() }.disabled(!live.bonded)
-                TButton(T("tuup_disconnect"), "Close", Palette.statusCritical) { model.disconnect() }.disabled(!live.connected)
-            }
-        } else if activeIsOura {
-            Text(LiveRingCopy.status(ringPhase, streaming: ringStreaming)).nt(.footnote, Palette.textSecondary)
-            ringReconnect
-        }
-        if live.bonded, live.historyReady {
-            TButton(T(live.backfilling ? "tuup_syncing_now" : "tuup_sync_now"), "Sync", spins: live.backfilling) { model.ble.syncNow() }
-                .disabled(live.backfilling)
-        }
-    }
-
-    /// Drops the ring's link, if any, and connects again. Enabled in every phase: a ring stuck on the way in is what it is for.
-    private var ringReconnect: some View {
-        TButton(main: T("l10n_live_screen_reconnect_ring_3111ab8f"), "Refresh") { model.reconnectOuraRing() }
     }
 
     /// Whether the low-bandwidth standard-HR fallback note should render. The note explains that live HR
@@ -235,39 +229,11 @@ struct LiveView: View {
         return true
     }
 
-    // MARK: - Strap picker
-
-    /// Pick the strap family to scan for. Switching the selection drops the current strap's bond so the
-    /// newly-picked one connects fresh — letting a user move between a WHOOP 4 and a 5/MG.
-    @ViewBuilder private var modelPicker: some View {
-        HStack(spacing: TM.gap) {
-            Text(T("l10n_live_screen_strap_02b88eeb")).nt(.footnote, Palette.textSecondary)
-            SegmentedPillControl(
-                WhoopModel.allCases,
-                selection: Binding(
-                    get: { selectedModel },
-                    set: { newModel in
-                        guard newModel.rawValue != selectedModelRaw else { return }
-                        selectedModelRaw = newModel.rawValue
-                        // Clear the previous strap's sticky bond so the next scan bonds the new family fresh.
-                        model.prepareStrapSwitch()
-                    }
-                ),
-                label: { $0.displayName }
-            )
-            Spacer(minLength: 0)
-        }
-        if selectedModel == .whoop5mg {
-            Text(T("l10n_live_screen_whoop_5_0_mg_pairs_with_b93143f2")).nt(.footnote, Palette.textSecondary).fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
     /// Live tab appeared: take a ref-count on the realtime stream (arms it on the 0→1 edge) and pull a
     /// battery reading. Balanced by the single `stopRealtimeHR()` on `.onDisappear`.
     private func refreshLiveSession() {
-        guard activeConnection else { return }
         model.startRealtimeHR()
-        model.getBattery()
+        if activeConnection { model.getBattery() }
     }
 
     /// Honour a one-shot "Return to workout" from the Today indicator card: present the in-exercise screen

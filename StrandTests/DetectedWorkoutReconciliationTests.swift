@@ -63,7 +63,7 @@ final class DetectedWorkoutReconciliationTests: XCTestCase {
                 autoDismissedTokens: ["3000:3900"],
                 detectedDismissedTokens: []),
             older,
-            "an exact dismissal from the confirmation-card store must still suppress its candidate")
+            "a dismissal from the confirmation-card store must still suppress its candidate")
 
         XCTAssertEqual(
             Repository.selectAutoDetectCandidate(

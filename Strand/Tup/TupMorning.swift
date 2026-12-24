@@ -200,7 +200,12 @@ private struct FoundNight: View {
                 NightStepper(name: T("tuup_mo_woke"), at: end, fill: nightBlueDeep, ink: onNight) { move(0, $0) }
             } else {
                 HStack {
-                    Text("\(clockOf(start)) \u{2013} \(clockOf(end))").nt(.number(18), onNight).lineLimit(1)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("\(clockOf(start)) \u{2013} \(clockOf(end))").nt(.number(18), onNight).lineLimit(1)
+                        if let awake = awakeMinutes(start, end, total) {
+                            Text(T("tuup_awake_min", spanShort(awake))).nt(.subhead, onNight.opacity(0.75)).lineLimit(1)
+                        }
+                    }
                     Spacer(minLength: 8)
                     Button { adjusting = true } label: {
                         Text(T("tuup_mo_adjust")).nt(.headline, onNight).lineLimit(1).padding(.horizontal, 18).frame(height: 44).background(RoundedRectangle(cornerRadius: 14).fill(nightBlueDeep))

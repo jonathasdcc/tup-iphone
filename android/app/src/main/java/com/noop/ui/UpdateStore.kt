@@ -112,6 +112,15 @@ object TodayCardDismissal {
     fun setDismissed(ctx: Context, cardId: String, dismissed: Boolean) {
         prefs(ctx).edit().putBoolean(flagKey(cardId), dismissed).apply()
     }
+
+    /** The night whose body alert was swiped away, "yyyy-MM-dd", or null. */
+    fun refusedAlert(ctx: Context): String? = prefs(ctx).getString(KEY_ALERT, null)
+
+    fun refuseAlert(ctx: Context, day: String) {
+        prefs(ctx).edit().putString(KEY_ALERT, day).apply()
+    }
+
+    private const val KEY_ALERT = "noop.todayCard.bodyAlert.refusedDay"
 }
 
 // MARK: - New-data watermark (shared, #521)

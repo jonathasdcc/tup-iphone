@@ -6,23 +6,26 @@ import TupTrain
 
 // MARK: - Badges
 
+/// The drawings, each painted once for the size it is shown at.
 private enum Badges {
     static let mystery = "mystery"
+    /// Room for the whole collection in the size of the grid, and an open one or two.
     private static let cache: NSCache<NSString, UIImage> = {
         let c = NSCache<NSString, UIImage>()
-        c.totalCostLimit = 48 * 1024 * 1024
+        c.totalCostLimit = 64 * 1024 * 1024
         return c
     }()
-    private static func key(_ name: String, _ small: Bool) -> NSString { (small ? "s" + name : name) as NSString }
-    static func cached(_ name: String, small: Bool) -> UIImage? { cache.object(forKey: key(name, small)) }
+    private static func key(_ name: String, _ size: CGFloat) -> NSString { "\(name) \(Int(size.rounded()))" as NSString }
+    static func cached(_ name: String, _ size: CGFloat) -> UIImage? { cache.object(forKey: key(name, size)) }
 
-    static func read(_ name: String, small: Bool) async -> UIImage? {
-        if let c = cached(name, small: small) { return c }
-        guard let file = Bundle.main.url(forResource: name, withExtension: "webp", subdirectory: "awards"), let image = UIImage(contentsOfFile: file.path) else { return nil }
-        let ready = small ? await image.byPreparingThumbnail(ofSize: CGSize(width: 240, height: 240)) : await image.byPreparingForDisplay()
-        guard let ready else { return image }
-        cache.setObject(ready, forKey: key(name, small), cost: Int(ready.size.width * ready.scale * ready.size.height * ready.scale) * 4)
-        return ready
+    static func read(_ name: String, _ size: CGFloat, scale: CGFloat) async -> UIImage? {
+        if let c = cached(name, size) { return c }
+        return await Task.detached(priority: .userInitiated) {
+            guard let file = Bundle.main.url(forResource: name, withExtension: "txt", subdirectory: "awards"), let text = try? String(contentsOf: file, encoding: .utf8) else { return nil }
+            let image = BadgeDrawing.image(text, points: size, scale: scale)
+            cache.setObject(image, forKey: key(name, size), cost: Int(size * scale * size * scale) * 4)
+            return image
+        }.value
     }
 }
 
@@ -35,14 +38,14 @@ struct AwardBadge: View {
     var shines = true
     @State private var image: UIImage?
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.displayScale) private var scale
 
     private var name: String { item.secret ? Badges.mystery : item.earned || lit ? item.award.key : item.award.key + "-off" }
 
     var body: some View {
-        let small = size < 130
         ZStack {
             Color.clear
-            if let picture = Badges.cached(name, small: small) ?? image {
+            if let picture = Badges.cached(name, size) ?? image {
                 let drawn = Image(uiImage: picture).resizable().scaledToFit()
                 // The grey ones are drawn for a dark card; on white they would weigh more than the earned ones.
                 drawn.opacity(scheme == .light && !item.earned && !lit ? 0.4 : 1)
@@ -53,7 +56,7 @@ struct AwardBadge: View {
             }
         }
         .frame(width: size, height: size)
-        .task(id: name) { image = await Badges.read(name, small: small) }
+        .task(id: "\(name) \(size)") { image = await Badges.read(name, size, scale: scale) }
         .accessibilityHidden(true)
     }
 }

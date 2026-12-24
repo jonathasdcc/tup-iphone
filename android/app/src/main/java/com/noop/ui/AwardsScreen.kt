@@ -1,7 +1,6 @@
 package com.noop.ui
 
 import android.content.Context
-import android.graphics.BitmapFactory
 import android.util.LruCache
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -68,6 +67,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -93,19 +93,18 @@ import kotlinx.coroutines.withContext
 
 // MARK: - Badges
 
+/** The drawings, each painted once for the size it is shown at. */
 private object Badges {
-    /** Room for the whole collection in the size of the grid. */
-    private val cache = object : LruCache<String, ImageBitmap>(48 * 1024) {
+    /** Room for the whole collection in the size of the grid, and an open one or two. */
+    private val cache = object : LruCache<String, ImageBitmap>(64 * 1024) {
         override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4 / 1024
     }
 
-    private fun key(name: String, small: Boolean) = if (small) "s$name" else name
-    fun cached(name: String, small: Boolean): ImageBitmap? = cache.get(key(name, small))
+    fun cached(name: String, px: Int): ImageBitmap? = cache.get("$name $px")
 
-    fun read(context: Context, name: String, small: Boolean): ImageBitmap? = cached(name, small) ?: runCatching {
-        val options = BitmapFactory.Options().apply { if (small && !name.endsWith("-off") && name != MYSTERY) inSampleSize = 2 }
-        context.assets.open("awards/$name.webp").use { BitmapFactory.decodeStream(it, null, options) }?.asImageBitmap()
-    }.getOrNull()?.also { cache.put(key(name, small), it) }
+    fun read(context: Context, name: String, px: Int): ImageBitmap? = cached(name, px) ?: runCatching {
+        BadgeDrawing.bitmap(context.assets.open("awards/$name.txt").use { it.reader().readText() }, px).asImageBitmap()
+    }.getOrNull()?.also { cache.put("$name $px", it) }
 }
 
 private const val MYSTERY = "mystery"
@@ -139,8 +138,8 @@ private fun Modifier.shine(at: State<Float>?): Modifier = if (at == null) this e
 internal fun Badge(item: AwardItem, size: Dp, shine: State<Float>?, modifier: Modifier = Modifier, lit: Boolean = false) {
     val context = LocalContext.current
     val name = if (item.secret) MYSTERY else if (item.earned || lit) item.award.key else "${item.award.key}-off"
-    val small = size < 130.dp
-    val picture = produceState(Badges.cached(name, small), name, small) { value = withContext(Dispatchers.IO) { Badges.read(context, name, small) } }.value
+    val px = with(LocalDensity.current) { size.roundToPx() }
+    val picture = produceState(Badges.cached(name, px), name, px) { value = withContext(Dispatchers.Default) { Badges.read(context, name, px) } }.value
     Box(modifier.size(size).shine(shine.takeIf { item.earned && item.award.tier == Tier.DIAMOND })) {
         // The grey ones are drawn for a dark card; on white they would weigh more than the earned ones.
         picture?.let { Image(it, null, Modifier.fillMaxSize(), alpha = if (Palette.isLight && !item.earned && !lit) 0.4f else 1f) }

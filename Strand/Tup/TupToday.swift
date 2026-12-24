@@ -472,8 +472,9 @@ struct MyDayCard: View {
             DayHours().padding(.top, 2)
             if heart.sleep != nil || !workouts.isEmpty || !heart.naps.isEmpty || doubt != nil { Color.clear.frame(height: 10) }
             if let s = heart.sleep {
+                let awake = awakeMinutes(s.start, s.end, asleepMin).map { T("tuup_awake_min", spanShort($0)) }
                 EventRow(icon: "BedtimeOutline", value: spanText(asleepMin ?? Double(s.end - s.start) / 60), color: Palette.restColor,
-                         name: T("nav_sleep"), detail: "\(clockOf(s.start)) \u{2013} \(clockOf(s.end))", onTap: onOpenSleep)
+                         name: T("nav_sleep"), detail: "\(clockOf(s.start)) \u{2013} \(clockOf(s.end))", under: awake, onTap: onOpenSleep)
             }
             // In the order they happened, whatever they are.
             ForEach(Array(Set(workouts.map(\.startTs) + heart.naps.map(\.effectiveStartTs))).sorted(), id: \.self) { at in
@@ -541,9 +542,10 @@ struct NapEventRow: View {
     let nap: CachedSleepSession
     let onTap: () -> Void
     var body: some View {
-        let minutes = Int((Double(nap.endTs - nap.effectiveStartTs) / 60).rounded())
+        let minutes = Int(napAsleepMinutes(nap).rounded())
+        let awake = awakeMinutes(nap.effectiveStartTs, nap.endTs, Double(minutes)).map { T("tuup_awake_min", spanShort($0)) }
         EventRow(icon: "TupNap", value: minutes < 60 ? "\(minutes)m" : spanText(Double(minutes)), color: Palette.restColor,
-                 name: T("tuup_ed_nap"), detail: "\(clockOf(nap.effectiveStartTs)) \u{2013} \(clockOf(nap.endTs))", onTap: onTap)
+                 name: T("tuup_ed_nap"), detail: "\(clockOf(nap.effectiveStartTs)) \u{2013} \(clockOf(nap.endTs))", under: awake, onTap: onTap)
     }
 }
 

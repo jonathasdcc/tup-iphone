@@ -6,7 +6,7 @@ enum AppChangelog {
 
     /// Bump this when you add a release below. The "What's New" sheet shows automatically when the
     /// stored last-seen version is behind this. (Decoupled from the bundle version on purpose.)
-    static let currentVersion = "0.2.0"
+    static let currentVersion = "0.3.0"
 
     struct Release: Identifiable {
         let version: String
@@ -18,6 +18,12 @@ enum AppChangelog {
 
     /// Newest first.
     static let releases: [Release] = [
+        Release(
+            version: "0.3.0",
+            title: T("ios_v030_title"),
+            date: "12/2026",
+            items: [T("ios_v030_a"), T("ios_v030_b"), T("ios_v030_c"), T("ios_v030_d"), T("ios_v030_e"), T("ios_v030_f"), T("tuup_v43_a"), T("tuup_v43_b"), T("tuup_v44_f")]
+        ),
         Release(
             version: "0.2.0",
             title: T("ios_v020_title"),
@@ -62,6 +68,6 @@ enum AppChangelog {
         Expectation(
             icon: "lock.shield",
             title: String(localized: "Everything stays on your device"),
-            body: String(localized: "No account, no cloud, no sync. NOOP talks only to your strap and keeps everything local. Your data is yours alone.")),
+            body: T("ios_cp_local")),
     ]
 }

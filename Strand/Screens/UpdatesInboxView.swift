@@ -279,4 +279,6 @@ private struct UpdateRow: View {
 enum TodayCardDismissal {
     /// The `@AppStorage` bool key for a Today info-card's dismissed flag, by stable card id.
     static func flagKey(_ cardID: String) -> String { "noop.todayCard.\(cardID).dismissed" }
+    /// The `@AppStorage` string key for the night whose body alert was swiped away, "yyyy-MM-dd".
+    static let refusedAlertKey = "noop.todayCard.bodyAlert.refusedDay"
 }

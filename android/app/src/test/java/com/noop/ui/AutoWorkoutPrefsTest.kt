@@ -12,7 +12,7 @@ class AutoWorkoutPrefsTest {
     private fun candidate(start: Long = 1_000L, end: Long = 2_000L) =
         AutoWorkoutDetector.DetectedWorkout(start, end, avgBpm = 130, peakBpm = 150, durationMin = 16)
 
-    @Test fun cardDismissalRequiresTheExactPublishedToken() {
+    @Test fun aRefusedWorkoutStaysAwayWhenItsEdgesMove() {
         assertTrue(
             AutoWorkoutPrefs.isDismissed(
                 candidate(),
@@ -20,7 +20,7 @@ class AutoWorkoutPrefsTest {
                 detectedSpans = emptyList(),
             ),
         )
-        assertFalse(
+        assertTrue(
             AutoWorkoutPrefs.isDismissed(
                 candidate(start = 990L, end = 2_015L),
                 legacyTokens = setOf("1000:2000"),

@@ -85,16 +85,21 @@ public enum DayNap {
             if let run = runs.last, m - run.to <= breakMinutes + 1 { runs[runs.count - 1].to = m } else { runs.append((m, m)) }
         }
 
+        let sorted = gravity.sorted { $0.ts < $1.ts }
         for (a, b) in runs.reversed() {
             if last - b <= breakMinutes + 1 { continue }
             let minutes = b - a + 1
             if !(minMinutes...maxMinutes).contains(minutes) { continue }
-            let (start, end) = (a * 60, (b + 1) * 60)
+            let end = (b + 1) * 60
+            // The rest before the nap is still too: it starts where the sleep does.
+            let start = SleepOnset.find(start: a * 60, end: end, gravity: sorted, hr: hr, keep: 0)
+            if end - start < minMinutes * 60 { continue }
+            let asleepFrom = start / 60
             if taken.contains(where: { start < $0.end && $0.start < end }) { continue }
-            let inside = (a...b).compactMap { beats[$0] }
-            if inside.count < minutes / 2 { continue }
+            let inside = (asleepFrom...b).compactMap { beats[$0] }
+            if inside.count < (b - asleepFrom + 1) / 2 { continue }
             let mean = inside.reduce(0) { $0 + $1.sum } / Double(inside.reduce(0) { $0 + $1.n })
-            let moved = (a...b).compactMap(still)
+            let moved = (asleepFrom...b).compactMap(still)
             let quiet = moved.reduce(0, +) / Double(max(1, moved.count))
             let sure = restingHr.map { mean <= Double($0) + sureAboveResting && quiet <= veryStillG } ?? false
             return Found(nap: NapCandidate(start: start, end: end, meanHr: Int(mean)), sure: sure)
