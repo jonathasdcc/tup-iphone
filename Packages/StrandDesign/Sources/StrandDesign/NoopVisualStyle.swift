@@ -26,13 +26,13 @@ public enum NoopVisualStyle {
     public static let mintDeep = Color(light: "#D6F5E0", dark: "#1C1E22")
     public static let mintGlow = Color(light: "#008A38", dark: "#FFFFFF")
 
-    public static let cardRadius: CGFloat = 22
-    public static let compactRadius: CGFloat = 16
+    public static let cardRadius: CGFloat = 18
+    public static let compactRadius: CGFloat = 12
     public static let pillRadius: CGFloat = 999
-    public static let pagePadding: CGFloat = 16
+    public static let pagePadding: CGFloat = 18
     public static let cardPadding: CGFloat = 16
     public static let itemGap: CGFloat = 12
-    public static let sectionGap: CGFloat = 26
+    public static let sectionGap: CGFloat = 24
 }
 
 /// Shared card/panel treatment: a solid surface on iOS, gradient and soft elevation elsewhere.
@@ -61,15 +61,10 @@ public struct NoopPanelSurface: View {
     public var body: some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         #if os(iOS)
-        // Scrolling stacks contain many panels. Layered translucent gradients and blurred shadows
-        // multiply their compositing work, so iOS uses one theme-aware fill and a thin tinted rim.
-        // This changes decorative depth only; card geometry and the design-system colors stay the same.
+        // The Tup card: one flat fill. On black and night the lighter box is the edge; on light it takes a hairline.
         shape
             .fill(NoopVisualStyle.surface)
-            .overlay(shape.strokeBorder(
-                tint?.opacity(0.14) ?? NoopVisualStyle.borderHighlight.opacity(elevated ? 0.9 : 0.65),
-                lineWidth: 0.8
-            ))
+            .overlay(shape.strokeBorder(Color(light: "#DCDCE3", dark: "#DCDCE300"), lineWidth: 1))
             .opacity(surfaceOpacity)
         #else
         shape

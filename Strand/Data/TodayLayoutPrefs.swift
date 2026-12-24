@@ -37,6 +37,8 @@ enum TodaySection: String, CaseIterable, Identifiable {
     /// selection in order; empty (and effectively invisible) until the user adds a card in Customise.
     /// Appended LAST so `decodeOrder`'s back-fill lands it predictably for existing saved orders.
     case addedCards
+    /// The last seven days of the three scores.
+    case week
 
     var id: String { rawValue }
 
@@ -54,15 +56,17 @@ enum TodaySection: String, CaseIterable, Identifiable {
         case .menstrualCycle: return String(localized: "Menstrual Cycle")
         case .journal:        return String(localized: "Journal")
         case .addedCards:     return String(localized: "Added Cards")
+        case .week:           return T("tuup_week")
         }
     }
 
-    /// The original, hard-coded section order — the default when the layout isn't customised. The journal
-    /// widget (#656) is last by default, where it was first added, above the data-sources card.
+    /// The order Tup opens with, the same as on Android.
     static let defaultOrder: [TodaySection] = [
-        .hero, .liveSession, .synthesis, .keyMetrics, .workouts, .heartRate, .recoveryVitals, .yourCards,
+        .hero, .workouts, .heartRate, .keyMetrics, .week, .liveSession, .synthesis, .recoveryVitals, .yourCards,
         .menstrualCycle, .journal, .addedCards,
     ]
+    /// Hidden until the person asks for them: each repeats what the sections above already show.
+    static let defaultHidden: [TodaySection] = [.liveSession, .synthesis, .recoveryVitals, .yourCards]
 }
 
 /// Display-only persistence for the Today section order and visibility. The order registry always contains
@@ -72,6 +76,8 @@ enum TodayLayoutPrefs {
     static let orderKey = "today.sectionOrder"
     /// UserDefaults key — a comma-joined list of explicitly hidden `TodaySection` rawValues.
     static let hiddenKey = "today.hiddenSections"
+    /// What `hiddenKey` reads as until it is first saved. An empty saved value means nothing is hidden.
+    static let defaultHiddenRaw = encodeHidden(TodaySection.defaultHidden)
 
     /// Encode an ordered section list into the stored comma-joined string.
     static func encode(_ sections: [TodaySection]) -> String {

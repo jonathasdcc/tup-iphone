@@ -57,6 +57,37 @@ public enum StressTrace {
     /// both, so the copy cannot drift silently.
     public static let highBandFloor: Double = 2.0
 
+    /// Each point covers this long, so two scored points further apart have time without a score between.
+    public static let coverSeconds: Int64 = 3_600
+
+    /// One point of the drawn curve; `estimated` when it only fills a silence.
+    public struct Drawn: Equatable, Sendable {
+        public let ts: Int64
+        public let level: Double
+        public let estimated: Bool
+    }
+
+    /// The scored points with the silences between them filled every `step` seconds. Only for drawing: an
+    /// estimate never enters `stats` or the day's score. Nothing is guessed before the first point or after the last.
+    public static func bridged(_ series: [StressPoint], step: Int64 = 1_800) -> [Drawn] {
+        var out: [Drawn] = []
+        var last: Drawn?
+        for p in series {
+            guard let level = p.level else { continue }
+            if let before = last, p.ts - before.ts > coverSeconds {
+                var ts = before.ts + step
+                while ts < p.ts {
+                    out.append(Drawn(ts: ts, level: before.level + (level - before.level) * Double(ts - before.ts) / Double(p.ts - before.ts), estimated: true))
+                    ts += step
+                }
+            }
+            let now = Drawn(ts: p.ts, level: level, estimated: false)
+            out.append(now)
+            last = now
+        }
+        return out
+    }
+
     /// A point in the curve's box, origin top-left.
     public struct Pt: Equatable, Sendable {
         public let x: CGFloat

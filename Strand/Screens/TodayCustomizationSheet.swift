@@ -89,7 +89,7 @@ struct TodayCustomizationSheet: View {
         )
         let metrics = EditableLayoutDraft(
             visible: KeyMetricPrefs.decodeEnabled(keyMetricsRaw.wrappedValue),
-            allItems: KeyMetric.defaultOrder
+            allItems: KeyMetric.defaultOrder + KeyMetric.allCases.filter { !KeyMetric.defaultOrder.contains($0) }
         )
         let cards = EditableLayoutDraft(
             visible: DashboardCardPrefs.decodeEnabled(dashboardCardsRaw.wrappedValue),
@@ -197,13 +197,13 @@ struct TodayCustomizationSheet: View {
         switch currentDestination {
         case .today:
             sectionDraft = EditableLayoutDraft(
-                visible: TodaySection.defaultOrder,
+                visible: TodaySection.defaultOrder.filter { !TodaySection.defaultHidden.contains($0) },
                 allItems: TodaySection.defaultOrder
             )
         case .keyMetrics:
             keyMetricDraft = EditableLayoutDraft(
                 visible: KeyMetric.defaultOrder,
-                allItems: KeyMetric.defaultOrder
+                allItems: KeyMetric.defaultOrder + KeyMetric.allCases.filter { !KeyMetric.defaultOrder.contains($0) }
             )
             detailed = false
             windowDays = 14

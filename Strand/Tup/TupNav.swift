@@ -1,0 +1,165 @@
+import StrandAnalytics
+import StrandDesign
+import SwiftUI
+import WhoopStore
+
+// Moving around: the bottom bar, opening a page from a card, and the pages Today shares its loaded day with.
+
+/// Opens a page on the current tab, or another tab. Cards take it from the environment.
+struct TupOpen {
+    var go: (TabRoute) -> Void = { _ in }
+    var tab: (TupTab) -> Void = { _ in }
+    func callAsFunction(_ route: TabRoute) { go(route) }
+    /// A metric by the name Android's pages give it.
+    func metric(_ key: String) {
+        switch key {
+        case "rest": go(.metric(HeroRingMetric.rest))
+        case "resp": go(.metric("resp_rate"))
+        case "skin": go(.metric("skin_temp"))
+        case "active_kcal": go(.metric("energy_kcal"))
+        default: go(.metric(key))
+        }
+    }
+}
+
+private struct TupOpenKey: EnvironmentKey { static let defaultValue = TupOpen() }
+extension EnvironmentValues {
+    var tupOpen: TupOpen {
+        get { self[TupOpenKey.self] }
+        set { self[TupOpenKey.self] = newValue }
+    }
+}
+
+/// The five destinations of the bottom bar. The raw values index the shell's navigation paths.
+enum TupTab: Int, CaseIterable {
+    case today = 0, trends = 1, sleep = 2, live = 3, settings = 4
+    static let bar: [TupTab] = [.today, .sleep, .trends, .live, .settings]
+    var icon: String {
+        switch self {
+        case .today: return "HomeOutline"
+        case .sleep: return "BedtimeOutline"
+        case .trends: return "TrendingUp"
+        case .live: return "FavoriteBorder"
+        case .settings: return "SettingsOutline"
+        }
+    }
+    var label: String {
+        switch self {
+        case .today: return T("nav_today")
+        case .sleep: return T("nav_sleep")
+        case .trends: return T("nav_trends")
+        case .live: return T("nav_live")
+        case .settings: return T("tuup_settings")
+        }
+    }
+}
+
+/// Flat bar with a line on top; the open tab is lit and marked.
+struct TupBar: View {
+    let selection: Int
+    let onSelect: (TupTab) -> Void
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(TupTab.bar, id: \.self) { tab in
+                let on = tab.rawValue == selection
+                Button { onSelect(tab) } label: {
+                    VStack(spacing: 0) {
+                        UnevenRoundedRectangle(bottomLeadingRadius: 3, bottomTrailingRadius: 3).fill(Palette.accent)
+                            .frame(width: 24, height: 3).scaleEffect(x: on ? 1 : 0.001).padding(.bottom, 8)
+                        TIcon(tab.icon, 21, on ? Palette.textPrimary : Palette.textSecondary)
+                        Text(tab.label).nt(NT(size: 11, weight: on ? .semibold : .medium), on ? Palette.textPrimary : Palette.textSecondary).lineLimit(1)
+                            .padding(.top, 4).padding(.bottom, 8)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+            }
+        }
+        .padding(.top, 1).padding(.horizontal, 4)
+        .animation(poseStill ? nil : .timingCurve(0.22, 1, 0.36, 1, duration: 0.26), value: selection)
+        .background(alignment: .top) { Rectangle().fill(Palette.hairline).frame(height: 1) }
+        .background(Palette.surfaceRaised.ignoresSafeArea(edges: .bottom))
+    }
+}
+
+/// The day Today has on screen, for the two score pages it opens.
+@MainActor final class TodayPages: ObservableObject {
+    static let shared = TodayPages()
+    struct Recovery {
+        var day = Date()
+        var score: Double?
+        var empty = ""
+        var row: DailyMetric?
+        /// The row the number came from, which today may still be an earlier night.
+        var scored: DailyMetric?
+        var learning: Int?
+    }
+    struct Effort {
+        var day = Date()
+        var effort: Double?
+        var recovery: Double?
+        var heart = TupDayHeart()
+        var dayStart = 0
+        var isToday = true
+    }
+    @Published var recovery = Recovery()
+    @Published var effort = Effort()
+    @Published var restByDay: [String: Double] = [:]
+}
+
+struct RecoveryHost: View {
+    @EnvironmentObject private var repo: Repository
+    @ObservedObject private var pages = TodayPages.shared
+    @Environment(\.tupOpen) private var open
+    @State private var guide = false
+    var body: some View {
+        let p = pages.recovery
+        RecoveryPage(day: p.day, score: p.score, empty: p.empty, row: p.row, days: repo.days, restByDay: pages.restByDay,
+                     why: ScoreReasons.recovery(day: p.scored, baselines: repo.chargeBaselines), learning: p.learning,
+                     onOpenMetric: { open.metric($0) }, onInfo: { guide = true }) { EmptyView() }
+            .sheet(isPresented: $guide) { GuideSheet(section: .charge) }
+    }
+}
+
+struct EffortHost: View {
+    @EnvironmentObject private var repo: Repository
+    @ObservedObject private var pages = TodayPages.shared
+    @Environment(\.tupOpen) private var open
+    @AppStorage(UnitPrefs.effortScaleKey) private var scaleRaw = EffortScale.whoop.rawValue
+    @State private var guide = false
+    @State private var workout: OpenWorkout?
+    var body: some View {
+        let p = pages.effort
+        EffortPage(day: p.day, effort: p.effort, recovery: p.recovery, scale: UnitPrefs.resolveEffortScale(scaleRaw), heart: p.heart,
+                   dayStart: p.dayStart, isToday: p.isToday, days: repo.days, onOpenWorkout: { workout = OpenWorkout(row: $0) },
+                   onOpenHeart: { open(.fullDayChart) }, onOpenMetric: { open.metric($0) }, onInfo: { guide = true })
+            .sheet(isPresented: $guide) { GuideSheet(section: .effort) }
+            .workoutSheet($workout)
+    }
+}
+
+private struct GuideSheet: View {
+    let section: ScoreSection
+    @Environment(\.dismiss) private var dismiss
+    var body: some View { NavigationStack { ScoringGuideView(initialSection: section, onClose: { dismiss() }) } }
+}
+
+/// A workout tapped in a list, for its sheet.
+struct OpenWorkout: Identifiable {
+    let row: WorkoutRow
+    var id: String { "\(row.startTs)-\(row.endTs)-\(row.sport)" }
+}
+
+private struct WorkoutSheet: ViewModifier {
+    @Binding var item: OpenWorkout?
+    @EnvironmentObject private var repo: Repository
+    func body(content: Content) -> some View {
+        content.sheet(item: $item) { it in
+            NavigationStack { WorkoutDetailView(row: it.row).environmentObject(repo) }.noopSheetPresentation(largeFirst: true)
+        }
+    }
+}
+
+extension View {
+    func workoutSheet(_ item: Binding<OpenWorkout?>) -> some View { modifier(WorkoutSheet(item: item)) }
+}

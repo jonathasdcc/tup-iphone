@@ -734,10 +734,11 @@ enum StressBand {
     case low, medium, high
 
     init(score: Double) {
-        switch score {
-        case ..<1.0: self = .low
-        case ..<2.0: self = .medium
-        default:     self = .high
+        // By the figure on screen, one decimal.
+        switch Int((score * 10).rounded()) {
+        case ..<10: self = .low
+        case ..<20: self = .medium
+        default:    self = .high
         }
     }
 
@@ -758,30 +759,21 @@ enum StressBand {
     }
 }
 
-// MARK: - Stress ramp (the WHOOP Stress sweep: blue → green → amber)
+// MARK: - Stress ramp
 //
-// The Stress screen's one ramp. WHOOP has NO gold: calm reads as the link blue, a
-// balanced day as positive green, and a high-stress day as warning amber. The
-// semicircle gauge fill, the day autonomic-load line, the Calm/Moderate/High totals bar
-// and the trend all sample this SAME ramp, so the colour language is identical across
-// the screen. Never the gold or red→green recovery ramp.
+// Calm is green, balanced is amber and high is the colour of Effort, on every surface that shows stress.
 
 enum StressRamp {
-    /// Band anchors, lifted from the shared palette (no hard-coded hex). These are the
-    /// blue / green / amber the totals legend and band dots use, kept in lock-step with
-    /// the gauge gradient below.
-    static let calm    = StrandPalette.accent         // #60A0E0 — calm WHOOP blue
-    static let steady  = StrandPalette.statusPositive // #03E095 — balanced WHOOP green
-    static let tense   = StrandPalette.statusWarning  // #F0A020 — high WHOOP amber
+    static let calm    = StrandPalette.statusPositive
+    static let steady  = StrandPalette.statusWarning
+    static let tense   = StrandPalette.effortColor
 
-    /// The 3-stop gauge ramp, evenly spaced (blue → green → amber).
     static let stops: [Gradient.Stop] = [
         .init(color: calm,   location: 0.00),
         .init(color: steady, location: 0.50),
         .init(color: tense,  location: 1.00),
     ]
 
-    /// The blue→green→amber gauge gradient, built from the WHOOP band anchors above.
     static let gradient = Gradient(stops: stops)
 
     /// Sample the ramp at a 0–3 stress score.

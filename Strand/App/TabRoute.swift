@@ -35,6 +35,9 @@ enum TabRoute: Hashable {
     case health
     case hydration
     case coupled
+    /// The pages behind the Recovery and Effort arcs, for the day Today has on screen.
+    case recovery
+    case effort
 }
 
 extension View {
@@ -71,6 +74,8 @@ extension View {
             case .health: HealthView()
             case .hydration: HydrationView()
             case .coupled: CoupledView()
+            case .recovery: RecoveryHost()
+            case .effort: EffortHost()
             }
         }
     }

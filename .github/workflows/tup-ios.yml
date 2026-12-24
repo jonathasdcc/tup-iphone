@@ -97,7 +97,7 @@ jobs:
       - name: Build for the simulator
         run: |
           set -o pipefail
-          for CONF in Release Debug; do
+          for CONF in ${{ inputs.ipa && 'Release Debug' || 'Debug' }}; do
             xcodebuild -scheme NOOPiOS -configuration $CONF -destination 'generic/platform=iOS Simulator' \
               -derivedDataPath build/dd ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
               CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1 \
@@ -117,19 +117,32 @@ jobs:
           mkdir -p shots
           alive() { xcrun simctl spawn "$UDID" launchctl list | grep -q "$ID" && echo "OK $1" || echo "CRASHED $1"; }
           P=build/dd/Build/Products
-          xcrun simctl install "$UDID" "$P/Release-iphonesimulator/Tup.app"
-          xcrun simctl launch "$UDID" $ID "${LANG_ARGS[@]}"
-          sleep 15; xcrun simctl io "$UDID" screenshot shots/00-first-open.png; alive first-open | tee -a shots/result.txt
-          xcrun simctl launch --terminate-running-process "$UDID" $ID "${LANG_ARGS[@]}" -noop.onboarded YES
-          sleep 40; xcrun simctl io "$UDID" screenshot shots/01-release-reopen.png; alive release-reopen | tee -a shots/result.txt
-          xcrun simctl uninstall "$UDID" $ID
+          if [ -d "$P/Release-iphonesimulator/Tup.app" ]; then
+            xcrun simctl install "$UDID" "$P/Release-iphonesimulator/Tup.app"
+            xcrun simctl launch "$UDID" $ID "${LANG_ARGS[@]}"
+            sleep 15; xcrun simctl io "$UDID" screenshot shots/00-first-open.png; alive first-open | tee -a shots/result.txt
+            xcrun simctl launch --terminate-running-process "$UDID" $ID "${LANG_ARGS[@]}" -noop.onboarded YES
+            sleep 40; xcrun simctl io "$UDID" screenshot shots/01-release-reopen.png; alive release-reopen | tee -a shots/result.txt
+            xcrun simctl uninstall "$UDID" $ID
+          fi
           xcrun simctl install "$UDID" "$P/Debug-iphonesimulator/Tup.app"
           xcrun simctl launch "$UDID" $ID "${LANG_ARGS[@]}" --demo-seed
-          sleep 60; xcrun simctl io "$UDID" screenshot shots/02-home.png; alive home | tee -a shots/result.txt
-          for S in liquidtoday sleep trends health stress workouts live insights settings chargebreakdown devices; do
-            xcrun simctl launch --terminate-running-process "$UDID" $ID "${LANG_ARGS[@]}" --demo-seed --demo-screen $S
-            sleep 9; xcrun simctl io "$UDID" screenshot shots/$S.png; alive $S | tee -a shots/result.txt
-          done
+          sleep 45
+          # name, seconds to wait, arguments
+          shot() {
+            local N=$1 W=$2; shift 2
+            xcrun simctl launch --terminate-running-process "$UDID" $ID "${LANG_ARGS[@]}" --demo-seed "$@" > /dev/null
+            sleep "$W"; xcrun simctl io "$UDID" screenshot "shots/$N.png"; alive "$N" | tee -a shots/result.txt
+          }
+          shot home 14
+          shot home2 16 --demo-scroll 620
+          shot home3 16 --demo-scroll 1240
+          shot recovery 18 --demo-push recovery
+          shot effort 18 --demo-push effort
+          shot effort2 20 --demo-push effort --demo-scroll 620
+          for T in sleep trends live settings; do shot $T 14 --demo-tab $T; shot ${T}2 16 --demo-tab $T --demo-scroll 620; done
+          for P in health stress; do shot $P 18 --demo-push $P; shot ${P}2 20 --demo-push $P --demo-scroll 620; done
+          for S in workouts insights devices; do shot $S 9 --demo-screen $S; done
       - name: Upload
         if: always()
         env:

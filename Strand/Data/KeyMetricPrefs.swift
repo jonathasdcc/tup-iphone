@@ -27,9 +27,7 @@ enum KeyMetric: String, CaseIterable, Identifiable {
     case weight
     case calories
     /// Added 2026-08-24 (queue 11c follow-up): Skin Temp was already a "Your Cards" (`DashboardCard`)
-    /// option, but was never offered as a Key Metrics tile — not a bug, just never added. New case, NOT
-    /// added to `defaultOrder` below, so an existing user's saved layout (and a fresh install's default)
-    /// is byte-identical to before; only opts in via the layout editor.
+    /// option, but was never offered as a Key Metrics tile.
     case skinTemp
 
     var id: String { rawValue }
@@ -55,8 +53,7 @@ enum KeyMetric: String, CaseIterable, Identifiable {
 
     /// The original, hard-coded grid order — the default when the user hasn't customised the layout.
     static let defaultOrder: [KeyMetric] = [
-        .charge, .effort, .rest, .hrv, .restingHr,
-        .bloodOxygen, .respiratory, .steps, .weight, .calories,
+        .hrv, .restingHr, .respiratory, .bloodOxygen, .skinTemp, .steps, .calories,
     ]
 }
 

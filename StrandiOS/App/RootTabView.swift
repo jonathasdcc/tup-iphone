@@ -6,14 +6,6 @@ import StrandDesign
 /// natural analogue is a `TabView` with the most-used screens as tabs and everything else under a
 /// "More" list. Every screen is the same `StrandDesign`-built view the macOS app uses.
 struct RootTabView: View {
-    /// #1841: shared with Android by NAME and meaning, not by storage — the two platforms keep their own
-    /// stores, exactly as the Clock format setting does.
-    ///
-    /// Default FALSE here while Android defaults true, and the divergence is deliberate. Apple's forums
-    /// report `.tabBarMinimizeBehavior(.onScrollDown)` failing to trigger in tabs built on
-    /// `NavigationStack(path:)` — which is every primary tab in this file, bound deliberately so a tab
-    /// root can pop and re-scroll. So this may well be inert on our structure, and defaulting ON would
-    /// advertise a behaviour that never happens. Off until someone confirms it on an iOS 26 device.
     /// The Coach master switch, under the same `noop.` key Android writes. Default ON, so every install
     /// that shipped with the tab is unchanged.
     ///
@@ -21,7 +13,6 @@ struct RootTabView: View {
     /// daily brief is cancelled, because the brief calls a provider from the BACKGROUND with no UI
     /// attached and would otherwise keep posting AI notifications for a feature the wearer switched off.
     @AppStorage("noop.coachEnabled") private var coachEnabled = true
-    @AppStorage("noop.bottomBarAutoHide") private var bottomBarAutoHide = false
 
     /// The live gym session, owned at the app root — see `LiftSessionController`.
     @EnvironmentObject private var liftSession: LiftSessionController
@@ -46,6 +37,8 @@ struct RootTabView: View {
     /// Selected tab — bound so tab switches can crossfade (README §Motion: ~240ms opacity swap
     /// between tab roots, calm easing). Defaults to Today.
     @State private var selectedTab: Int = 0
+    /// The bar steps aside while the keyboard is up.
+    @State private var typing = false
     /// One `NavigationPath` per tab, indexed by tab tag. Re-tapping the already-active tab pops
     /// that tab's stack to its root (#135) by clearing its path — an animated pop that leaves the
     /// root view alive, so an at-root re-tap keeps scroll position and never re-runs `.task`
@@ -74,20 +67,29 @@ struct RootTabView: View {
         if liquidTodayEnabled { LiquidTodayView() } else { TodayView() }
     }
 
-    /// Native tab selection binding. SwiftUI sends taps on the already-selected item through the
-    /// setter, which lets the system tab bar retain the app's refresh / pop-to-root / scroll-to-top
-    /// convention without placing a custom hit-testing layer over the platform bar.
-    private var nativeTabSelection: Binding<Int> {
-        Binding(
-            get: { selectedTab },
-            set: { tag in
-                if tag == selectedTab {
-                    reselectTab(tag)
-                } else {
-                    selectedTab = tag
-                }
-            }
-        )
+    #if DEBUG
+    /// `--demo-tab sleep` opens a tab, `--demo-push recovery` a page on it and `--demo-scroll 600` goes down it, for screenshots.
+    private func showDemoPage() async {
+        func value(_ name: String) -> String? {
+            let args = CommandLine.arguments
+            return args.firstIndex(of: name).flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil }
+        }
+        if let name = value("--demo-tab"), let tab = TupTab.allCases.first(where: { "\($0)" == name }) { selectedTab = tab.rawValue }
+        let pages: [String: TabRoute] = ["recovery": .recovery, "effort": .effort, "health": .health, "stress": .stress]
+        try? await Task.sleep(for: .seconds(6))
+        if let page = value("--demo-push").flatMap({ pages[$0] }) { tabPaths[selectedTab].append(page) }
+        guard let y = value("--demo-scroll").flatMap(Double.init) else { return }
+        try? await Task.sleep(for: .seconds(4))
+        func scrolls(_ v: UIView) -> [UIScrollView] { ((v as? UIScrollView).map { [$0] } ?? []) + v.subviews.flatMap(scrolls) }
+        let window = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+        let shown = window.map(scrolls)?.filter { $0.window != nil && !$0.isHidden && $0.contentSize.height > $0.bounds.height && $0.bounds.width > 300 }
+        for v in shown ?? [] { v.setContentOffset(CGPoint(x: 0, y: min(y, v.contentSize.height - v.bounds.height)), animated: false) }
+    }
+    #endif
+
+    /// Opens pages from the cards of tab `tag`, on that tab.
+    private func open(on tag: Int) -> TupOpen {
+        TupOpen(go: { tabPaths[tag].append($0) }, tab: { selectedTab = $0.rawValue })
     }
 
     private func reselectTab(_ tag: Int) {
@@ -99,82 +101,32 @@ struct RootTabView: View {
         }
     }
 
-    /// The anywhere-swipe tab-switch drag (2026-07-02). Held as a property so the attachment site can
-    /// enable or disable it through a `GestureMask` instead of attaching it conditionally: a conditional
-    /// attachment changes view identity, and this condition toggles on every push and pop, which would
-    /// rebuild the tab roots underneath it. The same class of rebuild is what #197 caused with an
-    /// `.id()` reset and #198 had to undo — it lost scroll position and re-ran `.task`.
-    ///
-    /// Only a decisive horizontal flick switches tabs, and Today is carved out because it uses
-    /// horizontal swipe to change DAYS. Both thresholds are unchanged from the original gesture.
-    private var tabSwipeGesture: some Gesture {
-        DragGesture(minimumDistance: 24)
-            .onEnded { v in
-                // Today (tab 0) uses horizontal swipe to change DAYS, so tab-swipe is off there.
-                guard selectedTab != 0 else { return }
-                let dx = v.translation.width, dy = v.translation.height
-                guard abs(dx) > 60, abs(dx) > abs(dy) * 1.6 else { return }
-                let next = min(4, max(0, selectedTab + (dx < 0 ? 1 : -1)))
-                if next != selectedTab {
-                    withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) { selectedTab = next }
+    var body: some View {
+        VStack(spacing: 0) {
+            TabView(selection: $selectedTab) {
+                tab(todayTabRoot, .today)
+                tab(TrendsView(), .trends)
+                tab(SleepView(), .sleep)
+                tab(LiveView(), .live)
+                moreTab.tag(TupTab.settings.rawValue).toolbar(.hidden, for: .tabBar)
+            }
+            // The running gym session, reachable from any tab: a workout outlives whichever screen the person
+            // wandered to, and swiping its sheet away minimises the session rather than ending it.
+            if liftSession.isActive {
+                LiftSessionBar().padding(.horizontal, 14).padding(.vertical, 8).transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+            if !typing {
+                TupBar(selection: selectedTab) { tab in
+                    if tab.rawValue == selectedTab { reselectTab(selectedTab) } else { selectedTab = tab.rawValue }
                 }
             }
-    }
-
-    var body: some View {
-        // The platform tab bar is intentionally left fully native. iOS 26 supplies Liquid Glass and
-        // its dynamic interaction with scrolling content automatically; older supported releases use
-        // the corresponding system material and safe-area behaviour from the same TabView.
-        TabView(selection: nativeTabSelection) {
-            tab(todayTabRoot, "Today", "square.grid.2x2", path: $tabPaths[0], scrollSignal: scrollTop[0]).tag(0)
-            tab(TrendsView(), "Trends", "chart.line.uptrend.xyaxis", path: $tabPaths[1], scrollSignal: scrollTop[1]).tag(1)
-            tab(SleepView(), "Sleep", "bed.double", path: $tabPaths[2], scrollSignal: scrollTop[2]).tag(2)
-            // K3: Coach promoted to a top-level tab (was behind the More list). The sparkles icon
-            // matches the More-tab row and the macOS sidebar entry.
-            // Conditional on the master switch. The tags stay LITERAL rather than being renumbered when
-            // Coach is absent: `tabPaths` and `scrollTop` are indexed by tag, and More stays tag 4 in both
-            // shapes, so a wearer's More tab keeps its identity, its navigation path and its scroll
-            // position across a flip instead of inheriting Coach's.
-            if coachEnabled {
-                tab(CoachView(), "Coach", "sparkles", path: $tabPaths[3], scrollSignal: scrollTop[3]).tag(3)
-            }
-            moreTab(path: $tabPaths[4], scrollSignal: scrollTop[4]).tag(4)
         }
         .tint(StrandPalette.accent)
-        // Switching Coach off while STANDING on it leaves `selectedTab` pointing at a tag no tab claims
-        // any more, which renders as an empty tab rather than as an error. Send that wearer to Today, and
-        // only in that case, so a flip made from anywhere else does not move them.
-        .onChangeCompat(of: coachEnabled) { enabled in
-            if !enabled && selectedTab == 3 { selectedTab = 0 }
-        }
-        // #1841: the same "Hide bar when scrolling" preference Android drives its own bar with. Here the
-        // system owns the behaviour — iOS 26's tab bar MINIMISES to a pill on scroll down rather than
-        // sliding away entirely, so this is the platform's read of the same intent, not a copy of ours.
-        .noopTabBarAutoHide(bottomBarAutoHide)
-            // Tab crossfade — README §Motion: ~240ms opacity swap between tab roots, global calm
-            // easing cubic-bezier(0.22,1,0.36,1).
-            .animation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24), value: selectedTab)
-            // Swipe left/right anywhere to move between tabs (2026-07-02), but ONLY while the current
-            // tab is at its root. Attaching this ancestor drag gesture unconditionally defeated the
-            // edge-restriction of a pushed NavigationStack screen's native interactive-pop gesture —
-            // any More-tab subscreen (Settings, Devices, …) became draggable/rubber-banding from
-            // anywhere, not just the left edge (#519). Disabling the recognizer once a push is active,
-            // rather than just gating the onEnded action, is what stops the interference: the action
-            // never runs early enough, because the recognizer competes during recognition.
-            //
-            // The mask does that WITHOUT changing view identity. #519 attached the gesture through a
-            // conditional ViewModifier, which put the two states in separate _ConditionalContent
-            // branches — and since this condition toggles on every push and pop, each navigation
-            // rebuilt the whole TabView subtree and could reset @State inside the tab roots (scroll
-            // offsets, chart ranges, expanded sections). `including:` keeps one view type in both
-            // states, so nothing is torn down.
-            //
-            // The mask MUST be `.subviews`, not `.none`. `.subviews` means "enable the subview
-            // hierarchy's gestures, disable the added one" — exactly this requirement. `.none` disables
-            // the subview hierarchy TOO, which on a pushed screen would take out scrolling, taps and the
-            // interactive-pop itself: far worse than the bug being fixed.
-            .simultaneousGesture(tabSwipeGesture,
-                                 including: tabPaths[selectedTab].isEmpty ? .all : .subviews)
+        #if DEBUG
+        .task { await showDemoPage() }
+        #endif
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in typing = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in typing = false }
         .task {
             await repo.refresh()
             // Backup & Sync: on-launch catch-up (see RootView). Detached + utility priority so a
@@ -211,19 +163,15 @@ struct RootTabView: View {
                 routedPillar = dest
                 router.requestedDestination = nil
             case .coach:
-                // K3: Coach is now a top-level tab (tag 3) — switch to it directly instead of
-                // presenting it as a pillar sheet.
-                //
                 // Guarded on the master switch, because this route is reachable with Coach OFF. A brief
                 // notification already sitting in Notification Centre still calls `openCoach()` when it is
-                // tapped (StrandApp wires `onCoachBriefTapped` to it), and with no tab claiming tag 3 the
-                // wearer would land on a BLANK tab. Dropping the request leaves them where they were, which
-                // is the honest answer for a feature that is switched off.
+                // tapped (StrandApp wires `onCoachBriefTapped` to it). Dropping the request leaves them where
+                // they were, which is the honest answer for a feature that is switched off.
                 guard coachEnabled else {
                     router.requestedDestination = nil
                     break
                 }
-                withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) { selectedTab = 3 }
+                routedPillar = .coach
                 router.requestedDestination = nil
             case .trends:
                 // Trends is a primary tab on iPhone (not a pillar sheet) — switch to it.
@@ -266,19 +214,6 @@ struct RootTabView: View {
         }
         .onChange(of: homeScreenQuickActionsEnabled) { _, _ in
             presentPendingHomeScreenQuickActionIfPossible()
-        }
-        // The running gym session, reachable from ANY tab. It sits above the tab bar rather than
-        // inside the Lift Log screen, because a workout outlives whichever screen you wandered to —
-        // and because swiping the sheet away must minimise the session, not end it.
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if liftSession.isActive {
-                LiftSessionBar()
-                    .padding(.horizontal, 14)
-                    // Clear the floating tab bar with the same constant every screen uses, or the
-                    // session bar sits on top of the tab labels.
-                    .padding(.bottom, NoopMetrics.tabBarClearance)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
         }
         .animation(.easeInOut(duration: 0.25), value: liftSession.isActive)
         // A session left running by a previous launch is back before this view exists
@@ -334,10 +269,6 @@ struct RootTabView: View {
                 // .journal opens through the quick-action Journal sheet (handled above); this keeps the
                 // switch exhaustive and falls back to the journal's Insights host if it ever reaches here.
                 case .journal: InsightsView()
-                // .coach switches to the Coach tab (handled above — the morning-brief tap-through and the
-                // #1862 launcher both arrive that way, the launcher's question riding on
-                // `AICoachEngine.pendingPrompt`); this keeps the switch exhaustive and falls back to Coach if
-                // it ever reaches the host.
                 case .coach: CoachView()
                 case .alarms: SmartAlarmView()
                 }
@@ -431,26 +362,18 @@ struct RootTabView: View {
         }
     }
 
-    private func tab<V: View>(_ view: V, _ title: LocalizedStringKey, _ icon: String,
-                              path: Binding<NavigationPath>, scrollSignal: Int) -> some View {
-        // Each primary tab gets its OWN NavigationStack so the in-content NavigationLinks (e.g. the Today
-        // dashboard card rows) both navigate AND render opaque. An ORPHANED NavigationLink (no
-        // NavigationStack ancestor) renders its whole label in a disabled/translucent state — that was
-        // washing the Today cards over the hero scene and dimming their text to grey (2026-06-23).
-        // The root view hides the system nav bar (each screen draws its own in-content header); pushed
-        // detail screens get their own nav bar + back button. The stack is bound to the tab's path so a
-        // re-tap of the active tab can pop it to the root (#135/#198); the roots' first-hop links push
-        // TabRoute values, registered here ONCE per stack (a double registration double-pushes, #38).
-        NavigationStack(path: path) {
+    private func tab<V: View>(_ view: V, _ tab: TupTab) -> some View {
+        let tag = tab.rawValue
+        return NavigationStack(path: $tabPaths[tag]) {
             view
                 .background(StrandPalette.surfaceBase.ignoresSafeArea())
                 .toolbar(.hidden, for: .navigationBar)
                 .tabRouteDestinations()
         }
-        // Drive this tab's root scroll-to-top on an at-root re-tap (#198 follow-up); read by ScreenScaffold
-        // / LiquidTodayView inside. Only THIS tab's token changes on its reselect, so the others don't scroll.
-        .environment(\.scrollToTopSignal, scrollSignal)
-        .tabItem { Label(title, systemImage: icon) }
+        .environment(\.scrollToTopSignal, scrollTop[tag])
+        .environment(\.tupOpen, open(on: tag))
+        .toolbar(.hidden, for: .tabBar)
+        .tag(tag)
     }
 
     // The "More" tab is the app's catch-all index. It was a plain SwiftUI `List` with system large-title
@@ -458,12 +381,14 @@ struct RootTabView: View {
     // + SectionHeader's UPPERCASE overline + the 28pt section rhythm). Rebuilt on the shared page chrome:
     // ScreenScaffold for the title1 "More" + subtitle, a `SectionHeader` overline per group, and the group's
     // rows in a single grouped NoopCard with hairline dividers — the same row idiom Settings/Health use.
-    private func moreTab(path: Binding<NavigationPath>, scrollSignal: Int) -> some View {
-        NavigationStack(path: path) {
-            ScreenScaffold(title: "More", subtitle: "Everything else, one tap away",
+    private var moreTab: some View {
+        NavigationStack(path: $tabPaths[TupTab.settings.rawValue]) {
+            ScreenScaffold(title: "Settings",
                            onRefresh: { await repo.refresh() },
                            topBackground: liquidScaffoldSky()) {
+                NoopCard(padding: 0) { MoreRow("Settings", "gearshape.fill", .settings) }
                 moreSection("Insights") {
+                    if coachEnabled { MoreRow("Coach", "sparkles", .coach) }
                     MoreRow("What Moves You", "wand.and.sparkles", .insightsHub)
                     MoreRow("Intelligence", "brain.head.profile", .intelligence)
                     // K3: Coach promoted to a top-level tab — no longer listed under More.
@@ -472,7 +397,6 @@ struct RootTabView: View {
                     MoreRow("Compare", "rectangle.split.2x1.fill", .compare)
                 }
                 moreSection("Body") {
-                    MoreRow("Live", "waveform.path.ecg", .live)
                     MoreRow("Workouts", "figure.run", .workouts)
                     MoreRow("Lift Log", "dumbbell.fill", .liftLog)
                     MoreRow("Health", "heart.text.square.fill", .health)
@@ -515,7 +439,6 @@ struct RootTabView: View {
                     // #477 lives here rather than inside Settings: the strap-battery levers are the
                     // ones people reach for when a strap is running down, so they get their own row.
                     MoreRow("Power saving", "battery.25", .powerSaving)
-                    MoreRow("Settings", "gearshape.fill", .settings)
                 }
             }
             // The rows push MoreDestination VALUES so a re-tap of the More tab can pop them off the
@@ -525,6 +448,7 @@ struct RootTabView: View {
             // sky; an opaque surfaceBase nav-bar band sat over it and clipped the top on scroll. A hidden
             // bar background keeps the sky edge-to-edge. On the flat (no-sky) screens this is visually
             // identical at rest — the destination's own surfaceBase background shows through the bar.
+            .tabRouteDestinations()
             .navigationDestination(for: MoreDestination.self) { route in
                 route.destination
                     .background(StrandPalette.surfaceBase.ignoresSafeArea())
@@ -533,8 +457,8 @@ struct RootTabView: View {
             }
         }
         // Scroll the More index to the top on an at-root re-tap (#198 follow-up); read by its ScreenScaffold.
-        .environment(\.scrollToTopSignal, scrollSignal)
-        .tabItem { Label("More", systemImage: "ellipsis") }
+        .environment(\.scrollToTopSignal, scrollTop[TupTab.settings.rawValue])
+        .environment(\.tupOpen, open(on: TupTab.settings.rawValue))
     }
 
     /// One titled, COLLAPSIBLE group in the More index (S2): the app's overline (UPPERCASE) becomes a
@@ -767,25 +691,3 @@ private struct QuickActionSheet: View {
 }
 
 #endif
-
-/// #1841: apply the iOS 26 tab-bar minimise behaviour, doing nothing on older systems.
-///
-/// The availability branch is deliberately the ONLY branch. `RootTabView` already documents what happens
-/// when a condition that flips at runtime wraps this `TabView`: #519 put two states in separate
-/// `_ConditionalContent` branches, and every navigation rebuilt the whole subtree, resetting `@State`
-/// inside the tab roots — scroll offsets, chart ranges, expanded sections.
-///
-/// So the preference must NOT select between branches. It selects the modifier's ARGUMENT, while the
-/// availability check — fixed for the life of the process — is what picks a branch. Toggling the setting
-/// changes a value, never the view's identity.
-extension View {
-    @ViewBuilder
-    func noopTabBarAutoHide(_ enabled: Bool) -> some View {
-        if #available(iOS 26.0, *) {
-            // `.onScrollDown` minimises to a pill on downward scroll; `.never` pins it fully visible.
-            self.tabBarMinimizeBehavior(enabled ? .onScrollDown : .never)
-        } else {
-            self
-        }
-    }
-}

@@ -7,124 +7,88 @@ import AppKit
 
 // MARK: - Strand Typography (§9.2)
 //
-// SF Rounded follows the supplied reference's friendly Apple-native geometry. Tabular digits keep live
-// metrics stable, while named text styles retain Dynamic Type scaling. SF Mono remains reserved for logs.
-//
-// All numeric styles use `.monospacedDigit()` so live values don't reflow.
+// Figtree (SIL OFL), at the sizes of the Android app's NoopType. The four files ship with the app and the
+// widgets under names of their own (TupFigtree-*); where one is missing the system face stands in.
+// SF Mono remains reserved for logs. All numeric styles use tabular digits so live values don't reflow.
 
 public enum StrandFont {
 
     // MARK: Family
 
-    private static func roundedSystem(_ size: CGFloat, weight: Font.Weight) -> Font {
-        .system(size: size, weight: weight, design: .rounded)
+    private static func face(_ weight: Font.Weight) -> String {
+        switch weight {
+        case .medium: return "TupFigtree-Medium"
+        case .semibold: return "TupFigtree-SemiBold"
+        case .bold, .heavy, .black: return "TupFigtree-Bold"
+        default: return "TupFigtree-Regular"
+        }
+    }
+
+    /// The house face at any size, growing with the phone's text size.
+    public static func sans(_ size: CGFloat, _ weight: Font.Weight = .regular, relativeTo style: Font.TextStyle = .body) -> Font {
+        .custom(face(weight), size: size, relativeTo: style)
+    }
+
+    /// The same face at a size that never changes, for numbers inside gauges and tiles.
+    private static func fixed(_ size: CGFloat, weight: Font.Weight) -> Font {
+        .custom(face(weight), fixedSize: size)
     }
 
     // MARK: Scale (§9.2)
 
-    /// Display 64–80 / Bold — the gauge score number. Helvetica Neue 700 with tight
-    /// tracking (≈ -0.04em), tabular digits so a changing value never reflows.
-    public static func display(_ size: CGFloat = 72) -> Font {
-        roundedSystem(size, weight: .bold).monospacedDigit()
-    }
+    /// Display 64–80 / Bold: the gauge score number, tabular so a changing value never reflows.
+    public static func display(_ size: CGFloat = 72) -> Font { fixed(size, weight: .bold).monospacedDigit() }
 
-    /// The tight tracking for big display numbers (≈ -0.04em). Apply alongside
-    /// `display(_:)` at the use site, e.g. `.tracking(StrandFont.displayTracking(72))`.
-    public static func displayTracking(_ size: CGFloat = 72) -> CGFloat {
-        -size * 0.04
-    }
+    /// The tight tracking for big display numbers. Apply alongside `display(_:)` at the use site.
+    public static func displayTracking(_ size: CGFloat = 72) -> CGFloat { -size * 0.02 }
 
-    /// A Helvetica-Neue numeric style at an arbitrary size/weight — the house
-    /// numeral. Tabular so live values align. Use anywhere a score/number is shown.
-    public static func rounded(_ size: CGFloat, weight: Font.Weight = .bold) -> Font {
-        roundedSystem(size, weight: weight).monospacedDigit()
-    }
+    /// A numeric style at an arbitrary size/weight. Tabular so live values align.
+    public static func rounded(_ size: CGFloat, weight: Font.Weight = .bold) -> Font { fixed(size, weight: weight).monospacedDigit() }
 
-    /// Title1 28 / Bold. Scales with Dynamic Type.
-    public static let title1 = Font.system(.title, design: .rounded, weight: .bold)
+    public static let title1 = sans(24, .semibold, relativeTo: .title)
+    public static let title2 = sans(18, .semibold, relativeTo: .title2)
+    public static let headline = sans(15.5, .semibold, relativeTo: .headline)
+    public static let body = sans(15)
+    public static let subhead = sans(14, relativeTo: .subheadline)
+    public static let caption = sans(12, relativeTo: .caption)
+    public static let footnote = sans(12, relativeTo: .footnote)
 
-    /// Title2 22 / Semibold. Scales with Dynamic Type.
-    public static let title2 = Font.system(.title2, design: .rounded, weight: .semibold)
+    /// Small section label. Sentence case, no tracking: it names a group, it does not shout.
+    public static let overline = sans(13, .medium, relativeTo: .caption2)
 
-    /// Headline 17 / Semibold. Scales with Dynamic Type.
-    public static let headline = Font.system(.headline, design: .rounded, weight: .semibold)
+    /// `overline` at a custom point size, to fit a small container without losing text scaling.
+    public static func overlineScaled(_ size: CGFloat) -> Font { sans(size, .medium, relativeTo: .caption2) }
 
-    /// Body 15 / Regular. Scales with Dynamic Type.
-    public static let body = Font.system(.body, design: .rounded, weight: .regular)
-
-    /// Subhead 13. Scales with Dynamic Type.
-    public static let subhead = Font.system(.subheadline, design: .rounded, weight: .regular)
-
-    /// Caption 12. Scales with Dynamic Type.
-    public static let caption = Font.system(.caption, design: .rounded, weight: .regular)
-
-    /// Footnote 11. Scales with Dynamic Type.
-    public static let footnote = Font.system(.footnote, design: .rounded, weight: .regular)
-
-    /// Overline 11 / Bold, +1.4 tracking (apply `.tracking(1.4)` at use site;
-    /// `overlineText(_:)` does it for you). Sparing ALL-CAPS labels. Scales with Dynamic Type.
-    ///
-    /// Also the face for compact status copy in constrained chrome (the Today header's sync capsule),
-    /// used there WITHOUT the tracking — that is sentence case, not an overline, and the letter-spacing
-    /// is what makes an overline read as one.
-    public static let overline = Font.system(.caption2, design: .rounded, weight: .semibold)
-
-    /// `overline` at a custom point size — same Helvetica face, weight and Dynamic-Type scaling
-    /// (relativeTo `.caption2`), just smaller. Passing 11 returns exactly `.overline`. Lets a caller
-    /// shrink an ALL-CAPS label to fit a small container without losing accessibility text-scaling.
-    public static func overlineScaled(_ size: CGFloat) -> Font {
-        #if canImport(UIKit)
-        let base = UIFont.systemFont(ofSize: size, weight: .semibold)
-        let descriptor = base.fontDescriptor.withDesign(.rounded) ?? base.fontDescriptor
-        let rounded = UIFont(descriptor: descriptor, size: size)
-        return Font(UIFontMetrics(forTextStyle: .caption2).scaledFont(for: rounded))
-        #elseif canImport(AppKit)
-        let base = NSFont.systemFont(ofSize: size, weight: .semibold)
-        guard let descriptor = base.fontDescriptor.withDesign(.rounded),
-              let rounded = NSFont(descriptor: descriptor, size: size) else {
-            return Font(base)
-        }
-        return Font(rounded)
-        #else
-        return roundedSystem(size, weight: .semibold)
-        #endif
-    }
-
-    /// Mono 13 (SF Mono) — raw / log views. Tabular by nature.
+    /// Mono 13 (SF Mono): raw / log views. Tabular by nature.
     public static let mono = Font.system(size: 13, weight: .regular, design: .monospaced)
 
     // MARK: Numeric variants (tabular digits)
 
-    /// A numeric style at an arbitrary size/weight, for live values — Helvetica
-    /// Neue, tabular digits. This is the tile/value numeral.
-    public static func number(_ size: CGFloat, weight: Font.Weight = .semibold) -> Font {
-        roundedSystem(size, weight: weight).monospacedDigit()
-    }
+    /// The tile/value numeral at an arbitrary size/weight.
+    public static func number(_ size: CGFloat, weight: Font.Weight = .semibold) -> Font { fixed(size, weight: weight).monospacedDigit() }
 
-    /// Helvetica-Neue body number — for inline live values that should align. Scales with Dynamic
-    /// Type alongside its sibling `body`/`caption` labels so a value and its label stay matched.
-    public static let bodyNumber = Font.system(.body, design: .rounded, weight: .medium).monospacedDigit()
+    /// Body number, for inline live values that should align.
+    public static let bodyNumber = sans(15, .medium).monospacedDigit()
 
-    /// Helvetica-Neue caption number — for small live values (sparklines, chips). Scales with Dynamic Type.
-    public static let captionNumber = Font.system(.caption, design: .rounded, weight: .medium).monospacedDigit()
+    /// Caption number, for small live values (sparklines, chips).
+    public static let captionNumber = sans(12, .medium, relativeTo: .caption).monospacedDigit()
 
     /// Mono at an arbitrary size.
     public static func mono(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
         .system(size: size, weight: weight, design: .monospaced)
     }
 
-    /// The recommended tracking for overline text (wide ALL-CAPS labels, ≈ 0.13em).
-    public static let overlineTracking: CGFloat = 0.45
+    /// Section labels take no extra tracking.
+    public static let overlineTracking: CGFloat = 0
 }
 
 // MARK: - Text helpers
 
 public extension Text {
-    /// Style as an overline label: ALL-CAPS, bold, +1.4 tracking, tertiary text.
+    /// Style as a section label: sentence case, medium, quiet.
     func strandOverline() -> some View {
         self.font(StrandFont.overline)
             .tracking(StrandFont.overlineTracking)
-            .textCase(.uppercase)
             .foregroundStyle(StrandPalette.textSecondary)
     }
 }

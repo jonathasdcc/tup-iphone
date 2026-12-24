@@ -15,6 +15,7 @@ extension TodaySection {
         case .menstrualCycle: return "drop.degreesign"
         case .journal: return "book.closed"
         case .addedCards: return "rectangle.stack.badge.plus"
+        case .week: return "calendar"
         }
     }
 
@@ -30,7 +31,7 @@ extension TodaySection {
         case .yourCards: return StrandPalette.accent
         case .menstrualCycle: return StrandPalette.restColor
         case .journal: return StrandPalette.metricAmber
-        case .addedCards: return StrandPalette.accent
+        case .addedCards, .week: return StrandPalette.accent
         }
     }
 }

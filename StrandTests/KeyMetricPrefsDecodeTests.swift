@@ -54,7 +54,7 @@ final class KeyMetricPrefsDecodeTests: XCTestCase {
     func testSkinTempRawTokenRoundTripsAndIsNotInDefaultOrder() {
         XCTAssertEqual(KeyMetric(rawValue: "skinTemp"), .skinTemp)
         XCTAssertEqual(KeyMetric.skinTemp.rawValue, "skinTemp")
-        XCTAssertFalse(KeyMetric.defaultOrder.contains(.skinTemp))
+        XCTAssertTrue(KeyMetric.defaultOrder.contains(.skinTemp))
         XCTAssertFalse(KeyMetricPrefs.decodeEnabled("").contains(.skinTemp))
     }
 }
