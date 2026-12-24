@@ -393,6 +393,23 @@
         }
       }
     },
+    "ios_f_same": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No change"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não muda"
+          }
+        }
+      }
+    },
     "ios_folder_n": {
       "extractionState": "manual",
       "localizations": {
@@ -746,6 +763,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "mais"
+          }
+        }
+      }
+    },
+    "ios_ps_hrv_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only while the strap is low"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só enquanto a pulseira estiver com pouca bateria"
           }
         }
       }
@@ -1447,6 +1481,108 @@
         }
       }
     },
+    "ios_v020_a": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every screen now looks and works like Tup on Android: Today, Sleep, Trends, Live, Health, Stress and Settings."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas as telas agora têm a cara e o jeito do Tup do Android: Hoje, Sono, Tendências, Ao vivo, Saúde, Estresse e Ajustes."
+          }
+        }
+      }
+    },
+    "ios_v020_b": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Training tab, with exercises, workouts, sets and rest timer."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A aba Treino, com exercícios, treinos, séries e cronômetro de descanso."
+          }
+        }
+      }
+    },
+    "ios_v020_c": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achievements, the morning questions, and a pencil to correct activities and naps."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conquistas, as perguntas da manhã e um lápis para corrigir atividades e sonecas."
+          }
+        }
+      }
+    },
+    "ios_v020_d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steps counted by the strap alone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passos contados só pela pulseira."
+          }
+        }
+      }
+    },
+    "ios_v020_e": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new first run, the animated opening and eleven widgets for the Home Screen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrada nova, abertura animada e onze widgets para a tela de início."
+          }
+        }
+      }
+    },
+    "ios_v020_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The same as on Android"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igual ao Android"
+          }
+        }
+      }
+    },
     "l10n_connection_help_charge_it_and_put_it_on_31b04814": {
       "extractionState": "manual",
       "localizations": {
@@ -1562,6 +1698,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "A pulseira está conectada e o Tup está tentando ler os batimentos. Na 5.0/MG isso ainda é um teste e pode não funcionar."
+          }
+        }
+      }
+    },
+    "l10n_insights_screen_end_a2bb9d34": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parar"
+          }
+        }
+      }
+    },
+    "l10n_insights_screen_mark_done_0911cce7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark done"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiz hoje"
+          }
+        }
+      }
+    },
+    "l10n_insights_screen_skip_3da47453": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não fiz"
+          }
+        }
+      }
+    },
+    "l10n_insights_screen_started_snapshot_startday_testing_snapshot_outcome_1839ef40": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started %1$@ · testing %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde %1$@ · %2$@"
           }
         }
       }
@@ -5578,6 +5782,125 @@
         }
       }
     },
+    "tuup_aj_c_all": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you had, and your bedtime"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que você tomou e sua hora de dormir"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_coffee": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coffee"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Café"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coffee %1$@ mg, tea %2$@ mg"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Café %1$@ mg, chá %2$@ mg"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_late": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Written down. It may disturb tonight's sleep."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anotado. Pode atrapalhar o sono de hoje."
+          }
+        }
+      }
+    },
+    "tuup_aj_c_left": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still in the body"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda no corpo"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_mg_hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In mg, for example 80"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em mg, por exemplo 80"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_mg_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is on the label. An energy drink has about 80 mg."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está no rótulo. Um energético tem uns 80 mg."
+          }
+        }
+      }
+    },
     "tuup_aj_c_note": {
       "extractionState": "manual",
       "localizations": {
@@ -5591,6 +5914,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "É uma estimativa. Não use para evitar nem planejar gravidez."
+          }
+        }
+      }
+    },
+    "tuup_aj_c_now": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I just had"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomei agora"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_ok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Written down."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anotado."
+          }
+        }
+      }
+    },
+    "tuup_aj_c_other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outro"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_other_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much caffeine?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanta cafeína?"
           }
         }
       }
@@ -5629,6 +6020,40 @@
         }
       }
     },
+    "tuup_aj_c_tea": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tea"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chá"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caffeine"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cafeína"
+          }
+        }
+      }
+    },
     "tuup_aj_c_track": {
       "extractionState": "manual",
       "localizations": {
@@ -5659,6 +6084,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lê a temperatura da pele de cada noite, só neste celular"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_until": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimate, until about %1$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimativa, até umas %1$@"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_warn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warn me when it is too late"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisar se for tarde demais"
+          }
+        }
+      }
+    },
+    "tuup_aj_c_warn_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When coffee can disturb your sleep"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando o café pode atrapalhar o sono"
           }
         }
       }
@@ -5710,6 +6186,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ciclo menstrual"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_after": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day after"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dia seguinte"
           }
         }
       }
@@ -5778,6 +6271,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todo dia, na pasta que você escolher"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_before": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day before"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dia anterior"
           }
         }
       }
@@ -5986,6 +6496,40 @@
         }
       }
     },
+    "tuup_aj_d_how": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How are you?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como você está?"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_how_was": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How were you?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como você estava?"
+          }
+        }
+      }
+    },
     "tuup_aj_d_keep": {
       "extractionState": "manual",
       "localizations": {
@@ -6037,6 +6581,159 @@
         }
       }
     },
+    "tuup_aj_d_m1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awful"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Péssimo"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_m2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bad"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mal"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_m3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okay"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_m4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bem"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_m5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Great"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ótimo"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_mood": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your mood and your body"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu humor e seu corpo"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_mood_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What goes along with the good days"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que anda junto com os dias bons"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More questions"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais perguntas"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_more_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnesium, sauna, reading, being ill and others"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnésio, sauna, leitura, doença e outras"
+          }
+        }
+      }
+    },
     "tuup_aj_d_never": {
       "extractionState": "manual",
       "localizations": {
@@ -6050,6 +6747,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nenhuma ainda"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_new": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a question"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criar uma pergunta"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_new_hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Did I stretch?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiz alongamento?"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_new_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You answer yes or no each day."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você responde sim ou não todo dia."
           }
         }
       }
@@ -6305,6 +7053,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tentar"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_when": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday and last night"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontem e esta noite"
+          }
+        }
+      }
+    },
+    "tuup_aj_d_when_past": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The day before and that night"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O dia anterior e aquela noite"
           }
         }
       }
@@ -6819,6 +7601,839 @@
         }
       }
     },
+    "tuup_aj_f_above": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Above your normal"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acima do seu normal"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_ago": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@h ago"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Há %1$@h"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_below": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Below your normal"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abaixo do seu normal"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_down": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "−%1$@ points"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "−%1$@ pontos"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_effort": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's effort"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço de hoje"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_gone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you had is mostly gone by now."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que você tomou já deve ter saído do corpo."
+          }
+        }
+      }
+    },
+    "tuup_aj_f_have": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have %1$@ of 5."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você tem %1$@ de 5."
+          }
+        }
+      }
+    },
+    "tuup_aj_f_how": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How the score is made"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como a nota é feita"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_if": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If I sleep"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E se eu dormir"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_left": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %1$@ mg still in your body"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca de %1$@ mg ainda no corpo"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing noted yet."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada anotado ainda."
+          }
+        }
+      }
+    },
+    "tuup_aj_f_now": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_range": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Between %1$@ and %2$@. The real score comes when you wake up."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre %1$@ e %2$@. O valor certo sai quando você acordar."
+          }
+        }
+      }
+    },
+    "tuup_aj_f_rough": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A rough estimate from what you noted."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimativa aproximada do que você anotou."
+          }
+        }
+      }
+    },
+    "tuup_aj_f_same": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close to your normal"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perto do seu normal"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_sleep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight's sleep"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono desta noite"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_sleep_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ h of the %2$@ h a body needs"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ h das %2$@ h que o corpo pede"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_some": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There may still be caffeine in your body"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda deve ter cafeína no corpo"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_tap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to see the forecast change."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque para ver a previsão mudar."
+          }
+        }
+      }
+    },
+    "tuup_aj_f_up": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%1$@ points"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%1$@ pontos"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_week": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last %1$@ days"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimos %1$@ dias"
+          }
+        }
+      }
+    },
+    "tuup_aj_f_weighs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What moves the forecast"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que pesa na previsão"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_cost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much each workout tires you"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto cada treino te cansa"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_cost_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What each kind costs the next day"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O custo de cada tipo no dia seguinte"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_diary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer the journal"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Responder o Diário"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_diary_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The more answers, the surer it gets"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto mais respostas, mais certo"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_dose": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each drink and each coffee"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada dose e cada café"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_dose_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much one more weighs the next day"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto uma a mais pesa no dia seguinte"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_early": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still learning. %1$@ days."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda aprendendo. %1$@ dias."
+          }
+        }
+      }
+    },
+    "tuup_aj_h_heart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coração"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_hrv": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variability"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variação"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_links": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What goes together"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que anda junto"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_links_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep, effort, heart and recovery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono, esforço, coração e recuperação"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_n1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your average score on days with and without each habit."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua nota média nos dias com e sem cada hábito."
+          }
+        }
+      }
+    },
+    "tuup_aj_h_n2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much of the time in bed you slept, with and without each habit."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto do tempo na cama você dormiu, com e sem cada hábito."
+          }
+        }
+      }
+    },
+    "tuup_aj_h_n3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your resting heart rate, with and without each habit. Lower is better."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu batimento em repouso, com e sem cada hábito. Mais baixo é melhor."
+          }
+        }
+      }
+    },
+    "tuup_aj_h_n4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much your heartbeat varies, with and without each habit. Higher is better."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto seu batimento varia, com e sem cada hábito. Mais alto é melhor."
+          }
+        }
+      }
+    },
+    "tuup_aj_h_need": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days still to go: %1$@ with, %2$@ without"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dias que faltam: %1$@ com, %2$@ sem"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_need_no": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days still to go: %1$@ without"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dias que faltam: %1$@ sem"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_need_yes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days still to go: %1$@ with"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dias que faltam: %1$@ com"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still learning"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda aprendendo"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_none_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A habit shows up here after 5 days with it and 5 without."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um hábito aparece aqui depois de 5 dias com ele e 5 sem."
+          }
+        }
+      }
+    },
+    "tuup_aj_h_sleep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_soon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost there"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta pouco"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_sure": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reliable. %1$@ days compared."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confiável. %1$@ dias comparados."
+          }
+        }
+      }
+    },
+    "tuup_aj_h_test": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run a test"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fazer um teste"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_test_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a habit and follow it for 2 weeks"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha um hábito e siga por 2 semanas"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_with": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com"
+          }
+        }
+      }
+    },
+    "tuup_aj_h_without": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem"
+          }
+        }
+      }
+    },
     "tuup_aj_health": {
       "extractionState": "manual",
       "localizations": {
@@ -6951,6 +8566,431 @@
           "stringUnit": {
             "state": "translated",
             "value": "Responda o Diário por alguns dias"
+          }
+        }
+      }
+    },
+    "tuup_aj_hn_alcohol": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcohol"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álcool"
+          }
+        }
+      }
+    },
+    "tuup_aj_hn_ate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eating late"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comer tarde"
+          }
+        }
+      }
+    },
+    "tuup_aj_hn_bed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing the bed"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dormir acompanhado"
+          }
+        }
+      }
+    },
+    "tuup_aj_hn_coffee": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Late coffee"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Café tarde"
+          }
+        }
+      }
+    },
+    "tuup_aj_hn_ill": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Being ill"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estar doente"
+          }
+        }
+      }
+    },
+    "tuup_aj_hn_magnesium": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnesium"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnésio"
+          }
+        }
+      }
+    },
+    "tuup_aj_hn_read": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading before bed"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler antes de dormir"
+          }
+        }
+      }
+    },
+    "tuup_aj_hn_sauna": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauna"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauna"
+          }
+        }
+      }
+    },
+    "tuup_aj_hn_screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone in bed"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celular na cama"
+          }
+        }
+      }
+    },
+    "tuup_aj_hn_stress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stress"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estresse"
+          }
+        }
+      }
+    },
+    "tuup_aj_k_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ days compared."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dias comparados."
+          }
+        }
+      }
+    },
+    "tuup_aj_k_heart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resting heart and recovery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coração em repouso e recuperação"
+          }
+        }
+      }
+    },
+    "tuup_aj_k_heart_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A lower heart rate usually comes with a better score."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batimento mais baixo costuma vir com nota melhor."
+          }
+        }
+      }
+    },
+    "tuup_aj_k_hrv": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variability and recovery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variação e recuperação"
+          }
+        }
+      }
+    },
+    "tuup_aj_k_hrv_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate variability weighs the most in the score."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A variação do batimento é o que mais pesa na nota."
+          }
+        }
+      }
+    },
+    "tuup_aj_k_lag": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today and tomorrow"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoje e amanhã"
+          }
+        }
+      }
+    },
+    "tuup_aj_k_lag_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much one day's recovery carries into the next."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto a recuperação de um dia passa para o outro."
+          }
+        }
+      }
+    },
+    "tuup_aj_k_little": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A little"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um pouco"
+          }
+        }
+      }
+    },
+    "tuup_aj_k_much": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A lot"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bastante"
+          }
+        }
+      }
+    },
+    "tuup_aj_k_no": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost nothing"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quase nada"
+          }
+        }
+      }
+    },
+    "tuup_aj_k_none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It needs a few more nights with the strap."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precisa de mais algumas noites com a pulseira."
+          }
+        }
+      }
+    },
+    "tuup_aj_k_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The fuller the bar, the more one changes along with the other."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto mais cheia a barra, mais um muda junto com o outro."
+          }
+        }
+      }
+    },
+    "tuup_aj_k_sleep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep and recovery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono e recuperação"
+          }
+        }
+      }
+    },
+    "tuup_aj_k_sleep_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much a good night shows up in the morning."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto uma boa noite aparece na manhã."
+          }
+        }
+      }
+    },
+    "tuup_aj_k_some": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais ou menos"
           }
         }
       }
@@ -8009,6 +10049,74 @@
         }
       }
     },
+    "tuup_aj_m_down": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goes the other way from your mood."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai ao contrário do seu humor."
+          }
+        }
+      }
+    },
+    "tuup_aj_m_rec": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recovery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperação"
+          }
+        }
+      }
+    },
+    "tuup_aj_m_sleep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hours of sleep"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horas de sono"
+          }
+        }
+      }
+    },
+    "tuup_aj_m_up": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goes up together with your mood."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobe junto com o seu humor."
+          }
+        }
+      }
+    },
     "tuup_aj_n_effort": {
       "extractionState": "manual",
       "localizations": {
@@ -8277,6 +10385,193 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não"
+          }
+        }
+      }
+    },
+    "tuup_aj_o_am": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manhã"
+          }
+        }
+      }
+    },
+    "tuup_aj_o_each": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What each extra drink does to the next day's recovery."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que cada dose a mais faz com a recuperação do dia seguinte."
+          }
+        }
+      }
+    },
+    "tuup_aj_o_eve": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noite"
+          }
+        }
+      }
+    },
+    "tuup_aj_o_later": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What having it later in the day does to the next day's recovery."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que tomar mais tarde faz com a recuperação do dia seguinte."
+          }
+        }
+      }
+    },
+    "tuup_aj_o_later_hrv": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What having it later in the day does to your heart rate variability."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que tomar mais tarde faz com a variação do seu batimento."
+          }
+        }
+      }
+    },
+    "tuup_aj_o_none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer in the journal when you drink or have late coffee. After a few days this page fills in."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Responda no Diário quando beber ou tomar café tarde. Depois de alguns dias esta página se enche."
+          }
+        }
+      }
+    },
+    "tuup_aj_o_noon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noon"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meio-dia"
+          }
+        }
+      }
+    },
+    "tuup_aj_o_pm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After 2 pm"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Após 14h"
+          }
+        }
+      }
+    },
+    "tuup_aj_o_tomorrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow would be about"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amanhã ficaria em torno de"
+          }
+        }
+      }
+    },
+    "tuup_aj_o_typical": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For now it is what happens to most people. With more answers it becomes yours."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por enquanto é o que acontece com a maioria das pessoas. Com mais respostas, passa a ser o seu."
+          }
+        }
+      }
+    },
+    "tuup_aj_o_yours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your own days. It is an estimate."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tirado dos seus dias. É uma estimativa."
           }
         }
       }
@@ -8804,6 +11099,159 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ anos, %2$@"
+          }
+        }
+      }
+    },
+    "tuup_aj_ps_from": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starts at"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Começa em"
+          }
+        }
+      }
+    },
+    "tuup_aj_ps_hrv": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest the heart rate variability"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar a variação do batimento"
+          }
+        }
+      }
+    },
+    "tuup_aj_ps_hrv_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only while the phone is saving power"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só enquanto o celular estiver economizando"
+          }
+        }
+      }
+    },
+    "tuup_aj_ps_less": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always fetch less"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar menos sempre"
+          }
+        }
+      }
+    },
+    "tuup_aj_ps_less_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At any charge, not only when it is low"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em qualquer carga, e não só quando estiver baixa"
+          }
+        }
+      }
+    },
+    "tuup_aj_ps_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off, the strap still lasts for days and Tup gets every reading."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligada, a pulseira ainda dura dias e o Tup recebe todas as leituras."
+          }
+        }
+      }
+    },
+    "tuup_aj_ps_on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save the strap's battery"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poupar a bateria da pulseira"
+          }
+        }
+      }
+    },
+    "tuup_aj_ps_on_n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fetches data less often when it is running low"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca dados menos vezes quando ela está acabando"
+          }
+        }
+      }
+    },
+    "tuup_aj_ps_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Power saving"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Economia de energia"
           }
         }
       }
@@ -9386,6 +11834,23 @@
         }
       }
     },
+    "tuup_aj_t_better": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the habit, it is %1$@ better."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com o hábito, fica %1$@ melhor."
+          }
+        }
+      }
+    },
     "tuup_aj_t_coach": {
       "extractionState": "manual",
       "localizations": {
@@ -9454,6 +11919,57 @@
         }
       }
     },
+    "tuup_aj_t_day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %1$@ of %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dia %1$@ de %2$@"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ days"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dias"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminou"
+          }
+        }
+      }
+    },
     "tuup_aj_t_explore": {
       "extractionState": "manual",
       "localizations": {
@@ -9488,6 +12004,57 @@
         }
       }
     },
+    "tuup_aj_t_f1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habit"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hábito"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_f2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the effect on"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver o efeito em"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_f3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For how long"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por quanto tempo"
+          }
+        }
+      }
+    },
     "tuup_aj_t_fused": {
       "extractionState": "manual",
       "localizations": {
@@ -9518,6 +12085,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pulseira, Apple Saúde ou arquivo"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_hrv": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variability"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variação"
           }
         }
       }
@@ -9658,6 +12242,57 @@
         }
       }
     },
+    "tuup_aj_t_more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs more days"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam dias"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_n0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ days"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ dias"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_not": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today is missing"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta marcar hoje"
+          }
+        }
+      }
+    },
     "tuup_aj_t_numbers": {
       "extractionState": "manual",
       "localizations": {
@@ -9705,6 +12340,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "Experimental. Mostra se bate regular. Não é exame."
+          }
+        }
+      }
+    },
+    "tuup_aj_t_s1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still early"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda é cedo"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_s2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First signs"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primeiros sinais"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_s3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reliable"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confiável"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_same": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So far, it makes no difference."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Até agora, não faz diferença."
+          }
+        }
+      }
+    },
+    "tuup_aj_t_today": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today is marked"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoje já marcado"
           }
         }
       }
@@ -9760,6 +12480,40 @@
         }
       }
     },
+    "tuup_aj_t_vs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Against days without it"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contra os dias sem"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_wait": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark a few days with the habit and the answer shows up here."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marque alguns dias com o hábito e a resposta aparece aqui."
+          }
+        }
+      }
+    },
     "tuup_aj_t_water": {
       "extractionState": "manual",
       "localizations": {
@@ -9790,6 +12544,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Um toque por copo, com meta do dia"
+          }
+        }
+      }
+    },
+    "tuup_aj_t_worse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the habit, it is %1$@ worse."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com o hábito, fica %1$@ pior."
           }
         }
       }
@@ -9896,6 +12667,125 @@
         }
       }
     },
+    "tuup_aj_w_back": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are back to normal in %1$@ days."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você volta ao normal em %1$@ dias."
+          }
+        }
+      }
+    },
+    "tuup_aj_w_early": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still learning, %1$@ workouts."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda aprendendo, %1$@ treinos."
+          }
+        }
+      }
+    },
+    "tuup_aj_w_none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After a few workouts of the same kind, Tup shows how much each one weighs the next day."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois de alguns treinos do mesmo tipo, o Tup mostra quanto cada um pesa no dia seguinte."
+          }
+        }
+      }
+    },
+    "tuup_aj_w_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your recovery the morning after, against days without a workout."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua recuperação na manhã seguinte, comparada com os dias sem treino."
+          }
+        }
+      }
+    },
+    "tuup_aj_w_one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are back to normal the next day."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você volta ao normal no dia seguinte."
+          }
+        }
+      }
+    },
+    "tuup_aj_w_slow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You take more than a week to get back to normal."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você leva mais de uma semana para voltar ao normal."
+          }
+        }
+      }
+    },
+    "tuup_aj_w_sure": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ workouts compared."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ treinos comparados."
+          }
+        }
+      }
+    },
     "tuup_aj_wait": {
       "extractionState": "manual",
       "localizations": {
@@ -9960,6 +12850,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comece um em Ao vivo"
+          }
+        }
+      }
+    },
+    "tuup_aj_yes_some": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um pouco"
           }
         }
       }

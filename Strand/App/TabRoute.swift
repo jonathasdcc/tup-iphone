@@ -50,6 +50,9 @@ enum TabRoute: Hashable {
     case settings(SettingsPage)
     /// How it works; nil is its first page.
     case learn(Learn?)
+    /// Tomorrow's Recovery, What helps you, the journal and the parts of both.
+    case forecast, helps, diary, saving
+    case insight(InsightsPart)
     /// A page of NOOP that kept its own look.
     case old(MoreDestination)
 }
@@ -97,6 +100,11 @@ extension View {
             case .awards: AwardsPage()
             case .settings(let page): SettingsPageView(page: page)
             case .learn(let page): LearnPage(page: page)
+            case .forecast: ForecastPage()
+            case .helps: HelpsPage()
+            case .diary: DiaryPage()
+            case .saving: PowerSavingPage()
+            case .insight(let part): InsightsView(part: part)
             case .old(let page):
                 page.destination
                     .background(StrandPalette.surfaceBase.ignoresSafeArea())

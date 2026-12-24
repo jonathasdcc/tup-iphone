@@ -1501,8 +1501,9 @@ public enum SleepStager {
         var minSleepDrops = 0
         var firstSleepStart = Int.max
         var lastSleepEnd = 0
-        for p in runs {
-            if p.stage != "sleep" { continue }
+        for run in NightWear.splitAtHoles(runs, grav) {
+            if run.stage != "sleep" { continue }
+            let p = NightWear.trimmed(run, grav, deltas, hrS)
             runIndex += 1
             sleepRunsSeen += 1
             firstSleepStart = min(firstSleepStart, p.start)
@@ -1542,11 +1543,19 @@ public enum SleepStager {
             // (≈100% gap) is still dropped. Checked BEFORE the night-tail exemption: off-wrist time is
             // off-wrist day or night and must NOT ride a continuation chain. It does NOT re-anchor the
             // chain (the run is simply skipped).
-            let offFrac = offWristFraction(p, hr: hrS, wristOff: wristOff)
+            // A strap that banks motion without heart rate has no pulse between two visits of the phone, so
+            // there the gaps say nothing about the wrist: only the strap's own events and its posture do.
+            let gapsMeanOff = NightWear.hrComesWithMotion(p, grav, hrS)
+            let offFrac = offWristFraction(p, hr: gapsMeanOff ? hrS : [], wristOff: wristOff)
             if offFrac >= maxOffWristSleepFraction {
                 traceSink?(GateTrace.runLine(index: runIndex, startTs: p.start, endTs: p.end,
                     verdict: .dropped, gate: "offWrist",
                     detail: "offWristFrac=\(round2(offFrac)) max=\(maxOffWristSleepFraction)"))
+                continue
+            }
+            if !gapsMeanOff, !NightWear.worn(p, grav, hrS) {
+                traceSink?(GateTrace.runLine(index: runIndex, startTs: p.start, endTs: p.end,
+                    verdict: .dropped, gate: "notWorn", detail: "turns=\(NightWear.postureTurns(p, grav))"))
                 continue
             }
             // Daytime false-sleep guard (#90): a window centered in the local daytime band

@@ -155,6 +155,7 @@ public enum MorningCheck {
     public struct Answers: Equatable, Sendable {
         public let yes: [Bool]
         public let from: String?
+        public init(yes: [Bool], from: String?) { self.yes = yes; self.from = from }
     }
 
     public static func answers(_ entries: [JournalEntry], today: String) -> Answers {

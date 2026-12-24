@@ -43,8 +43,6 @@ struct MindSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: NoopMetrics.gap) {
-            SectionHeader("Mind", overline: "Mood, alongside your body's signals")
-
             checkInCard
 
             if !lines.isEmpty {
@@ -206,9 +204,9 @@ struct MindSection: View {
             days.compactMap { d in pick(d).map { (day: d.day, value: $0) } }
         }
         let candidates: [(id: String, name: String, series: [(day: String, value: Double)])] = [
-            ("mind-hrv", "HRV", bodySeries { $0.avgHrv }),
-            ("mind-recovery", String(localized: "recovery"), bodySeries { $0.recovery }),
-            ("mind-sleep", String(localized: "sleep duration"), bodySeries { $0.totalSleepMin }),
+            ("mind-hrv", T("tuup_aj_t_hrv"), bodySeries { $0.avgHrv }),
+            ("mind-recovery", T("tuup_aj_m_rec"), bodySeries { $0.recovery }),
+            ("mind-sleep", T("tuup_aj_m_sleep"), bodySeries { $0.totalSleepMin }),
         ]
 
         // Correlate each candidate against mood; keep the gated survivors, take
@@ -239,17 +237,8 @@ struct MindSection: View {
     /// Plain-English sentence + factual caption for one mood↔metric correlation.
     /// Descriptive, never predictive or prescriptive ("tend to be", not "will be").
     private static func moodLine(id: String, metric: String, corr: Correlation) -> MoodLine {
-        let strength: String = {
-            switch abs(corr.r) {
-            case ..<0.5: return String(localized: "Moderate")
-            case ..<0.7: return String(localized: "Strong")
-            default:     return String(localized: "Very strong")
-            }
-        }()
-        let text = corr.r > 0
-            ? String(localized: "Days with higher \(metric) tend to be your better-mood days.")
-            : String(localized: "Days with higher \(metric) tend to be your lower-mood days.")
-        let caption = String(localized: "\(strength) link · r = \(String(format: "%+.2f", corr.r)) · n = \(corr.n) days")
+        let text = metric + ". " + T(corr.r > 0 ? "tuup_aj_m_up" : "tuup_aj_m_down")
+        let caption = linkWord(corr.r)
         // |r| capped at 1 for the leading strength vessel's fill.
         return MoodLine(id: id, text: text, caption: caption, strength: min(1, abs(corr.r)))
     }

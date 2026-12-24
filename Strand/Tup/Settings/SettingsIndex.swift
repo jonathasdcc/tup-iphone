@@ -118,15 +118,6 @@ private struct Featured {
     }
 }
 
-/// The forecast for sleeping `hours` tonight, or nil under 5 recent nights with a Recovery.
-func tomorrowForecast(_ days: [DailyMetric], hours: Double) -> RecoveryForecast? {
-    guard let last = days.last else { return nil }
-    if let night = days.last(where: { $0.avgHrv != nil }), night.recovery == nil { return nil }
-    let from = DayKey.shift(last.day, -RecoveryForecaster.baselineWindow)
-    return RecoveryForecaster.forecast(recentCharge: days.filter { $0.day >= from }.compactMap(\.recovery), recentEffort: days.compactMap(\.strain),
-                                       todayEffort: last.strain, plannedSleepHours: hours)
-}
-
 struct SettingsIndex: View {
     @EnvironmentObject private var model: AppModel
     var body: some View { SettingsIndexBody(behavior: model.behavior) }
@@ -163,7 +154,7 @@ private struct SettingsIndexBody: View {
 
     private var tomorrow: some View {
         let forecast = tomorrowForecast(repo.days, hours: 7)
-        return TapCard({ open(.old(.intelligence)) }) {
+        return TapCard({ open(.forecast) }) {
             HStack(spacing: 16) {
                 if let forecast {
                     ZStack {
@@ -194,9 +185,9 @@ private struct SettingsIndexBody: View {
         return VStack(spacing: TM.gap) {
             pair(
                 FeatureCard("LightbulbOutline", Palette.chargeColor, T("tuup_aj_helps"), habit.map { habitLook($0.question).name ?? $0.question } ?? waiting,
-                            points.map { $0 > 0 ? T("tuup_aj_helps_up", "\($0)") : T("tuup_aj_helps_down", "\(-$0)") } ?? T("tuup_aj_helps_wait")) { open(.old(.insightsHub)) },
+                            points.map { $0 > 0 ? T("tuup_aj_helps_up", "\($0)") : T("tuup_aj_helps_down", "\(-$0)") } ?? T("tuup_aj_helps_wait")) { open(.helps) },
                 FeatureCard("MenuBookOutline", Palette.restColor, T("tuup_aj_diary"), left.map { $0 == 0 ? T("tuup_aj_diary_done") : T("tuup_aj_diary_left", "\($0)") } ?? "\u{2013}",
-                            T("tuup_aj_diary_note")) { open(.old(.insights)) })
+                            T("tuup_aj_diary_note")) { open(.diary) })
             pair(
                 FeatureCard("FitnessCenterOutline", Palette.effortColor, T("tuup_aj_workouts"), last.map { "\(WorkoutSource.displaySport($0.sport)), \(minutesOf($0)) min" } ?? T("tuup_aj_workouts_none"),
                             lastNote ?? T("tuup_aj_workouts_note")) { open(.workouts) },

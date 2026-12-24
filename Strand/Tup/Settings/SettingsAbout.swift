@@ -133,7 +133,7 @@ struct AdvancedPage: View {
             SetRow(T("tuup_aj_ad_tests"), T("tuup_aj_ad_tests_n"), onTap: { open(.old(.testCentre)) }).row,
             SetRow(T("tuup_aj_ad_raw"), T("tuup_aj_ad_raw_n"), value: exporting ? "\u{2026}" : nil, onTap: { exportRaw() }).row,
             SetRow(T("ios_automations"), T("ios_automations_n"), onTap: { open(.old(.automations)) }).row,
-            SetRow(T("ios_saving"), T("ios_saving_n"), onTap: { open(.old(.powerSaving)) }).row,
+            SetRow(T("ios_saving"), T("ios_saving_n"), onTap: { open(.saving) }).row,
             SetRow(T("ios_all_settings"), T("ios_all_settings_n"), onTap: { open(.old(.settings)) }).row,
         ])
         .alert(T("tuup_aj_ad_raw"), isPresented: Binding(get: { failed != nil }, set: { if !$0 { failed = nil } }), presenting: failed) { _ in Button("OK") {} } message: { Text($0) }

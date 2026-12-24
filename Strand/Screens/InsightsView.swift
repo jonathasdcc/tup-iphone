@@ -76,7 +76,7 @@ struct InsightsView: View {
         var label: String {
             switch self {
             case .recovery: return String(localized: "Charge")
-            case .hrv:      return "HRV"
+            case .hrv:      return T("tuup_aj_t_hrv")
             case .sleep:    return String(localized: "Rest")
             case .rhr:      return "RHR"
             }
@@ -128,14 +128,17 @@ struct InsightsView: View {
         var id: Int { rawValue }
         var label: String {
             switch self {
-            case .oneWeek:  return String(localized: "7d")
-            case .twoWeeks: return String(localized: "14d")
-            case .fourWeeks: return String(localized: "28d")
+            case .oneWeek:  return T("tuup_aj_t_days", "7")
+            case .twoWeeks: return T("tuup_aj_t_days", "14")
+            case .fourWeeks: return T("tuup_aj_t_days", "28")
             }
         }
     }
 
     @State private var outcome: Outcome = .recovery
+    /// One part on a page of its own (Tup); nil is the whole of it.
+    private let part: InsightsPart?
+    init(part: InsightsPart? = nil) { self.part = part }
 
     // MARK: Personal-experiment state (LOCAL ONLY, UserDefaults-backed, single user)
     //
@@ -208,7 +211,74 @@ struct InsightsView: View {
     /// prior answers move to their real date. Local CALENDAR day (matches the journal's `localDayKey`).
     @State private var currentDayKey = Repository.localDayKey(Date())
 
+    @ViewBuilder private var page: some View {
+        if let part {
+            SettingsFrame(part.title) {
+                switch part {
+                case .questions:
+                    if loaded {
+                        JournalLogCard(importedQuestions: importedQuestions, answers: dayAnswers, numericAnswers: dayNumeric,
+                                       dayOffset: $journalDayOffset, onChanged: { Task { await load() } })
+                    }
+                case .mood: MindSection()
+                case .caffeine: CaffeineLogCard()
+                case .test:
+                    if loaded {
+                        TCard { if let snapshot = activeExperimentSnapshot { activeExperimentCard(snapshot) } else { experimentSetupCard } }
+                    }
+                case .cost: if loaded { CostPart(costs: activityCosts) }
+                case .links: if loaded { LinksPart(links: links) }
+                case .dose: DosePart()
+                }
+            }
+        } else {
+            wholePage
+        }
+    }
+
+    private var links: [InsightLink] {
+        func series(_ key: String) -> [(day: String, value: Double)] { seriesByKey[key] ?? [] }
+        func link(_ id: String, _ title: String, _ about: String, _ c: Correlation?) -> InsightLink? {
+            c.map { InsightLink(id: id, title: title, about: about, r: $0.r, days: $0.n) }
+        }
+        let recovery = series("recovery")
+        return [
+            link("hrv", T("tuup_aj_k_hrv"), T("tuup_aj_k_hrv_n"), CorrelationEngine.pearson(CorrelationEngine.alignByDay(series("hrv"), recovery))),
+            link("sleep", T("tuup_aj_k_sleep"), T("tuup_aj_k_sleep_n"), CorrelationEngine.pearson(CorrelationEngine.alignByDay(series("sleep_performance"), recovery))),
+            link("heart", T("tuup_aj_k_heart"), T("tuup_aj_k_heart_n"), CorrelationEngine.pearson(CorrelationEngine.alignByDay(series("rhr"), recovery))),
+            link("lag", T("tuup_aj_k_lag"), T("tuup_aj_k_lag_n"), CorrelationEngine.lagged(x: recovery, y: recovery, lagDays: 1)),
+        ].compactMap { $0 }
+    }
+
     var body: some View {
+        page
+        // #860 item 4: key on the data-refresh seq AND today's day-key, so the journal re-loads both on a
+        // data change and the moment the calendar day rolls over (driven by the foreground/appear refresh
+        // of `currentDayKey` below), so yesterday's answers leave "Today" and the new day starts fresh.
+        .task(id: InsightsLoadKey(seq: repo.refreshSeq, dayKey: currentDayKey)) { await load(allowCache: true) }
+        // Recompute the cached ranking only when the outcome selection changes.
+        // (behaviours / outcomeByKey change only at load, which calls
+        //  recomputeRanked() directly, so keying on `outcome` is sufficient.)
+        .onChangeCompat(of: outcome) { _ in recomputeRanked() }
+        // Refresh the day anchor on appear and whenever the app returns to the foreground; if the date has
+        // advanced this bumps the `.task(id:)` key and the journal reloads for the new logical day (#860).
+        .onAppear {
+            refreshCurrentDayKey()
+            // #656: honour a day the Today journal widget deep-linked to (tapping a bar opens the journal
+            // at THAT day). Consumed once on arrival, then cleared. Reload explicitly — setting the offset
+            // here doesn't run the pill's onChanged, and the `.task` keys on the day-key, not the offset.
+            if let day = router.pendingJournalDayOffset {
+                journalDayOffset = day
+                router.pendingJournalDayOffset = nil
+                Task { await load() }
+            }
+        }
+        .onChangeCompat(of: scenePhase) { phase in
+            if phase == .active { refreshCurrentDayKey() }
+        }
+    }
+
+    private var wholePage: some View {
         ScreenScaffold(title: "Insights", subtitle: "Interrogate what affects what.",
                        // PERF (scroll): lazy column, byte-identical layout (LazyVStack == eager VStack
                        // alignment/spacing/header). The content is one inner eager VStack, so any nested
@@ -257,30 +327,6 @@ struct InsightsView: View {
                     relationshipsSection
                 }
             }
-        }
-        // #860 item 4: key on the data-refresh seq AND today's day-key, so the journal re-loads both on a
-        // data change and the moment the calendar day rolls over (driven by the foreground/appear refresh
-        // of `currentDayKey` below), so yesterday's answers leave "Today" and the new day starts fresh.
-        .task(id: InsightsLoadKey(seq: repo.refreshSeq, dayKey: currentDayKey)) { await load(allowCache: true) }
-        // Recompute the cached ranking only when the outcome selection changes.
-        // (behaviours / outcomeByKey change only at load, which calls
-        //  recomputeRanked() directly, so keying on `outcome` is sufficient.)
-        .onChangeCompat(of: outcome) { _ in recomputeRanked() }
-        // Refresh the day anchor on appear and whenever the app returns to the foreground; if the date has
-        // advanced this bumps the `.task(id:)` key and the journal reloads for the new logical day (#860).
-        .onAppear {
-            refreshCurrentDayKey()
-            // #656: honour a day the Today journal widget deep-linked to (tapping a bar opens the journal
-            // at THAT day). Consumed once on arrival, then cleared. Reload explicitly — setting the offset
-            // here doesn't run the pill's onChanged, and the `.task` keys on the day-key, not the offset.
-            if let day = router.pendingJournalDayOffset {
-                journalDayOffset = day
-                router.pendingJournalDayOffset = nil
-                Task { await load() }
-            }
-        }
-        .onChangeCompat(of: scenePhase) { phase in
-            if phase == .active { refreshCurrentDayKey() }
         }
     }
 
@@ -578,8 +624,6 @@ struct InsightsView: View {
                         .foregroundStyle(StrandPalette.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 12)
-                StatePill("LOCAL ONLY", tone: .neutral, showsDot: false)
             }
 
             if candidates.isEmpty {
@@ -593,21 +637,21 @@ struct InsightsView: View {
                     alignment: .leading,
                     spacing: NoopMetrics.gap
                 ) {
-                    experimentField("Behaviour") {
+                    experimentField(T("tuup_aj_t_f1")) {
                         Picker("Behaviour", selection: experimentBehaviourBinding) {
                             ForEach(candidates, id: \.self) { q in
-                                Text(verbatim: q).tag(q)
+                                Text(verbatim: habitName(q)).tag(q)
                             }
                         }
                         .labelsHidden()
                         .pickerStyle(.menu)
                         .accessibilityLabel("Experiment behaviour")
                     }
-                    experimentField("Outcome") {
+                    experimentField(T("tuup_aj_t_f2")) {
                         SegmentedPillControl(Outcome.allCases, selection: experimentOutcomeBinding) { $0.label }
                             .accessibilityLabel("Experiment outcome metric")
                     }
-                    experimentField("Window") {
+                    experimentField(T("tuup_aj_t_f3")) {
                         SegmentedPillControl(ExperimentLength.allCases,
                                              selection: experimentLengthBinding) { $0.label }
                             .accessibilityLabel("Experiment window length")
@@ -626,11 +670,11 @@ struct InsightsView: View {
         VStack(alignment: .leading, spacing: NoopMetrics.gap) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(verbatim: snapshot.behavior)
+                    Text(verbatim: habitName(snapshot.behavior))
                         .font(StrandFont.headline)
                         .foregroundStyle(StrandPalette.textPrimary)
                         .lineLimit(2)
-                    Text("Started \(snapshot.startDay) · testing \(snapshot.outcome.outcomeName.lowercased())")
+                    Text(T("l10n_insights_screen_started_snapshot_startday_testing_snapshot_outcome_1839ef40", snapshot.startDay, snapshot.outcome.label))
                         .font(StrandFont.footnote)
                         .foregroundStyle(StrandPalette.textTertiary)
                 }
@@ -651,11 +695,11 @@ struct InsightsView: View {
             ) {
                 experimentMeasure("Baseline",
                                   value: snapshot.baselineMean.map { formatOutcome($0, as: snapshot.outcome) } ?? "—",
-                                  caption: String(localized: "\(snapshot.baselineCount) days without it"),
+                                  caption: T("tuup_aj_t_n0", "\(snapshot.baselineCount)"),
                                   tint: StrandPalette.textSecondary)
                 experimentMeasure("Intervention",
                                   value: snapshot.interventionMean.map { formatOutcome($0, as: snapshot.outcome) } ?? "—",
-                                  caption: String(localized: "\(snapshot.interventionCount) logged days"),
+                                  caption: T("tuup_aj_t_n0", "\(snapshot.interventionCount)"),
                                   tint: StrandPalette.accent)
                 experimentMeasure("Change",
                                   value: formatExperimentDelta(snapshot.delta, outcome: snapshot.outcome),
@@ -663,7 +707,7 @@ struct InsightsView: View {
                                   tint: experimentDeltaColor(snapshot))
                 experimentMeasure("Compliance",
                                   value: "\(Int(snapshot.compliance.rounded()))%",
-                                  caption: snapshot.loggedToday ? String(localized: "logged today") : String(localized: "not logged today"),
+                                  caption: T(snapshot.loggedToday ? "tuup_aj_t_today" : "tuup_aj_t_not"),
                                   tint: snapshot.loggedToday ? StrandPalette.statusPositive : StrandPalette.statusWarning)
             }
 
@@ -687,20 +731,18 @@ struct InsightsView: View {
 
             HStack(spacing: NoopMetrics.rowSpacing) {
                 Button { Task { await markExperimentToday(true) } } label: {
-                    Label("Mark done today", systemImage: "checkmark.circle.fill")
+                    Text(T("l10n_insights_screen_mark_done_0911cce7")).lineLimit(1).minimumScaleFactor(0.7)
                 }
                 .buttonStyle(NoopButtonStyle(.primary))
                 .disabled(snapshot.loggedToday)
 
                 Button { Task { await markExperimentToday(false) } } label: {
-                    Label("Skip today", systemImage: "xmark.circle")
+                    Text(T("l10n_insights_screen_skip_3da47453")).lineLimit(1).minimumScaleFactor(0.7)
                 }
                 .buttonStyle(NoopButtonStyle(.secondary))
 
-                Spacer(minLength: 8)
-
                 Button(role: .destructive) { endExperiment() } label: {
-                    Label("End", systemImage: "stop.circle")
+                    Text(T("l10n_insights_screen_end_a2bb9d34")).lineLimit(1)
                 }
                 .buttonStyle(NoopButtonStyle(.destructive))
                 .help("End the experiment plan. Journal and metric history stay untouched.")
@@ -708,7 +750,7 @@ struct InsightsView: View {
         }
     }
 
-    private func experimentField<Content: View>(_ title: LocalizedStringKey,
+    private func experimentField<Content: View>(_ title: String,
                                                 @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: NoopMetrics.space2) {
             Text(title)
@@ -877,27 +919,27 @@ struct InsightsView: View {
                                       compliance: Double) -> ExperimentConfidence {
         let pairedCount = min(baselineCount, interventionCount)
         if pairedCount >= 10, compliance >= 0.65 {
-            return .init(label: String(localized: "STRONGER SIGNAL"), tone: .positive)
+            return .init(label: T("tuup_aj_t_s3"), tone: .positive)
         }
         if pairedCount >= 5 {
-            return .init(label: String(localized: "EARLY SIGNAL"), tone: .accent)
+            return .init(label: T("tuup_aj_t_s2"), tone: .accent)
         }
-        return .init(label: String(localized: "LOW SIGNAL"), tone: .warning)
+        return .init(label: T("tuup_aj_t_s1"), tone: .warning)
     }
 
     private func experimentReading(_ snapshot: ExperimentSnapshot) -> String {
         guard let delta = snapshot.delta else {
-            return String(localized: "Collect a few logged intervention days before reading the effect. Baseline and imported metrics stay in place.")
+            return T("tuup_aj_t_wait")
         }
         let absDelta = formatExperimentDelta(abs(delta), outcome: snapshot.outcome, includeSign: false)
         if abs(delta) < 0.05 {
-            return String(localized: "\(snapshot.outcome.outcomeName) is flat against baseline on logged intervention days.")
+            return T("tuup_aj_t_same")
         }
         // Whole-phrase variants per direction so translators never see a stitched better/worse fragment.
         let movedGood = snapshot.outcome.higherIsBetter ? delta > 0 : delta < 0
         return movedGood
-            ? String(localized: "\(snapshot.outcome.outcomeName) is \(absDelta) better than baseline on days you logged this behaviour.")
-            : String(localized: "\(snapshot.outcome.outcomeName) is \(absDelta) worse than baseline on days you logged this behaviour.")
+            ? T("tuup_aj_t_better", absDelta)
+            : T("tuup_aj_t_worse", absDelta)
     }
 
     private func experimentDeltaColor(_ snapshot: ExperimentSnapshot) -> Color {
@@ -972,8 +1014,7 @@ struct InsightsView: View {
 
         var progress: Double { min(1, Double(daysElapsed) / Double(max(durationDays, 1))) }
         var phaseLabel: String {
-            daysElapsed >= durationDays ? String(localized: "COMPLETE")
-                                        : String(localized: "DAY \(daysElapsed)/\(durationDays)")
+            daysElapsed >= durationDays ? T("tuup_aj_t_done") : T("tuup_aj_t_day", "\(daysElapsed)", "\(durationDays)")
         }
         var phaseTone: StrandTone { daysElapsed >= durationDays ? .positive : .accent }
         var delta: Double? {
@@ -981,8 +1022,8 @@ struct InsightsView: View {
             return interventionMean - baselineMean
         }
         var deltaCaption: String {
-            guard delta != nil else { return String(localized: "needs baseline + logged days") }
-            return String(localized: "vs behaviour-free baseline")
+            guard delta != nil else { return T("tuup_aj_t_more") }
+            return T("tuup_aj_t_vs")
         }
     }
 

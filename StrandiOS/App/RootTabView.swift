@@ -86,7 +86,9 @@ struct RootTabView: View {
                                          "helps": .trends(.helps), "gymrun": .train(.run), "gymmake": .train(.make), "gymlist": .train(.list), "gymladders": .train(.ladders),
                                          "gymmuscles": .train(.muscles), "gymdays": .train(.days), "gymplan": .train(.plan("")), "gymset": .train(.settings), "awards": .awards, "tools": .settings(.tools), "strap": .settings(.strap), "profile": .settings(.profile), "alarm": .settings(.alarm),
                                          "alerts": .settings(.alerts), "personal": .settings(.personal), "look": .settings(.look), "data": .settings(.data), "about": .settings(.about),
-                                         "advanced": .settings(.advanced), "learn": .learn(nil), "learnrecovery": .learn(.recovery), "learnstages": .learn(.stages), "chart": .trends(.figure(.hrv))]
+                                         "advanced": .settings(.advanced), "learn": .learn(nil), "learnrecovery": .learn(.recovery), "learnstages": .learn(.stages), "chart": .trends(.figure(.hrv)),
+                                         "forecast": .forecast, "whathelps": .helps, "diary": .diary, "saving": .saving, "questions": .insight(.questions), "mood": .insight(.mood),
+                                         "caffeine": .insight(.caffeine), "test": .insight(.test), "cost": .insight(.cost), "links": .insight(.links), "dose": .insight(.dose)]
         try? await Task.sleep(for: .seconds(6))
         if let page = value("--demo-push").flatMap({ pages[$0] }) { tabPaths[selectedTab].append(page) }
         guard let y = value("--demo-scroll").flatMap(Double.init) else { return }
@@ -303,7 +305,7 @@ struct RootTabView: View {
         NavigationStack {
             Group {
                 switch dest {
-                case .insightsHub: InsightsHubView()
+                case .insightsHub: HelpsPage()
                 case .labBook: LabBookView()
                 case .fusedRecord: FusedRecordHost()
                 case .rhythm: RhythmHost(onClose: { routedPillar = nil })
@@ -320,7 +322,7 @@ struct RootTabView: View {
                 case .liveSession: LiquidTodayView()
                 // .journal opens through the quick-action Journal sheet (handled above); this keeps the
                 // switch exhaustive and falls back to the journal's Insights host if it ever reaches here.
-                case .journal: InsightsView()
+                case .journal: DiaryPage()
                 case .coach: CoachView()
                 case .alarms: SmartAlarmView()
                 }
@@ -367,7 +369,7 @@ struct RootTabView: View {
         case .workout:
             quickScreen(WorkoutsView())
         case .journal:
-            quickScreen(InsightsView())
+            quickScreen(DiaryPage())
         case .breathe:
             quickScreen(BreathingView())
         }
@@ -449,10 +451,10 @@ enum MoreDestination: Hashable {
 
     @ViewBuilder var destination: some View {
         switch self {
-        case .insightsHub:     InsightsHubView()
-        case .intelligence:    IntelligenceView()
+        case .insightsHub:     HelpsPage()
+        case .intelligence:    ForecastPage()
         case .coach:           CoachView()
-        case .insights:        InsightsView()
+        case .insights:        DiaryPage()
         case .explore:         MetricExplorerView()
         case .compare:         CompareView()
         case .review:          TrendsView()
@@ -477,7 +479,7 @@ enum MoreDestination: Hashable {
         case .automations:     AutomationsView()
         case .testCentre:      TestCentreView()
         case .siriShortcuts:   SiriShortcutsSettingsView()
-        case .powerSaving:     PowerSavingView()
+        case .powerSaving:     PowerSavingPage()
         case .settings:        SettingsView()
         }
     }

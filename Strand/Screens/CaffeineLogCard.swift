@@ -33,7 +33,6 @@ struct CaffeineLogCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: NoopMetrics.gap) {
-            SectionHeader("Caffeine", overline: "Log")
             NoopCard(tint: StrandPalette.accent) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Log a coffee, tea, or energy drink and NOOP shows a rough estimate of how much may still be active. It's a guide based on a typical 5 to 6 hour half-life, not a measurement.")
@@ -68,7 +67,7 @@ struct CaffeineLogCard: View {
                             .foregroundStyle(StrandPalette.textSecondary)
                         Spacer()
                         ForEach(quickHoursAgo, id: \.self) { h in
-                            logPill(h == 0 ? "Now" : "\(h)h ago", hoursAgo: h)
+                            logPill(h == 0 ? T("tuup_aj_f_now") : T("tuup_aj_f_ago", "\(h)"), hoursAgo: h)
                         }
                     }
 
@@ -225,9 +224,7 @@ struct CaffeineLogCard: View {
             }
             .accessibilityElement(children: .combine)
         } else {
-            Text(store.intakes.isEmpty
-                 ? "No caffeine logged. Log an intake to see an estimate."
-                 : "Estimated mostly cleared. Nothing logged is likely still active.")
+            Text(T(store.intakes.isEmpty ? "tuup_aj_f_none" : "tuup_aj_f_gone"))
                 .font(StrandFont.footnote)
                 .foregroundStyle(StrandPalette.textTertiary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -236,33 +233,12 @@ struct CaffeineLogCard: View {
 
     private func activeTitle(_ est: CaffeineActiveEstimate) -> String {
         if let mg = est.totalRemainingMg {
-            return String(localized: "About \(Int(mg.rounded())) mg may still be active")
+            return T("tuup_aj_f_left", "\(Int(mg.rounded()))")
         }
-        return String(localized: "Caffeine may still be active")
+        return T("tuup_aj_f_some")
     }
 
-    /// Whole-phrase variants per combination (recent-intake line and/or multi-intake line) so
-    /// translators always see a complete sentence rather than joined fragments.
-    private func activeDetail(_ est: CaffeineActiveEstimate) -> String {
-        let recent = est.hoursSinceMostRecentActive.map(hoursLabel)
-        let count = est.activeIntakeCount
-        switch (recent, count > 1) {
-        case (let r?, true):
-            return String(localized: "most recent intake about \(r) ago · \(count) intakes still in the estimate. Rough guide only, based on what you logged.")
-        case (let r?, false):
-            return String(localized: "most recent intake about \(r) ago. Rough guide only, based on what you logged.")
-        case (nil, true):
-            return String(localized: "\(count) intakes still in the estimate. Rough guide only, based on what you logged.")
-        case (nil, false):
-            return String(localized: "Rough guide only, based on what you logged.")
-        }
-    }
-
-    private func hoursLabel(_ hrs: Double) -> String {
-        if hrs < 1 { return String(localized: "under an hour") }
-        let rounded = Int(hrs.rounded())
-        return rounded == 1 ? String(localized: "1 hour") : String(localized: "\(rounded) hours")
-    }
+    private func activeDetail(_ est: CaffeineActiveEstimate) -> String { T("tuup_aj_f_rough") }
 
     // MARK: - Logged list
 
@@ -303,12 +279,12 @@ struct CaffeineLogCard: View {
         if let mg = intake.mg {
             return String(localized: "\(time) · \(Int(mg.rounded())) mg")
         }
-        return String(localized: "\(time) · amount not logged")
+        return time
     }
 
     // MARK: - Controls
 
-    private func logPill(_ label: LocalizedStringKey, hoursAgo: Int) -> some View {
+    private func logPill(_ label: String, hoursAgo: Int) -> some View {
         pillButton(label, selected: false) {
             let mg = Double(mgDraft.trimmingCharacters(in: .whitespaces))   // nil if blank/invalid
             let at = Calendar.current.date(byAdding: .hour, value: -hoursAgo, to: tick) ?? tick
@@ -317,7 +293,7 @@ struct CaffeineLogCard: View {
         }
     }
 
-    private func pillButton(_ label: LocalizedStringKey, selected: Bool,
+    private func pillButton(_ label: String, selected: Bool,
                             action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label)

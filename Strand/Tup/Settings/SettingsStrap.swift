@@ -46,7 +46,7 @@ struct StrapPage: View {
             SetRow(T("tuup_aj_s_swap"), onTap: { open(.old(.devices)) }).row,
             SetSwitch(T("tuup_aj_s_send"), T(sending ? "tuup_aj_s_send_wait" : "ios_aj_s_send_n"), on: sending) { sending = $0; model.ble.setBroadcastHr($0) }.row,
         ])
-        SetGroup(nil, [SetRow(T("tuup_aj_s_power"), T("tuup_aj_s_power_n"), value: T(saving ? "tuup_aj_s_saving" : "tuup_aj_s_not_saving"), onTap: { open(.old(.powerSaving)) }).row])
+        SetGroup(nil, [SetRow(T("tuup_aj_s_power"), T("tuup_aj_s_power_n"), value: T(saving ? "tuup_aj_s_saving" : "tuup_aj_s_not_saving"), onTap: { open(.saving) }).row])
         .alert(T("tuup_aj_s_name"), isPresented: $naming) {
             TextField(T("tuup_aj_s_name_ph"), text: $name)
             Button(T("tuup_aj_cancel"), role: .cancel) {}
