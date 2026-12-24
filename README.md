@@ -1,3 +1,9 @@
+> [!NOTE]
+> **Tup is a personal, modified version of [NOOP](https://github.com/ryanbr/noop), made for private, noncommercial use.**
+> It is not NOOP's official app and is not affiliated with NOOP or WHOOP. NOOP's code stays under the
+> [PolyForm Noncommercial License 1.0.0](LICENSE); see also [NOTICE](NOTICE) and [ATTRIBUTION.md](ATTRIBUTION.md).
+> Tup is not a medical device. Everything below is NOOP's original README.
+
 <p align="center">
   <img src="docs/assets/logo-v3.png" alt="NOOP" width="72">
 </p>
