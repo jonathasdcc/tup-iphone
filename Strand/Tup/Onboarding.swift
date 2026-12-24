@@ -55,7 +55,7 @@ struct Onboarding: View {
         case .bonded: BondedPage()
         case .profile: YouPage()
         case .history: HistoryPage()
-        case .alerts: AlertsPage()
+        case .alerts: AlertsStep()
         }
     }
 
@@ -372,7 +372,7 @@ private struct HistoryPage: View {
 
 // MARK: - Notices
 
-private struct AlertsPage: View {
+private struct AlertsStep: View {
     var body: some View {
         StepShell(title: T("tuup_alerts_title")) {
             TIcon("Notifications", 39, Palette.statusWarning).frame(width: 92, height: 92)

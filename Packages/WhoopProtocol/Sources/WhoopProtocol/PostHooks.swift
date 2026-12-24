@@ -400,7 +400,7 @@ func registerPostHooks() {
             case "f32":
                 guard let d = f32(frame, fld.off, limit) else { continue }
                 // The motion magnitude's place in a 4.0 record is inferred, so a value no wrist can make is not one.
-                if fld.name == "dynamic_acceleration", !(0...8).contains(d) { continue }
+                if fld.name == "dynamic_acceleration", d != 0, !(1e-6...8).contains(d) { continue }
                 value = .double(d)  // NO rounding — float32->Double is exact.
             default:
                 continue
