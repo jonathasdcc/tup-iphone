@@ -4034,7 +4034,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voltar a ligar termina a conexão atual, se existir, e liga-se novamente ao anel. Para parear ou mudar de banda, abra Dispositivos."
+            "value": "Voltar a ligar termina a conexão atual, se existir, e conecta de novo ao anel. Para parear ou mudar de banda, abra Dispositivos."
           }
         },
         "pt-PT": {
@@ -4670,7 +4670,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O que o coach pode ler, como lhe é pedido que responda e quando te escreve."
+            "value": "O que o coach pode ler, como lhe é pedido que responda e quando escreve para você."
           }
         },
         "pt-PT": {
@@ -7342,7 +7342,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contado a partir dos músculos que atribuíste a cada exercício: as séries diretas contam uma vez e as indiretas metade. A marca assinala cerca de 4 séries por semana — abaixo disso, os estudos sobre GRUPOS de pessoas deixam de detectar crescimento de forma confiável. É uma referência da investigação, não um objetivo para ti; acima, os ganhos continuam, com rendimentos muito decrescentes e sem teto claro, por isso a barra não tem «cheio»."
+            "value": "Contado a partir dos músculos que atribuíste a cada exercício: as séries diretas contam uma vez e as indiretas metade. A marca assinala cerca de 4 séries por semana — abaixo disso, os estudos sobre GRUPOS de pessoas deixam de detectar crescimento de forma confiável. É uma referência da investigação, não um objetivo para você; acima, os ganhos continuam, com rendimentos muito decrescentes e sem teto claro, por isso a barra não tem «cheio»."
           }
         },
         "pt-PT": {
@@ -9526,7 +9526,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os seus objetivos para cada exercício. O que levantas mesmo é registrado quando o executas."
+            "value": "Os seus objetivos para cada exercício. O que você levanta mesmo é registrado quando o executas."
           }
         },
         "pt-PT": {
@@ -11616,7 +11616,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alteraste o número de séries. Salvar os novos números no programa para a próxima vez?"
+            "value": "Você alterou o número de séries. Salvar os novos números no programa para a próxima vez?"
           }
         },
         "pt-PT": {
@@ -11686,7 +11686,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolha um que já fizeste ou escreve um nome novo."
+            "value": "Escolha um que você já fez ou escreve um nome novo."
           }
         },
         "pt-PT": {
@@ -11756,7 +11756,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Entra nesta sessão com uma série, peso e repetições a 0 até escreveres o que levantas. Ao terminar, é-te perguntado se o programa o mantém."
+            "value": "Entra nesta sessão com uma série, peso e repetições a 0 até escreveres o que você levanta. Ao terminar, o app pergunta se o programa o mantém."
           }
         },
         "pt-PT": {
@@ -11896,7 +11896,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionaste exercícios e alteraste o número de séries. Salvar estas alterações no programa para a próxima vez?"
+            "value": "Você adicionou exercícios e alterou o número de séries. Salvar estas alterações no programa para a próxima vez?"
           }
         },
         "pt-PT": {
@@ -11966,7 +11966,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionaste exercícios. Adicioná-los ao programa para a próxima vez?"
+            "value": "Você adicionou exercícios. Adicioná-los ao programa para a próxima vez?"
           }
         },
         "pt-PT": {
@@ -14920,7 +14920,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "RH"
+            "value": "FC"
           }
         },
         "pt-PT": {
@@ -15410,7 +15410,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deixa de ser sugerido aqui. As sessões que já registaste com ele mantêm-se tal como estão."
+            "value": "Deixa de ser sugerido aqui. As sessões que você já registrou com ele mantêm-se tal como estão."
           }
         },
         "pt-PT": {
@@ -15550,7 +15550,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esquece um que já não uses e este será salvo. As suas sessões registradas nunca são afetadas."
+            "value": "Esquece um que já não usa e este será salvo. As suas sessões registradas nunca são afetadas."
           }
         },
         "pt-PT": {
@@ -18490,7 +18490,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As sessões terminadas aparecem aqui, com todas as séries que registaste."
+            "value": "As sessões terminadas aparecem aqui, com todas as séries que você registrou."
           }
         },
         "pt-PT": {
@@ -18840,7 +18840,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todos os objetivos são opcionais: isto é o plano, não o registro. O que levantas de fato é introduzido série a série durante a sessão."
+            "value": "Todos os objetivos são opcionais: isto é o plano, não o registro. O que você levanta de verdade é introduzido série a série durante a sessão."
           }
         },
         "pt-PT": {
@@ -18910,7 +18910,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preenchido com o seu objetivo ou com o que fizeste da última vez. Corrige para o que levantaste realmente."
+            "value": "Preenchido com o seu objetivo ou com o que você fez da última vez. Corrige para o que você levantou realmente."
           }
         },
         "pt-PT": {
@@ -19330,7 +19330,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Introduz a série que acabaste de fazer e depois começa a seguinte."
+            "value": "Digite a série que você acabou de fazer e depois começa a seguinte."
           }
         },
         "pt-PT": {
@@ -19610,7 +19610,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preenchido com o que fizeste da última vez. Muda o que hoje for diferente."
+            "value": "Preenchido com o que você fez da última vez. Muda o que hoje for diferente."
           }
         },
         "pt-PT": {
@@ -20520,7 +20520,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deixaste uma sessão a decorrer. Não se perdeu nada: retoma onde paraste."
+            "value": "Você deixou uma sessão em andamento. Não se perdeu nada: retoma onde você parou."
           }
         },
         "pt-PT": {
@@ -24666,7 +24666,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todos os objetivos são opcionais: preenche apenas aquilo com que planeias de fato."
+            "value": "Todos os objetivos são opcionais: preenche apenas aquilo com que você planeja de verdade."
           }
         },
         "pt-PT": {
@@ -25296,7 +25296,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O seu corpo parece sob esforço. Sinais elevados: %@. Como não registaste álcool nem viagens, considera abrandar. Estimativa no dispositivo, não é um diagnóstico."
+            "value": "O seu corpo parece sob esforço. Sinais elevados: %@. Como você não registrou álcool nem viagens, considera abrandar. Estimativa no dispositivo, não é um diagnóstico."
           }
         },
         "pt-PT": {
@@ -25366,7 +25366,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registaste que não te sentes bem e os seus sinais estão de acordo. Tem calma hoje. Estimativa no dispositivo, não é um diagnóstico."
+            "value": "Você registrou que não se sente bem e os seus sinais estão de acordo. Pegue leve hoje. Estimativa no dispositivo, não é um diagnóstico."
           }
         },
         "pt-PT": {
@@ -25436,7 +25436,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registaste que não te sentes bem. Tem calma hoje. Estimativa no dispositivo, não é um diagnóstico."
+            "value": "Você registrou que não se sente bem. Pegue leve hoje. Estimativa no dispositivo, não é um diagnóstico."
           }
         },
         "pt-PT": {
@@ -25506,7 +25506,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alguns sinais estão elevados, mas registaste %@. Essa é a explicação mais provável. Estimativa no dispositivo, não é um diagnóstico."
+            "value": "Alguns sinais estão elevados, mas você registrou %@. Essa é a explicação mais provável. Estimativa no dispositivo, não é um diagnóstico."
           }
         },
         "pt-PT": {
@@ -26486,7 +26486,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A mudança de temperatura ocorreu num momento diferente da data registrada; o início indicado pode estar desfasado."
+            "value": "A mudança de temperatura ocorreu em um momento diferente da data registrada; o início indicado pode estar desfasado."
           }
         },
         "pt-PT": {
@@ -29743,7 +29743,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ é %2$@ melhor do que a referência nos dias em que registaste este comportamento."
+            "value": "%1$@ é %2$@ melhor do que a referência nos dias em que você registrou este comportamento."
           }
         },
         "pt-PT": {
@@ -29813,7 +29813,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ é %2$@ pior do que a referência nos dias em que registaste este comportamento."
+            "value": "%1$@ é %2$@ pior do que a referência nos dias em que você registrou este comportamento."
           }
         },
         "pt-PT": {
@@ -30407,7 +30407,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restam %1$@ de gravação, mas esta noite precisa de cerca de %2$@. Carrega antes de te deitares."
+            "value": "Restam %1$@ de gravação, mas esta noite precisa de cerca de %2$@. Carrega antes de se deitar."
           }
         },
         "pt-PT": {
@@ -33148,7 +33148,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, um bom sinal."
+            "value": "%@, bom sinal."
           }
         },
         "pt-PT": {
@@ -33586,7 +33586,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, vale olhar."
+            "value": "%@, vale ficar de olho."
           }
         },
         "pt-PT": {
@@ -37447,7 +37447,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld descodificado, %2$lld consola"
+            "value": "%1$lld descodificado, %2$lld painel"
           }
         },
         "pt-PT": {
@@ -38739,7 +38739,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld senhora"
+            "value": "%lld ms"
           }
         },
         "pt-PT": {
@@ -42866,7 +42866,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restam %lld%%. A pulseira deixa de gravar perto dos 10%% – não vai captar esta noite se não a carregares."
+            "value": "Restam %lld%%. Perto de 10%% a pulseira para de gravar. Carregue antes de dormir."
           }
         },
         "pt-PT": {
@@ -43000,7 +43000,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld%% no último contato do Tup, há %2$@. Carrega-o antes desta noite."
+            "value": "Estava com %lld%% na última leitura, há %@. Carregue antes de dormir."
           }
         },
         "pt-PT": {
@@ -44182,7 +44182,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "* estimativa no dispositivo: a temperatura da pele é um desvio noturno de ±°C (depende do firmware); nenhuma etapa sobre BLE num 4.0. Sem SpO₂% de desconto na pulseira; importar um CSV WHOOP por % real."
+            "value": "* estimativa no dispositivo: a temperatura da pele é um desvio noturno de ±°C (depende do firmware); nenhuma etapa sobre BLE em um 4.0. Sem SpO₂% de desconto na pulseira; importar um CSV WHOOP por % real."
           }
         },
         "pt-PT": {
@@ -49432,7 +49432,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um %1$@ desta noite tende a alinhar-se com cerca de %2$@ mais alto no %3$@ de amanhã para ti, com base em %4$lld dos seus %5$@ dias."
+            "value": "Um %1$@ desta noite tende a alinhar-se com cerca de %2$@ mais alto no %3$@ de amanhã para você, com base em %4$lld dos seus %5$@ dias."
           }
         },
         "pt-PT": {
@@ -49502,7 +49502,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um %1$@ esta noite tende a alinhar-se com cerca de %2$@ mais alto no %3$@ de amanhã para ti, com base em padrões típicos."
+            "value": "Um %1$@ esta noite tende a alinhar-se com cerca de %2$@ mais alto no %3$@ de amanhã para você, com base em padrões típicos."
           }
         },
         "pt-PT": {
@@ -49572,7 +49572,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um %1$@ desta noite tende a alinhar-se com cerca de %2$@ mais baixo no %3$@ de amanhã para ti, com base em %4$lld dos seus %5$@ dias."
+            "value": "Um %1$@ desta noite tende a alinhar-se com cerca de %2$@ mais baixo no %3$@ de amanhã para você, com base em %4$lld dos seus %5$@ dias."
           }
         },
         "pt-PT": {
@@ -49642,7 +49642,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um %1$@ esta noite tende a alinhar-se com cerca de %2$@ mais baixo no %3$@ de amanhã para ti, com base em padrões típicos."
+            "value": "Um %1$@ esta noite tende a alinhar-se com cerca de %2$@ mais baixo no %3$@ de amanhã para você, com base em padrões típicos."
           }
         },
         "pt-PT": {
@@ -50486,7 +50486,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma carga cardiovascular na família Banister TRIMP: o tempo passado em cada zona de frequência cardíaca, ponderado para que as zonas mais difíceis contem mais, resumido num valor diário."
+            "value": "Uma carga cardiovascular na família Banister TRIMP: o tempo passado em cada zona de frequência cardíaca, ponderado para que as zonas mais fortes contem mais, resumido em um valor diário."
           }
         },
         "pt-PT": {
@@ -50620,7 +50620,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um PDF de uma página limpo e partilhável da sua recuperação, sono, VFC, frequência cardíaca em repouso e esforço durante um período. Salvo no seu %@. Nada sai do dispositivo."
+            "value": "Um PDF de uma página limpo e compartilhável da sua recuperação, sono, VFC, frequência cardíaca em repouso e esforço durante um período. Salvo no seu %@. Nada sai do dispositivo."
           }
         },
         "pt-PT": {
@@ -51714,7 +51714,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As pulseiras WHOOP 5/MG entregam a um app nova apenas a frequência cardíaca ao vivo. O app oficial ativa os fluxos mais profundos (FC de alta frequência + movimento + histórico) escrevendo um conjunto de marcas de funcionalidade, uma sequência documentada por dois projetos independentes. Com isto ativado, o botão abaixo envia essa sequência exata para a sua pulseira. Ao contrário de tudo o resto aqui, escreve mesmo na pulseira — e é reversível: «Voltar a desativar os dados profundos» escreve o valor de desativação nessas mesmas marcas e depois relê cada uma, para que veja o que a pulseira guarda realmente e não apenas que confirmou. Experimental: pode não fazer nada no seu firmware. Apenas iPhone/Android. Um Mac não consegue escrever numa 5/MG."
+            "value": "As pulseiras WHOOP 5/MG entregam a um app nova apenas a frequência cardíaca ao vivo. O app oficial ativa os fluxos mais profundos (FC de alta frequência + movimento + histórico) escrevendo um conjunto de marcas de funcionalidade, uma sequência documentada por dois projetos independentes. Com isto ativado, o botão abaixo envia essa sequência exata para a sua pulseira. Ao contrário de tudo o resto aqui, escreve mesmo na pulseira — e é reversível: «Voltar a desativar os dados profundos» escreve o valor de desativação nessas mesmas marcas e depois relê cada uma, para que veja o que a pulseira guarda realmente e não apenas que confirmou. Experimental: pode não fazer nada no seu firmware. Apenas iPhone/Android. Um Mac não consegue escrever em uma 5/MG."
           }
         },
         "pt-PT": {
@@ -52110,7 +52110,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escreve o valor de desativação nas 16 marcas e lê cada uma de volta, para que veja o que a pulseira guarda e não apenas que confirmou. O valor de desativação é inferido da marca que o Tup já desliga assim para a transmissão Garmin — nunca foi visto numa marca R22, por isso o Tup testa primeiro uma só e pára se a pulseira a recusar. Limpar as marcas não é o mesmo que ver os registros profundos pararem: confirme isso sincronizando depois."
+            "value": "Escreve o valor de desativação nas 16 marcas e lê cada uma de volta, para que veja o que a pulseira guarda e não apenas que confirmou. O valor de desativação é inferido da marca que o Tup já desliga assim para a transmissão Garmin — nunca foi visto em uma marca R22, por isso o Tup testa primeiro uma só e pára se a pulseira a recusar. Limpar as marcas não é o mesmo que ver os registros profundos pararem: confirme isso sincronizando depois."
           }
         },
         "pt-PT": {
@@ -52635,7 +52635,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma leitura de menor alteração válida do Plews/Altini de leitura apenas da sua VFC noturna: mostra se a sua média normal de VFC de 7 noites está acima, dentro ou abaixo do seu intervalo normal pessoal. Não muda mais nada - o anel de carga é idêntico, quer esteja ligado ou desligado. Trata-se de um teste aproximado/inicial, ainda não validado em relação a dados reais variados (n=1)."
+            "value": "Uma leitura de menor alteração válida do Plews/Altini de leitura apenas da sua VFC noturna: mostra se a sua média normal de VFC de 7 noites está acima, dentro ou abaixo do seu intervalo normal pessoal. Não muda mais nada - o anel de Recuperação é idêntico, quer esteja ligado ou desligado. Trata-se de um teste aproximado/inicial, ainda não validado em relação a dados reais variados (n=1)."
           }
         },
         "pt-PT": {
@@ -52961,7 +52961,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um PDF partilhável de uma página sobre recuperação, sono, VFC, FC em repouso e esforço num intervalo, salvo no seu %@."
+            "value": "Um PDF compartilhável de uma página sobre recuperação, sono, VFC, FC em repouso e esforço em um intervalo, salvo no seu %@."
           }
         },
         "pt-PT": {
@@ -53025,7 +53025,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um anel exclusivo destila a VFC, a frequência cardíaca em repouso e o sono numa leitura calma sobre se deve fazer força ou descansar."
+            "value": "Um anel exclusivo destila a VFC, a frequência cardíaca em repouso e o sono em uma leitura calma sobre se deve fazer força ou descansar."
           }
         },
         "pt-PT": {
@@ -60530,7 +60530,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tudo o que necessite da nuvem da Oura (painel web, treinadoring da Oura, círculos partilhados)."
+            "value": "Tudo o que necessite da nuvem da Oura (painel web, orientação da Oura, círculos compartilhados)."
           }
         },
         "pt-PT": {
@@ -61642,7 +61642,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Armado na própria pulseira, para que possa vibrar na hora de acordar, mesmo que o telefone esteja em modo de espera ou o Tup esteja fechado. Envia o comando de alarme exato que o aplicativo oficial envia, vibração confirmado num WHOOP 4.0 real (captura de fio da comunidade + teste no dispositivo, #535). Mantenha um alarme de reserva para qualquer coisa que não possa realmente perder."
+            "value": "Armado na própria pulseira, para que possa vibrar na hora de acordar, mesmo que o telefone esteja em modo de espera ou o Tup esteja fechado. Envia o comando de alarme exato que o aplicativo oficial envia, vibração confirmado em um WHOOP 4.0 real (captura de fio da comunidade + teste no dispositivo, #535). Mantenha um alarme de reserva para qualquer coisa que não possa realmente perder."
           }
         },
         "pt-PT": {
@@ -61712,7 +61712,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Armado na própria pulseira, para que possa vibrar na hora de acordar, mesmo que o telefone esteja em modo de espera ou o Tup esteja fechado. Enviámos o mesmo comando de alarme que o aplicativo oficial envia, mas um despertar acionado por pulseira ainda não foi confirmado da nossa parte, por isso, mantenha um alarme de reserva por enquanto."
+            "value": "Armado na própria pulseira, para que possa vibrar na hora de acordar, mesmo que o telefone esteja em modo de espera ou o Tup esteja fechado. Enviamos o mesmo comando de alarme que o aplicativo oficial envia, mas um despertar acionado por pulseira ainda não foi confirmado da nossa parte, por isso, mantenha um alarme de reserva por enquanto."
           }
         },
         "pt-PT": {
@@ -62313,7 +62313,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pede à pulseira a lista dos NOMES dos sinalizadores de funcionalidade que o seu próprio firmware conhece: START_FF_KEY_EXCHANGE (0x75) e depois SEND_NEXT_FF (0x76) até a pulseira indicar que terminou. Apenas leitura — nenhum valor é escrito e os comandos SET nunca são enviados por esta sonda. A lista é mostrada aqui e registrada no registro da pulseira."
+            "value": "Pede à pulseira a lista dos NOMES dos marcadores de funcionalidade que o seu próprio firmware conhece: START_FF_KEY_EXCHANGE (0x75) e depois SEND_NEXT_FF (0x76) até a pulseira indicar que terminou. Apenas leitura — nenhum valor é escrito e os comandos SET nunca são enviados por esta sonda. A lista é mostrada aqui e registrada no registro da pulseira."
           }
         },
         "pt-PT": {
@@ -62920,7 +62920,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automático"
+            "value": "Auto"
           }
         },
         "pt-PT": {
@@ -63246,7 +63246,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automático"
+            "value": "Auto"
           }
         },
         "pt-PT": {
@@ -70932,7 +70932,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Traga a sua histórico"
+            "value": "Traga o seu histórico"
           }
         },
         "pt-PT": {
@@ -70996,7 +70996,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transmitir RH a partir deste telefone"
+            "value": "Transmitir FC a partir deste telefone"
           }
         },
         "pt-PT": {
@@ -71054,7 +71054,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A transmissão de RH está LIGADA. A sua pulseira anuncia a sua frequência cardíaca continuamente, o que mantém o rádio quente e descarrega a bateria mais rapidamente. Desligue-o quando não o estiver utilizando com outro dispositivo."
+            "value": "A transmissão de FC está LIGADA. A sua pulseira anuncia a sua frequência cardíaca continuamente, o que mantém o rádio quente e descarrega a bateria mais rapidamente. Desligue-o quando não o estiver utilizando com outro dispositivo."
           }
         },
         "pt-PT": {
@@ -76355,7 +76355,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recuperação cardiovascular do dia, numa escala de 0 a 100 (era de 0 a 21)."
+            "value": "Recuperação cardiovascular do dia, em uma escala de 0 a 100 (era de 0 a 21)."
           }
         },
         "pt-PT": {
@@ -78759,7 +78759,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A carga, o esforço e o descanso aumentam nas próximas noites de utilização."
+            "value": "A Recuperação, o Esforço e o Descanso aumentam nas próximas noites de utilização."
           }
         },
         "pt-PT": {
@@ -78823,7 +78823,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Carregar, Esforço, Sono, VFC, frequência cardíaca em repouso e ao vivo e braceleter a bateria num piscar de olhos."
+            "value": "Recuperação, Esforço, Sono, VFC, batimentos e bateria da pulseira de relance."
           }
         },
         "pt-PT": {
@@ -79527,7 +79527,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolha Claro, Escuro ou segue o seu sistema. Escuro é o característico quase preto; Claro mantém o mesmo visual limpo num tela luminoso."
+            "value": "Escolha Claro, Escuro ou segue o seu sistema. Escuro é o característico quase preto; Claro mantém o mesmo visual limpo em um tela luminoso."
           }
         },
         "pt-PT": {
@@ -81711,7 +81711,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Coach lê um resumo das suas últimas duas semanas, além das médias de 30 dias e dos treinos recentes, e depois responde numa linguagem simples. Experimente uma sugestão abaixo."
+            "value": "O Coach lê um resumo das suas últimas duas semanas, além das médias de 30 dias e dos treinos recentes, e depois responde em uma linguagem simples. Experimente uma sugestão abaixo."
           }
         },
         "pt-PT": {
@@ -87979,7 +87979,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não foi possível iniciar. Necessita de uma pulseira conectada e de uma frequência cardíaca em repouso."
+            "value": "Não foi possível iniciar. Precisa de uma pulseira conectada e de uma frequência cardíaca em repouso."
           }
         },
         "pt-PT": {
@@ -88631,7 +88631,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fisiologia atual, confiança nas pulseiras e controlos de sessão numa visualização de trabalho."
+            "value": "Fisiologia atual, confiança nas pulseiras e controles de sessão em uma visualização de trabalho."
           }
         },
         "pt-PT": {
@@ -96433,7 +96433,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Despeja as últimas 24 horas de fluxos de sensores descodificados por amostra (frequência cardíaca, R-R, movimento, passos, SpO₂, temperatura da pele, respiração, eventos) num único CSV. Tudo em %@, nada carregado. Compartilhe-o para ajudar a criar protótipos e testar algoritmos de sono, atividade e força."
+            "value": "Despeja as últimas 24 horas de fluxos de sensores descodificados por amostra (frequência cardíaca, R-R, movimento, passos, SpO₂, temperatura da pele, respiração, eventos) em um único CSV. Tudo em %@, nada carregado. Compartilhe-o para ajudar a criar protótipos e testar algoritmos de sono, atividade e força."
           }
         },
         "pt-PT": {
@@ -99746,7 +99746,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stream criptografado: controlos profundos e sincronização de histórico disponíveis."
+            "value": "Stream criptografado: controles profundos e sincronização de histórico disponíveis."
           }
         },
         "pt-PT": {
@@ -100871,7 +100871,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apenas para estimar, um RMSSD mais elevado enquanto estimulado significa geralmente que o seu ramo parassimpático de \"repouso\" está ativo. Não é uma leitura clínica; as tendências numa sessão são mais importantes do que qualquer número."
+            "value": "Apenas para estimar, um RMSSD mais elevado enquanto estimulado significa geralmente que o seu ramo parassimpático de \"repouso\" está ativo. Não é uma leitura clínica; as tendências em uma sessão são mais importantes do que qualquer número."
           }
         },
         "pt-PT": {
@@ -100935,7 +100935,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apenas estimativa: um RMSSD mais elevado enquanto estimulado significa, geralmente, que o seu ramo parassimpático de “repouso” está ativado. Não é uma leitura clínica; as tendências numa sessão são mais importantes do que qualquer número."
+            "value": "Apenas estimativa: um RMSSD mais elevado enquanto estimulado significa, geralmente, que o seu ramo parassimpático de “repouso” está ativado. Não é uma leitura clínica; as tendências em uma sessão são mais importantes do que qualquer número."
           }
         },
         "pt-PT": {
@@ -101715,7 +101715,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada batida, cada noite, cada dia, tecida numa imagem tranquila de ti. Bem-vindo ao Tup."
+            "value": "Cada batida, cada noite, cada dia, tecida em uma imagem tranquila de você. Bem-vindo ao Tup."
           }
         },
         "pt-PT": {
@@ -101850,7 +101850,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada métrica é uma aproximação não validada. Não uses o Tup para diagnosticar, tratar ou tomar decisões de saúde. Consulta sempre um profissional qualificado."
+            "value": "Cada métrica é uma aproximação não validada. Não use o Tup para diagnosticar, tratar ou tomar decisões de saúde. Consulte sempre um profissional qualificado."
           }
         },
         "pt-PT": {
@@ -102246,7 +102246,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toda a gente tem um ritmo respiratório (geralmente entre 4,5 e 7 respirações por minuto) em que o ritmo do coração oscila mais a cada respiração. Acompanhamo-lo através de alguns passos candidatos, medimos como o seu HRV responde e bloqueamos aquele que ressoa melhor para ti."
+            "value": "Toda a gente tem um ritmo respiratório (geralmente entre 4,5 e 7 respirações por minuto) em que o ritmo do coração oscila mais a cada respiração. Acompanhamo-lo através de alguns passos candidatos, medimos como o seu HRV responde e bloqueamos aquele que ressoa melhor para você."
           }
         },
         "pt-PT": {
@@ -102502,7 +102502,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tudo permanece em %@. Traga a sua histórico uma vez, então ela será sua."
+            "value": "Tudo permanece em %@. Traga o seu histórico uma vez, então ela será sua."
           }
         },
         "pt-PT": {
@@ -102573,7 +102573,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tudo fica neste Mac. Traga a sua histórico uma vez, depois será sua."
+            "value": "Tudo fica neste Mac. Traga o seu histórico uma vez, depois será sua."
           }
         },
         "pt-PT": {
@@ -105426,7 +105426,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sonda de sinalizadores de funcionalidade (#761 RE)"
+            "value": "Sonda de marcadores de funcionalidade (#761 RE)"
           }
         },
         "pt-PT": {
@@ -105490,7 +105490,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sonda de sinalizadores de funcionalidade (#761 RE)…"
+            "value": "Sonda de marcadores de funcionalidade (#761 RE)…"
           }
         },
         "pt-PT": {
@@ -105554,7 +105554,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Resultado da sonda de sinalizadores de funcionalidade (#761)"
+            "value": "Resultado da sonda de marcadores de funcionalidade (#761)"
           }
         },
         "pt-PT": {
@@ -110868,7 +110868,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zonas de RH"
+            "value": "Zonas de FC"
           }
         },
         "pt-PT": {
@@ -111584,7 +111584,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Treinadoring da zona de RH"
+            "value": "Orientação da zona de FC"
           }
         },
         "pt-PT": {
@@ -115001,7 +115001,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Variabilidade da frequência cardíaca como motor por trás da sua pontuação de carga."
+            "value": "Variabilidade da frequência cardíaca como motor por trás da sua pontuação de Recuperação."
           }
         },
         "pt-PT": {
@@ -116893,7 +116893,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Como é calculada a carga, o esforço e o descanso e como diferem do WHOOP."
+            "value": "Como é calculada a Recuperação, o Esforço e o Descanso e como diferem do WHOOP."
           }
         },
         "pt-PT": {
@@ -119615,7 +119615,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estou acordado"
+            "value": "Acordei"
           }
         },
         "pt-PT": {
@@ -120209,7 +120209,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se tiver extraído a chave de 16 bytes do seu anel de uma configuração anterior do Oura, o Tup pode comunicar com o anel com essa chave sem o redefinir, para que o aplicativo Oura também continue funcionando. O Tup não extrai chaves para ti e não o pode ajudar a encontrar uma. Se não souber o que isto significa, volte atrás e use a configuração padrão ou a importação de arquivos."
+            "value": "Se tiver extraído a chave de 16 bytes do seu anel de uma configuração anterior do Oura, o Tup pode comunicar com o anel com essa chave sem o redefinir, para que o aplicativo Oura também continue funcionando. O Tup não extrai chaves para você e não o pode ajudar a encontrar uma. Se não souber o que isto significa, volte atrás e use a configuração padrão ou a importação de arquivos."
           }
         },
         "pt-PT": {
@@ -121763,7 +121763,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Importe o seu histórico de treino de força de uma exportação Hevy CSV ou de uma exportação Liftosaur JSON. Cada treino transforma-se numa sessão de força com uma estimativa do volume de treino (peso x repetições). É um valor de volume, não uma tensão medida. Isso nunca muda o seu esforço."
+            "value": "Importe o seu histórico de treino de força de uma exportação Hevy CSV ou de uma exportação Liftosaur JSON. Cada treino transforma-se em uma sessão de força com uma estimativa do volume de treino (peso x repetições). É um valor de volume, não uma tensão medida. Isso nunca muda o seu esforço."
           }
         },
         "pt-PT": {
@@ -122095,7 +122095,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A importação substitui tudo o que está atualmente em %@. Os seus dados antigos são mantidos num arquivo secundário, apenas para garantir. O Tup precisa de ser reiniciado para que uma importação entre em vigor. O Export CSV grava um zip em formato WHOOP dos seus dias, sono, treinos e diário que reimporta para Tup no Mac, iPhone ou Android. As linhas computadas no dispositivo são marcadas como APPROXIMATE na coluna Origem; o backup completo permanece no caminho de restauro sem perdas."
+            "value": "A importação substitui tudo o que está atualmente em %@. Os seus dados antigos são mantidos em um arquivo secundário, apenas para garantir. O Tup precisa de ser reiniciado para que uma importação entre em vigor. O Export CSV grava um zip em formato WHOOP dos seus dias, sono, treinos e diário que reimporta para Tup no Mac, iPhone ou Android. As linhas computadas no dispositivo são marcadas como APPROXIMATE na coluna Origem; o backup completo permanece no caminho de restauro sem perdas."
           }
         },
         "pt-PT": {
@@ -122166,7 +122166,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A importação substitui tudo o que está atualmente neste Mac. Os seus dados antigos são mantidos num arquivo secundário, por precaução. O Tup precisa de ser reiniciado para que uma importação entre em vigor."
+            "value": "A importação substitui tudo o que está atualmente neste Mac. Os seus dados antigos são mantidos em um arquivo secundário, por precaução. O Tup precisa de ser reiniciado para que uma importação entre em vigor."
           }
         },
         "pt-PT": {
@@ -124276,7 +124276,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Está carregado e desgastado. O sensor necessita de contato com a pele para despertar."
+            "value": "Está carregado e desgastado. O sensor precisa de contato com a pele para despertar."
           }
         },
         "pt-PT": {
@@ -130400,7 +130400,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consola de corpo ao vivo"
+            "value": "Painel de corpo ao vivo"
           }
         },
         "pt-PT": {
@@ -130656,7 +130656,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O RH ao vivo funciona. Liberte a pulseira para desbloquear o vibração, os alarmes e a sincronização"
+            "value": "O FC ao vivo funciona. Liberte a pulseira para desbloquear o vibração, os alarmes e a sincronização"
           }
         },
         "pt-PT": {
@@ -130913,7 +130913,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A frequência cardíaca ao vivo já funciona numa pulseira WHOOP 5/MG. Estas sondagens vão mais longe e tentam extrair mais proveito disso. São suposições, desativados por defeito, e só tocam numa pulseira 5/MG, o WHOOP 4.0 nunca é afetado."
+            "value": "A frequência cardíaca ao vivo já funciona em uma pulseira WHOOP 5/MG. Estas sondagens vão mais longe e tentam extrair mais proveito disso. São suposições, desativados por padrão, e só tocam em uma pulseira 5/MG, o WHOOP 4.0 nunca é afetado."
           }
         },
         "pt-PT": {
@@ -130977,7 +130977,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A frequência cardíaca ao vivo já funciona numa pulseira WHOOP 5/MG. Estas sondagens vão mais longe e tentam extrair mais proveito disso. São suposições, desativados por defeito, e só tocam numa pulseira 5/MG. O WHOOP 4.0 nunca é afetado."
+            "value": "A frequência cardíaca ao vivo já funciona em uma pulseira WHOOP 5/MG. Estas sondagens vão mais longe e tentam extrair mais proveito disso. São suposições, desativados por padrão, e só tocam em uma pulseira 5/MG. O WHOOP 4.0 nunca é afetado."
           }
         },
         "pt-PT": {
@@ -131169,7 +131169,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A frequência cardíaca ao vivo está fluindo; os controlos completos de pulseira precisam de um vínculo criptografado."
+            "value": "A frequência cardíaca ao vivo está fluindo; os controles completos de pulseira precisam de um vínculo criptografado."
           }
         },
         "pt-PT": {
@@ -136148,7 +136148,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faz com que o seu WHOOP 5.0/MG anuncie o seu frequência cardíaca como um sensor Bluetooth HR padrão, para que um equipamento Garmin (Edge/watch), Zwift ou de academia possa utilizá-lo durante um treino. Aplicado na conexão seguinte (e imediatamente se ligado); escreve o flag whoop_live_hr_in_adv_ind_pkt da pulseira. Reversível. Apenas no lado do iPhone. Um Mac não pode gravar num 5/MG."
+            "value": "Faz com que o seu WHOOP 5.0/MG anuncie o seu frequência cardíaca como um sensor Bluetooth HR padrão, para que um equipamento Garmin (Edge/watch), Zwift ou de academia possa utilizá-lo durante um treino. Aplicado na conexão seguinte (e imediatamente se ligado); escreve o flag whoop_live_hr_in_adv_ind_pkt da pulseira. Reversível. Apenas no lado do iPhone. Um Mac não pode gravar em um 5/MG."
           }
         },
         "pt-PT": {
@@ -137476,7 +137476,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "RH máximo"
+            "value": "FC máximo"
           }
         },
         "pt-PT": {
@@ -138077,7 +138077,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "RH médio"
+            "value": "FC médio"
           }
         },
         "pt-PT": {
@@ -138939,7 +138939,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mín–máx normalizado · série esparsa alargada para além de %1$@ · %2$@"
+            "value": "Mín–máx normalizado · série esparsa alargada além de %1$@ · %2$@"
           }
         },
         "pt-PT": {
@@ -140429,7 +140429,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mova todos os seus dados Tup para outra máquina. A exportação guarda tudo (histórico, sono, treinos, configurações) num único arquivo que pode copiar; import substitui os dados de %@ por um backup."
+            "value": "Mova todos os seus dados Tup para outra máquina. A exportação guarda tudo (histórico, sono, treinos, configurações) em um único arquivo que pode copiar; import substitui os dados de %@ por um backup."
           }
         },
         "pt-PT": {
@@ -140500,7 +140500,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mova todos os seus dados Tup para outra máquina. A exportação guarda tudo, histórico, sono, treinos, configurações, num único arquivo que pode copiar; a importação substitui os dados deste Mac por um backup."
+            "value": "Mova todos os seus dados Tup para outra máquina. A exportação guarda tudo, histórico, sono, treinos, configurações, em um único arquivo que pode copiar; a importação substitui os dados deste Mac por um backup."
           }
         },
         "pt-PT": {
@@ -141624,7 +141624,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup pode funcionar apenas com um Apple Watch, sem necessidade de pulseira torácica. O relógio é o sensor; O Tup pensa no seu celular, calculando a carga, o descanso, o esforço e a idade de fitness a partir dos seus dados de saúde, tudo no dispositivo."
+            "value": "O Tup pode funcionar apenas com um Apple Watch, sem necessidade de pulseira torácica. O relógio é o sensor; O Tup pensa no seu celular, calculando a Recuperação, o Descanso, o Esforço e a idade de fitness a partir dos seus dados de saúde, tudo no dispositivo."
           }
         },
         "pt-PT": {
@@ -141694,7 +141694,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup pode bater no seu pulso quando o seu %@ precisar de ti. Não é necessário olhar para a tela."
+            "value": "O Tup pode bater no seu pulso quando o seu %@ precisar de você. Não é necessário olhar para a tela."
           }
         },
         "pt-PT": {
@@ -141904,7 +141904,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup oferece três pontuações diárias (Recuperação, Esforço e Sono), cada uma numa escala de 0 a 100. São criadas a partir dos sinais brutos da sua pulseira, utilizando ciência desportiva publicada e revista por pares, e computadas inteiramente no seu dispositivo. NÃO são pontuações WHOOP: não temos os algoritmos privados WHOOP e não pretendemos ter. Visam as mesmas três questões utilizando a ciência aberta, então geralmente rastrearão a direção do WHOOP, mas não combinarão número a número. E esse é o ponto."
+            "value": "O Tup oferece três pontuações diárias (Recuperação, Esforço e Sono), Recuperação e Descanso de 0 a 100, Esforço de 0 a 21. São criadas a partir dos sinais brutos da sua pulseira, utilizando ciência desportiva publicada e revista por pares, e computadas inteiramente no seu dispositivo. NÃO são pontuações WHOOP: não temos os algoritmos privados WHOOP e não pretendemos ter. Visam as mesmas três questões utilizando a ciência aberta, então geralmente rastrearão a direção do WHOOP, mas não combinarão número a número. E esse é o ponto."
           }
         },
         "pt-PT": {
@@ -141974,7 +141974,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup oferece três pontuações diárias (carga, esforço e descanso), cada uma numa escala de 0 a 100. São criadas a partir dos sinais brutos da sua pulseira, utilizando ciência desportiva publicada e revista por pares, e computadas inteiramente no seu dispositivo. NÃO são pontuações WHOOP: não temos os algoritmos privados WHOOP e não pretendemos ter. Visam as mesmas três questões utilizando a ciência aberta, então geralmente rastrearão a direção do WHOOP, mas não combinarão número a número. E esse é o ponto."
+            "value": "O Tup oferece três pontuações diárias (Recuperação, Esforço e Descanso), Recuperação e Descanso de 0 a 100, Esforço de 0 a 21. São criadas a partir dos sinais brutos da sua pulseira, utilizando ciência desportiva publicada e revista por pares, e computadas inteiramente no seu dispositivo. NÃO são pontuações WHOOP: não temos os algoritmos privados WHOOP e não pretendemos ter. Visam as mesmas três questões utilizando a ciência aberta, então geralmente rastrearão a direção do WHOOP, mas não combinarão número a número. E esse é o ponto."
           }
         },
         "pt-PT": {
@@ -142179,7 +142179,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup é gratuito e sempre será, nada está bloqueado. Custou dinheiro real e muitas horas não remuneradas para construir, e há um aplicativo para Windows, um aplicativo para Android e um aplicativo para iOS que quero lançar a seguir. Se for útil para ti e quiser ajudar com os custos de desenvolvimento e teste, mesmo algumas libras em criptografia realmente o mantêm em movimento e, honestamente, isso mantém-me motivado para continuar construindo."
+            "value": "O Tup é gratuito e sempre será, nada está bloqueado. Custou dinheiro real e muitas horas não remuneradas para construir, e há um aplicativo para Windows, um aplicativo para Android e um aplicativo para iOS que quero lançar a seguir. Se for útil para você e quiser ajudar com os custos de desenvolvimento e teste, mesmo algumas libras em criptografia realmente o mantêm em movimento e, honestamente, isso mantém-me motivado para continuar construindo."
           }
         },
         "pt-PT": {
@@ -142408,7 +142408,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup está abrindo os seus dados no dispositivo. As suas pulseiras emparelhadas aparecerão aqui em alguns instantes."
+            "value": "O Tup está abrindo os seus dados no dispositivo. As suas pulseiras pareadas aparecerão aqui em alguns instantes."
           }
         },
         "pt-PT": {
@@ -143670,7 +143670,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup armazena e alinha os números que introduz por ti. Não o testa, não lê os seus resultados, não dá conselhos médicos nem diagnostica nada."
+            "value": "O Tup armazena e alinha os números que introduz por você. Não o testa, não lê os seus resultados, não dá conselhos médicos nem diagnostica nada."
           }
         },
         "pt-PT": {
@@ -143740,7 +143740,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup armazena esta chave apenas neste dispositivo, no mesmo local em que armazena as suas bandas emparelhadas."
+            "value": "O Tup armazena esta chave apenas neste dispositivo, no mesmo local em que armazena as suas bandas pareadas."
           }
         },
         "pt-PT": {
@@ -143881,7 +143881,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup comunica com o firmware da sua pulseira através de um protocolo não oficial, mapeado de forma independente. Existe um risco residual para o dispositivo, os seus dados e a conexão aos serviços oficiais. Assumes esse risco."
+            "value": "O Tup comunica com o firmware da sua pulseira através de um protocolo não oficial, mapeado de forma independente. Existe um risco residual para o dispositivo, os seus dados e a conexão aos serviços oficiais. Você assume esse risco."
           }
         },
         "pt-PT": {
@@ -144155,7 +144155,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup reaprenderá a sua média normal a partir dos dados desta noite. A sua histórico é mantida e demora algumas noites a ser resolvida."
+            "value": "O Tup reaprenderá a sua média normal a partir dos dados desta noite. O seu histórico é mantida e demora algumas noites a ser resolvida."
           }
         },
         "pt-PT": {
@@ -145019,7 +145019,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Necessita de pelo menos 14 dias de histórico. Quando dois ou mais sinais se juntam, recebe um banner no painel e uma notificação, no máximo uma vez por dia."
+            "value": "Precisa de pelo menos 14 dias de histórico. Quando dois ou mais sinais se juntam, recebe um banner no painel e uma notificação, no máximo uma vez por dia."
           }
         },
         "pt-PT": {
@@ -145217,7 +145217,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Necessita do vínculo criptografado completo: feche o aplicativo oficial do WHOOP e pareie primeiro a pulseira com o Tup (um link apenas de RH ao vivo não pode realizar o desbloqueio)."
+            "value": "Necessita do vínculo criptografado completo: feche o aplicativo oficial do WHOOP e pareie primeiro a pulseira com o Tup (um link apenas de FC ao vivo não pode realizar o desbloqueio)."
           }
         },
         "pt-PT": {
@@ -147371,7 +147371,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sem pulseira torácica? Sem problemas. O Tup pode funcionar apenas com o seu Apple Watch. Lê os dados do seu relógio através do Apple Health e calcula a sua idade de carga, descanso, esforço e fitness aqui mesmo no seu celular. Tudo permanece no dispositivo."
+            "value": "Sem pulseira torácica? Sem problemas. O Tup pode funcionar apenas com o seu Apple Watch. Leia os dados do seu relógio através do Apple Health e calcula a sua Recuperação, Sono, Esforço e Idade de condicionamento aqui mesmo no seu celular. Tudo permanece no dispositivo."
           }
         },
         "pt-PT": {
@@ -148541,7 +148541,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sem leitura ao vivo. O treinadoring é pausado até que a pulseira volte."
+            "value": "Sem leitura ao vivo. O orientação é pausado até que a pulseira volte."
           }
         },
         "pt-PT": {
@@ -151646,7 +151646,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não afiliado, endossado ou ligado ao WHOOP. Software de interoperabilidade para o hardware que possui e os seus próprios dados. Usa-o apenas com um dispositivo de sua propriedade e não em violação de qualquer acordo que se lhe aplique. Não é um dispositivo médico."
+            "value": "Não afiliado, endossado ou ligado ao WHOOP. Software de interoperabilidade para o hardware que possui e os seus próprios dados. Use-o apenas com um dispositivo de sua propriedade e não em violação de qualquer acordo que se lhe aplique. Não é um dispositivo médico."
           }
         },
         "pt-PT": {
@@ -152164,7 +152164,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não há batidas limpas suficientes, fique quieto e tente novamente. %1$lld de %2$lld batidas sobreviveram à filtração (necessita de %3$lld)."
+            "value": "Não há batidas limpas suficientes, fique quieto e tente novamente. %1$lld de %2$lld batidas sobreviveram à filtração (precisa de %3$lld)."
           }
         },
         "pt-PT": {
@@ -155647,7 +155647,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desativado: apenas as suas métricas principais são partilhadas, não os seus padrões ou Lab Book."
+            "value": "Desativado: apenas as suas métricas principais são compartilhadas, não os seus padrões ou Lab Book."
           }
         },
         "pt-PT": {
@@ -155967,7 +155967,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os cópia de seguranças mais antigos para além deste número são removidos, os mais antigos em primeiro lugar (≈ este número de dias). Se os dados estiverem corrompidos, restaure os mais recentes."
+            "value": "Os cópia de seguranças mais antigos além deste número são removidos, os mais antigos em primeiro lugar (≈ este número de dias). Se os dados estiverem corrompidos, restaure os mais recentes."
           }
         },
         "pt-PT": {
@@ -156299,7 +156299,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "No iPhone, esta é uma versão transferida por sideload. Subscreva-o novamente a cada 7 dias num ID Apple gratuito (mais numa conta paga). Após a reinicialização do telefone, desbloqueie-o uma vez para que o Tup possa ler e sincronizar os seus dados."
+            "value": "No iPhone, esta é uma versão transferida por sideload. Subscreva-o novamente a cada 7 dias em um ID Apple gratuito (mais em uma conta paga). Após a reinicialização do telefone, desbloqueie-o uma vez para que o Tup possa ler e sincronizar os seus dados."
           }
         },
         "pt-PT": {
@@ -156632,7 +156632,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ativado, a sua recuperação, sono, VFC e treinos são partilhados com o fornecedor para treino personalizado."
+            "value": "Ativado, a sua recuperação, sono, VFC e treinos são compartilhados com o fornecedor para treino personalizado."
           }
         },
         "pt-PT": {
@@ -156952,7 +156952,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ligado: a sua carga, descanso, VFC e treinos são partilhados com o fornecedor para treino personalizado."
+            "value": "Ligado: a sua Recuperação, Descanso, VFC e treinos são compartilhados com o fornecedor para treino personalizado."
           }
         },
         "pt-PT": {
@@ -159043,7 +159043,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rastreadores opcionais, desativados por defeito. Ative-os para adicionar os seus cartões. Tudo permanece em %@."
+            "value": "Rastreadores opcionais, desativados por padrão. Ative-os para adicionar os seus cartões. Tudo permanece em %@."
           }
         },
         "pt-PT": {
@@ -159107,7 +159107,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leituras opcionais no dispositivo dos seus sinais noturnos. Cada um está desativado por defeito: apenas para sensibilização, nunca para diagnóstico."
+            "value": "Leituras opcionais no dispositivo dos seus sinais noturnos. Cada um está desativado por padrão: apenas para sensibilização, nunca para diagnóstico."
           }
         },
         "pt-PT": {
@@ -159369,7 +159369,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opcional: a sua VO₂max forma-se a partir de cerca de 4 noites de frequência cardíaca; a cintura torna-a mais precisa. A Idade do Fitness em si não precisa disso. Meça à volta do seu meio, no umbigo."
+            "value": "Opcional: a sua VO₂max forma-se a partir de cerca de 4 noites de frequência cardíaca; a cintura torna-a mais precisa. A Idade do Fitness em si não precisa disso. Meça em volta da cintura, na altura do umbigo."
           }
         },
         "pt-PT": {
@@ -163375,7 +163375,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolha um sinal wearable (FC em repouso, VFC, sono, carga, peso…) para o alinhar com este marcador. O Tup calcula a média do sinal sobre %@ antes de cada leitura."
+            "value": "Escolha um sinal wearable (FC em repouso, VFC, sono, Recuperação, peso…) para o alinhar com este marcador. O Tup calcula a média do sinal sobre %@ antes de cada leitura."
           }
         },
         "pt-PT": {
@@ -164347,7 +164347,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lê os pontos abaixo e confirma cada afirmação."
+            "value": "Leia os pontos abaixo e confirme cada afirmação."
           }
         },
         "pt-PT": {
@@ -164859,7 +164859,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poderes Recuperação, Esforço, Sono, Sono + Monitor de Saúde"
+            "value": "Gera Recuperação, Esforço, Sono, Sono + Monitor de Saúde"
           }
         },
         "pt-PT": {
@@ -164923,7 +164923,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esforço de poderes agora; Carregue e descanse assim que as noites suficientes e a descodificação forem confirmadas"
+            "value": "Gera Esforço agora; Recuperação e Sono"
           }
         },
         "pt-PT": {
@@ -164987,7 +164987,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Potencia o descanso, o esforço, a idade de condicionamento físico e os passos, bem como a carga assim que a recuperação é calibrada"
+            "value": "Potencia o descanso, o esforço, a idade de condicionamento físico e os passos, e também a Recuperação assim que a recuperação é calibrada"
           }
         },
         "pt-PT": {
@@ -165051,7 +165051,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alimenta a consola ao vivo + Esforço. Sem Recuperação, descanso ou sono"
+            "value": "Alimenta a painel ao vivo + Esforço. Sem Recuperação, descanso ou sono"
           }
         },
         "pt-PT": {
@@ -167974,7 +167974,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SONO"
+            "value": "DESCANSO"
           }
         },
         "pt-PT": {
@@ -168970,7 +168970,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Classificado, ciente do atraso: quais dos seus hábitos realmente movem a sua carga, para além da sua resposta pessoal à dose de álcool/cafeína."
+            "value": "Classificado, ciente do atraso: quais dos seus hábitos realmente mexem com a sua Recuperação, além da sua resposta pessoal à dose de álcool/cafeína."
           }
         },
         "pt-PT": {
@@ -169489,7 +169489,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compartilhe novamente a sua frequência cardíaca ao vivo via Bluetooth como um sensor de frequência cardíaca padrão, para que uma esteira de academia, bicicleta, Zwift, Peloton ou qualquer aplicativo de fitness nas proximidades possa lê-la. Apenas Bluetooth local. Nada sai de %@. Desativado por defeito."
+            "value": "Compartilhe novamente a sua frequência cardíaca ao vivo via Bluetooth como um sensor de frequência cardíaca padrão, para que uma esteira de academia, bicicleta, Zwift, Peloton ou qualquer aplicativo de fitness nas proximidades possa lê-la. Apenas Bluetooth local. Nada sai de %@. Desativado por padrão."
           }
         },
         "pt-PT": {
@@ -172785,7 +172785,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gravar frames de papagaios-do-mar num arquivo"
+            "value": "Gravar frames de papagaios-do-mar em um arquivo"
           }
         },
         "pt-PT": {
@@ -173169,7 +173169,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra um treino de máquina ao vivo, com pontuação de esforço do RH quando a máquina reporta que"
+            "value": "Registra um treino de máquina ao vivo, com pontuação de esforço do FC quando a máquina reporta que"
           }
         },
         "pt-PT": {
@@ -173566,7 +173566,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A recuperação, pontuação de carga do Tup, é liderada pela variabilidade da frequência cardíaca medida em relação à sua média normal pessoal. Uma pulseira torácica transmite dados de batimento a batimento de forma densa durante toda a noite, para que possa aprender esta média normal rapidamente. Em vez disso, um Apple Watch faz uma amostragem da VFC, uma mão cheia de leituras durante o dia e durante a noite, então o sinal é real, mas mais esparso."
+            "value": "A recuperação, pontuação de Recuperação do Tup, é liderada pela variabilidade da frequência cardíaca medida em relação à sua média normal pessoal. Uma pulseira torácica transmite dados de batimento a batimento de forma densa durante toda a noite, para que possa aprender esta média normal rapidamente. Em vez disso, um Apple Watch faz uma amostragem da VFC, uma mão cheia de leituras durante o dia e durante a noite, então o sinal é real, mas mais esparso."
           }
         },
         "pt-PT": {
@@ -173694,7 +173694,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recuperação, esforço e sono num relance"
+            "value": "Recuperação, esforço e sono em um relance"
           }
         },
         "pt-PT": {
@@ -176144,7 +176144,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Substitui o separador Hoje pelo redesenho do protótipo. Desligue-o a qualquer momento para voltar ao painel clássico. Lê os mesmos dados ao vivo da sua pulseira."
+            "value": "Substitui o aba Hoje pelo redesenho do protótipo. Desligue-o a qualquer momento para voltar ao painel clássico. Leia os mesmos dados ao vivo da sua pulseira."
           }
         },
         "pt-PT": {
@@ -176464,7 +176464,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alternativas de nível de pesquisa/ajustes de precisão. Ativação, desativada por defeito, não clínica."
+            "value": "Alternativas de nível de pesquisa/ajustes de precisão. Ativação, desativada por padrão, não clínica."
           }
         },
         "pt-PT": {
@@ -177718,7 +177718,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descanse RH"
+            "value": "FC em repouso"
           }
         },
         "pt-PT": {
@@ -178364,7 +178364,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reiniciado quando recalibraste em %@; não precisa de tocar novamente."
+            "value": "Reiniciado quando você recalibrou em %@; não precisa de tocar novamente."
           }
         },
         "pt-PT": {
@@ -178428,7 +178428,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reinicia a acumulação de aproximadamente 4 noites para Recuperação e a sua média normal de VFC a partir desta noite. Usa-o se uma má primeira semana prejudicar a sua média normal. A sua histórico permanece."
+            "value": "Reinicia a acumulação de aproximadamente 4 noites para Recuperação e a sua média normal de VFC a partir desta noite. Use-o se uma má primeira semana prejudicar a sua média normal. O seu histórico permanece."
           }
         },
         "pt-PT": {
@@ -180052,7 +180052,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revê cada bloqueio de vigília pontuado em busca de evidências reais de se levantar (cadência de marcha, mudança na posição do corpo) em vez de apenas um aumento da frequência cardíaca. Um bloco de vigília sem locomoção e com uma postura estável – uma noite quente, uma breve reviravolta – regressa ao sono leve; uma verdadeira roupa é posta de lado. Verifica automaticamente quantos detalhes de movimento a sua pulseira realmente registrou e permanece desligada numa noite muito escassa para confiar (firmware WHOOP 4.0 mais antigo, principalmente). Desativado por defeito; entra em vigor nas próximas noites encenadas."
+            "value": "Revê cada bloqueio de vigília pontuado em busca de evidências reais de se levantar (cadência de marcha, mudança na posição do corpo) em vez de apenas um aumento da frequência cardíaca. Um bloco de vigília sem locomoção e com uma postura estável – uma noite quente, uma breve reviravolta – regressa ao sono leve; uma verdadeira roupa é posta de lado. Verifica automaticamente quantos detalhes de movimento a sua pulseira realmente registrou e permanece desligada em uma noite muito escassa para confiar (firmware WHOOP 4.0 mais antigo, principalmente). Desativado por padrão; entra em vigor nas próximas noites encenadas."
           }
         },
         "pt-PT": {
@@ -181496,7 +181496,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Executa o stream apenas durante o horário de silêncio (das 22h às 7h por defeito), reduzindo aproximadamente para metade o custo da bateria. As leituras do Estresse Diurno serão mais esparsas, uma vez que o Estresse lê esta transmissão ao vivo."
+            "value": "Executa o stream apenas durante o horário de silêncio (das 22h às 7h por padrão), reduzindo aproximadamente para metade o custo da bateria. As leituras do Estresse Diurno serão mais esparsas, uma vez que o Estresse lê esta transmissão ao vivo."
           }
         },
         "pt-PT": {
@@ -182992,7 +182992,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A mesma ideia de carga cardiovascular do Day Strain do WHOOP (0–21). Redimensionámos o topo da escala de 21 para 100, para que todas as três pontuações partilhem uma escala. Os degraus não se moveram, então 100 é tão raro como 21,0."
+            "value": "A mesma ideia de carga cardiovascular do Day Strain do WHOOP (0–21). Mudamos o topo da escala de 21 para 100, para que todas as três pontuações compartilhem uma escala. Os degraus não se moveram, então 100 é tão raro como 21,0."
           }
         },
         "pt-PT": {
@@ -183376,7 +183376,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guarde um backup completo numa pasta à sua escolha - aponte-o para o Google Drive, iCloud ou Dropbox para tincronização fora do dispositivo."
+            "value": "Guarde um backup completo em uma pasta à sua escolha - aponte-o para o Google Drive, iCloud ou Dropbox para tincronização fora do dispositivo."
           }
         },
         "pt-PT": {
@@ -184104,7 +184104,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guarda cada fotograma 5/MG em bruto (com carimbo de data/hora e frequência cardíaca ao vivo) num arquivo JSON que pode compartilhar para ajudar a mapear o layout biométrico. Isto grava apenas os quadros da pulseira já enviada (nunca grava na sua pulseira), por isso é seguro deixá-la ligada. Exporte o arquivo e anexe-o a um problema de mapeamento de protocolo."
+            "value": "Guarda cada fotograma 5/MG em bruto (com carimbo de data/hora e frequência cardíaca ao vivo) em um arquivo JSON que pode compartilhar para ajudar a mapear o layout biométrico. Isto grava apenas os quadros da pulseira já enviada (nunca grava na sua pulseira), por isso é seguro deixá-la ligada. Exporte o arquivo e anexe-o a um problema de mapeamento de protocolo."
           }
         },
         "pt-PT": {
@@ -184175,7 +184175,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guarda cada fotograma 5/MG em bruto (com carimbo de data/hora e frequência cardíaca ao vivo) num arquivo JSON que pode compartilhar para ajudar a mapear o layout biométrico. Este grava apenas os quadros da pulseira já enviada, nunca grava na sua pulseira, por isso é seguro deixá-lo ligado. Exporte o arquivo e anexe-o a um problema de mapeamento de protocolo."
+            "value": "Guarda cada fotograma 5/MG em bruto (com carimbo de data/hora e frequência cardíaca ao vivo) em um arquivo JSON que pode compartilhar para ajudar a mapear o layout biométrico. Este grava apenas os quadros da pulseira já enviada, nunca grava na sua pulseira, por isso é seguro deixá-lo ligado. Exporte o arquivo e anexe-o a um problema de mapeamento de protocolo."
           }
         },
         "pt-PT": {
@@ -184706,7 +184706,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A varredura liga-se a %@. Para parear ou mudar de pulseira, abra Dispositivos."
+            "value": "A busca conecta com %@. Para parear ou mudar de pulseira, abra Dispositivos."
           }
         },
         "pt-PT": {
@@ -204772,7 +204772,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toque num dia para atualizar"
+            "value": "Toque em um dia para atualizar"
           }
         },
         "pt-PT": {
@@ -204836,7 +204836,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toque numa bebida para a editar ou use a lixeira para a apagar."
+            "value": "Toque em uma bebida para a editar ou use a lixeira para a apagar."
           }
         },
         "pt-PT": {
@@ -204900,7 +204900,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toque num estágio para comparar com o seu típico de 30 dias."
+            "value": "Toque em um estágio para comparar com o seu típico de 30 dias."
           }
         },
         "pt-PT": {
@@ -204964,7 +204964,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toque num treino para obter detalhes · toque em ••• para o renomear, editar ou apagar."
+            "value": "Toque em um treino para obter detalhes · toque em ••• para o renomear, editar ou apagar."
           }
         },
         "pt-PT": {
@@ -206414,7 +206414,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O WHOOP MG tem elétrodos de ECG no fecho. Isto desbloqueia, na tela «Dispositivos», uma sonda restrita e executada à mão que pede à pulseira para iniciar o seu subsistema de ECG e registra tudo o que voltar. Apenas MG — um WHOOP 5.0 normal não tem elétrodos, e o Tup recusa enviar a menos que a sua pulseira se identifique como MG. Ninguém confirmou que uma pulseira cumpra estes comandos, por isso pode simplesmente não fazer nada. Ativa primeiro «Gravar frames de papagaios-do-mar num arquivo», abaixo, se quiseres uma captura completa ao nível dos bytes para compartilhar."
+            "value": "O WHOOP MG tem elétrodos de ECG no fecho. Isto desbloqueia, na tela «Dispositivos», uma sonda restrita e executada à mão que pede à pulseira para iniciar o seu subsistema de ECG e registra tudo o que voltar. Apenas MG — um WHOOP 5.0 normal não tem elétrodos, e o Tup recusa enviar a menos que a sua pulseira se identifique como MG. Ninguém confirmou que uma pulseira cumpra estes comandos, por isso pode simplesmente não fazer nada. Ativa primeiro «Gravar frames de papagaios-do-mar em um arquivo», abaixo, se quiseres uma captura completa ao nível dos bytes para compartilhar."
           }
         },
         "pt-PT": {
@@ -207526,7 +207526,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O seu fio ao longo do tempo."
+            "value": "Sua evolução ao longo do tempo."
           }
         },
         "pt-PT": {
@@ -208133,7 +208133,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estas são sondagens experimentais, desativadas por defeito. Os controlos WHOOP 5/MG mais completos e a exportação CSV do sensor bruto ainda estão disponíveis em Configurações em Diagnóstico."
+            "value": "Estas são sondagens experimentais, desativadas por padrão. Os controles WHOOP 5/MG mais completos e a exportação CSV do sensor bruto ainda estão disponíveis em Configurações em Diagnóstico."
           }
         },
         "pt-PT": {
@@ -209424,7 +209424,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta é uma versão sideload, instalada fora da App Store. Precisa de ser assinado novamente periodicamente: aproximadamente a cada 7 dias num ID Apple gratuito, cerca de um ano numa conta de programador paga."
+            "value": "Esta é uma versão sideload, instalada fora da App Store. Precisa de ser assinado novamente periodicamente: aproximadamente a cada 7 dias em um ID Apple gratuito, cerca de um ano em uma conta de programador paga."
           }
         },
         "pt-PT": {
@@ -210141,7 +210141,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este é diferente dos outros controlos de ECG: é uma configuração escrita na pulseira e permanece lá depois de te desligares, até a voltares a alterar."
+            "value": "Este é diferente dos outros controles de ECG: é uma configuração escrita na pulseira e permanece lá depois de desconectar, até a voltares a alterar."
           }
         },
         "pt-PT": {
@@ -210333,7 +210333,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Isto reinicia a acumulação de aproximadamente 4 noites para a Recuperação e a sua média normal de VFC. A sua histórico permanece."
+            "value": "Isto reinicia a acumulação de aproximadamente 4 noites para a Recuperação e a sua média normal de VFC. O seu histórico permanece."
           }
         },
         "pt-PT": {
@@ -210397,7 +210397,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Isto reinicia a acumulação de aproximadamente 4 noites para a Recuperação e a sua média normal de VFC. A sua histórico permanece. Usa-o se uma má primeira semana, como usá-lo durante uma doença, definir a sua média normal."
+            "value": "Isto reinicia a acumulação de aproximadamente 4 noites para a Recuperação e a sua média normal de VFC. O seu histórico permanece. Use-o se uma má primeira semana, como usá-lo durante uma doença, definir a sua média normal."
           }
         },
         "pt-PT": {
@@ -210979,7 +210979,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este permanece no seu dispositivo. Nunca é carregado, nunca é sincronizado, nunca é partilhado."
+            "value": "Este permanece no seu dispositivo. Nunca é carregado, nunca é sincronizado, nunca é compartilhado."
           }
         },
         "pt-PT": {
@@ -212137,7 +212137,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para obter os seus dados do Apple Health de qualquer forma: importe um arquivo . zip de exportação do Health em fontes de dados ou ative a exportação de atalhos para alimentar os dados do sua pulseira no Health sem o direito. (Uma versão instalada da App Store ou assinada com uma conta paga de programador da Apple liga-se diretamente.)"
+            "value": "Para obter os seus dados do Apple Health de qualquer forma: importe um arquivo . zip de exportação do Health em fontes de dados ou ative a exportação de atalhos para alimentar os dados da sua pulseira no Health sem o direito. (Uma versão instalada da App Store ou assinada com uma conta paga de programador da Apple conecta direto.)"
           }
         },
         "pt-PT": {
@@ -217011,7 +217011,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usa-o apenas com um dispositivo que possuis, para leres os seus próprios dados. A decisão de o usar, incluindo qualquer efeito na sua conta WHOOP, assinatura, dispositivo ou garantia, é sua e o risco é só seu."
+            "value": "Use-o apenas com um dispositivo que seja seu, para ler os seus próprios dados. A decisão de o usar, incluindo qualquer efeito na sua conta WHOOP, assinatura, dispositivo ou garantia, é sua e o risco é só seu."
           }
         },
         "pt-PT": {
@@ -219282,7 +219282,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O WHOOP 5.0/MG liga-se a um dispositivo de cada vez. Primeiro, desemparelhe-o a partir do aplicativo oficial WHOOP."
+            "value": "O WHOOP 5.0/MG conecta a um aparelho por vez. Primeiro, desemparelhe-o a partir do aplicativo oficial WHOOP."
           }
         },
         "pt-PT": {
@@ -219608,7 +219608,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As pulseiras WHOOP 5/MG fornecem uma nova aplicativo apenas para frequência cardíaca ao vivo. O aplicativo oficial ativa os fluxos mais profundos (HR de alta taxa + movimento + histórico) escrevendo um conjunto de sinalizadores de recursos, uma sequência documentada por dois projetos independentes. Com isto ativado, o botão abaixo envia esta sequência exata para a sua pulseira. Ao contrário de tudo aqui, grava na pulseira, mas é reversível (apenas altera os dados que a pulseira escolha emitir) e é a mesma coisa que o aplicativo oficial faz. Experimental: pode não fazer nada no seu firmware. Apenas iPhone/Android. Um Mac não pode gravar num 5/MG."
+            "value": "As pulseiras WHOOP 5/MG fornecem uma nova aplicativo apenas para frequência cardíaca ao vivo. O aplicativo oficial ativa os fluxos mais profundos (HR de alta taxa + movimento + histórico) escrevendo um conjunto de marcadores de recursos, uma sequência documentada por dois projetos independentes. Com isto ativado, o botão abaixo envia esta sequência exata para a sua pulseira. Ao contrário de tudo aqui, grava na pulseira, mas é reversível (apenas altera os dados que a pulseira escolha emitir) e é a mesma coisa que o aplicativo oficial faz. Experimental: pode não fazer nada no seu firmware. Apenas iPhone/Android. Um Mac não pode gravar em um 5/MG."
           }
         },
         "pt-PT": {
@@ -220075,7 +220075,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As pulseiras WHOOP não aparecem nas configurações do sistema do macOS → Bluetooth. Anunciam num perfil personalizado que apenas aplicativos como o Tup podem encontrar, por isso não há nada para parear lá e não deve tentar."
+            "value": "As pulseiras WHOOP não aparecem nas configurações do sistema do macOS → Bluetooth. Anunciam em um perfil personalizado que apenas aplicativos como o Tup podem encontrar, por isso não há nada para parear lá e não deve tentar."
           }
         },
         "pt-PT": {
@@ -220145,7 +220145,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As pulseiras WHOOP não aparecem nas configurações Bluetooth do seu %@. Anunciam num perfil personalizado que apenas aplicativos como o Tup podem encontrar, por isso não há nada para parear lá e não deve tentar."
+            "value": "As pulseiras WHOOP não aparecem nas configurações Bluetooth do seu %@. Anunciam em um perfil personalizado que apenas aplicativos como o Tup podem encontrar, por isso não há nada para parear lá e não deve tentar."
           }
         },
         "pt-PT": {
@@ -222415,7 +222415,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comparámos a frequência cardíaca em repouso e a VFC de hoje com a sua média normal de 30 dias. Uma FC em repouso acima do normal e uma VFC abaixo do normal aumentam a pontuação, sinais clássicos de que o corpo está ativado. A mudança combinada é mapeada numa escala de 0 a 3: 0 é calmo, 1,5 fica na média normal, 3 é altamente ativado."
+            "value": "Comparamos a frequência cardíaca em repouso e a VFC de hoje com a sua média normal de 30 dias. Uma FC em repouso acima do normal e uma VFC abaixo do normal aumentam a pontuação, sinais clássicos de que o corpo está ativado. A mudança combinada é mapeada em uma escala de 0 a 3: 0 é calmo, 1,5 fica na média normal, 3 é altamente ativado."
           }
         },
         "pt-PT": {
@@ -222485,7 +222485,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comparámos a frequência cardíaca em repouso e a VFC de hoje com a sua média normal de 30 dias. Uma FC em repouso acima do normal e uma VFC abaixo do normal aumentam a pontuação, sinais clássicos de que o corpo está ativado. A mudança combinada é mapeada numa escala de 0 a 3: 0 é calmo, 1,5 está na média normal, 3 é altamente ativado."
+            "value": "Comparamos a frequência cardíaca em repouso e a VFC de hoje com a sua média normal de 30 dias. Uma FC em repouso acima do normal e uma VFC abaixo do normal aumentam a pontuação, sinais clássicos de que o corpo está ativado. A mudança combinada é mapeada em uma escala de 0 a 3: 0 é calmo, 1,5 está na média normal, 3 é altamente ativado."
           }
         },
         "pt-PT": {
@@ -225531,7 +225531,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quando o Tup reconstrói a frequência cardíaca a partir da forma de onda ótica do WHOOP 5/MG v26 (os segundos em que a pulseira não armazenou qualquer FC), refine o pico de autocorrelação com um ajuste de sublag parabólico para que a estimativa não seja quantizada em passos de aproximadamente 16 bpm perto de uma FC elevada. Preenche apenas segundos que a pulseira nunca reportou; nunca substitui um HR armazenado. Apenas 5/MG, desativado por defeito."
+            "value": "Quando o Tup reconstrói a frequência cardíaca a partir da forma de onda ótica do WHOOP 5/MG v26 (os segundos em que a pulseira não armazenou qualquer FC), refine o pico de autocorrelação com um ajuste de sublag parabólico para que a estimativa não seja quantizada em passos de aproximadamente 16 bpm perto de uma FC elevada. Preenche apenas segundos que a pulseira nunca reportou; nunca substitui um HR armazenado. Apenas 5/MG, desativado por padrão."
           }
         },
         "pt-PT": {
@@ -227466,7 +227466,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ligue as ações do Tup num Back-Tap, numa automação de foco ou num atalho mais longo. Por exemplo, toque duas vezes na parte de trás do seu iPhone para movimentar a pulseira."
+            "value": "Ligue as ações do Tup em um Back-Tap, em uma automação de foco ou em um atalho mais longo. Por exemplo, toque duas vezes na parte de trás do seu iPhone para movimentar a pulseira."
           }
         },
         "pt-PT": {
@@ -228393,7 +228393,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A entrega do pulso ainda não está ativa, é necessário um pequeno observador no dispositivo (que vem numa atualização) para ler as notificações do macOS. Tudo fica neste Mac. As suas escolhas estão salvas agora e serão aplicadas automaticamente assim que a entrega for enviada."
+            "value": "A entrega do pulso ainda não está ativa, é necessário um pequeno observador no dispositivo (que vem em uma atualização) para ler as notificações do macOS. Tudo fica neste Mac. As suas escolhas estão salvas agora e serão aplicadas automaticamente assim que a entrega for enviada."
           }
         },
         "pt-PT": {
@@ -228457,7 +228457,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A administração do pulso ainda não está ativa. Necessita de um pequeno observador no dispositivo (vindo numa atualização) para ler as notificações do macOS. Tudo fica neste Mac. As suas escolhas estão salvas agora e serão aplicadas automaticamente assim que a entrega for enviada."
+            "value": "A administração do pulso ainda não está ativa. Precisa de um pequeno observador no dispositivo (vindo em uma atualização) para ler as notificações do macOS. Tudo fica neste Mac. As suas escolhas estão salvas agora e serão aplicadas automaticamente assim que a entrega for enviada."
           }
         },
         "pt-PT": {
@@ -229243,7 +229243,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pode ainda trazer os seus dados importando uma exportação de Saúde de fontes de dados. Uma versão da App Store ou assinada com uma conta paga de programador da Apple liga-se diretamente."
+            "value": "Pode ainda trazer os seus dados importando uma exportação de Saúde de fontes de dados. Uma versão da App Store ou assinada com uma conta paga de programador da Apple conecta direto."
           }
         },
         "pt-PT": {
@@ -229307,7 +229307,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantiveste-te na zona. Exatamente onde o dia pedia."
+            "value": "Você se manteve na zona. Exatamente onde o dia pedia."
           }
         },
         "pt-PT": {
@@ -229709,7 +229709,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Está carregando cerca de %1$@ de excedente sobre %2$@. Dormiu para além da sua necessidade em equilíbrio. Bem à frente."
+            "value": "Está carregando cerca de %1$@ de excedente sobre %2$@. Dormiu além da sua necessidade em equilíbrio. Bem à frente."
           }
         },
         "pt-PT": {
@@ -230623,7 +230623,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A sua pontuação de carga aprende uma base pessoal a partir da variabilidade da frequência cardíaca, da frequência cardíaca em repouso e muito mais ao longo do tempo. Se uma má primeira semana desencadeou isto, pode reaprender esta noite. A sua histórico permanece."
+            "value": "A sua pontuação de Recuperação aprende uma base pessoal a partir da variabilidade da frequência cardíaca, da frequência cardíaca em repouso e muito mais ao longo do tempo. Se uma má primeira semana desencadeou isto, pode reaprender esta noite. O seu histórico permanece."
           }
         },
         "pt-PT": {
@@ -230879,7 +230879,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua semana num olhar."
+            "value": "Sua semana em um olhar."
           }
         },
         "pt-PT": {
@@ -231339,7 +231339,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A sua carga cardiovascular. O Tup transforma cada segundo de frequência cardíaca num impulso de treino utilizando zonas de reserva de frequência cardíaca (Karvonen), pondera mais o tempo em zonas mais difíceis (Edwards/Banister) e coloca-o numa escala logarítmica de 0 a 100, de modo que os dias fáceis se tornam baixos e um dia completo se aproxima de 100, o que continua sendo genuinamente raro. Uma longa caminhada com pouco cardio ainda conta, através de um piso de degraus/energia ativa."
+            "value": "A sua carga cardiovascular. O Tup transforma cada segundo de frequência cardíaca em um impulso de treino utilizando zonas de reserva de frequência cardíaca (Karvonen), pondera mais o tempo em zonas mais fortes (Edwards/Banister) e coloca-o em uma escala logarítmica de 0 a 100, de modo que os dias fáceis se tornam baixos e um dia completo se aproxima de 100, o que continua sendo genuinamente raro. Uma longa caminhada com pouco cardio ainda conta, através de um piso de degraus/energia ativa."
           }
         },
         "pt-PT": {
@@ -231531,7 +231531,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A sua curva é preenchida à medida que a pulseira descarrega a sua histórico."
+            "value": "A sua curva é preenchida à medida que a pulseira descarrega o seu histórico."
           }
         },
         "pt-PT": {
@@ -232003,7 +232003,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A sua frequência cardíaca ao vivo está trabalhando a partir da pulseira, e a carga, o esforço e o descanso aumentam a partir dela durante as próximas noites de utilização, aumentando à medida que aprende a sua média normal. Quer o seu histórico completo instantaneamente? Importe a sua exportação WHOOP em fontes de dados e esta será preenchida em cerca de um minuto."
+            "value": "A sua frequência cardíaca ao vivo está trabalhando a partir da pulseira, e a Recuperação, o Esforço e o Descanso aumentam a partir dela durante as próximas noites de utilização, aumentando à medida que aprende a sua média normal. Quer o seu histórico completo instantaneamente? Importe a sua exportação WHOOP em fontes de dados e esta será preenchida em cerca de um minuto."
           }
         },
         "pt-PT": {
@@ -233194,7 +233194,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A sua pulseira está pareada · %lld%% de bateria."
+            "value": "Sua pulseira está pareada · %lld%% de bateria."
           }
         },
         "pt-PT": {
@@ -233450,7 +233450,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O despertador da pulseira e o lembrete de encerramento noturno, num só lugar."
+            "value": "O despertador da pulseira e o lembrete de encerramento noturno, em um só lugar."
           }
         },
         "pt-PT": {
@@ -235605,7 +235605,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "avg %@"
+            "value": "média %@"
           }
         },
         "pt-PT": {
@@ -250818,7 +250818,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A sua pulseira registrou pouco movimento durante a noite (comum na WHOOP 4.0), por isso esta noite pode ter sido subdetectada e o total de sono pode parecer curto. Certifica-te de que a pulseira sincronizou totalmente; os valores são mantidos como estão."
+            "value": "A sua pulseira registrou pouco movimento durante a noite (comum na WHOOP 4.0), por isso esta noite pode ter sido subdetectada e o total de sono pode parecer curto. Certifique-se de que a pulseira sincronizou totalmente; os valores são mantidos como estão."
           }
         },
         "pt-PT": {
@@ -250946,7 +250946,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apenas %lld%% da janela desta noite tem dados de fases. Os totais de fases cobrem apenas essa parte da noite."
+            "value": "Só %lld%% desta noite tem dados de fases. Os totais valem só para essa parte."
           }
         },
         "pt-PT": {
@@ -255200,7 +255200,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opcional. Usa a sua própria foto por trás de cada separador, em vez do céu do ciclo do dia. Permanece em %@ e nunca é enviada. Combina-a com «Cartões transparentes» acima para a deixar transparecer."
+            "value": "Opcional. Usa a sua própria foto por trás de cada aba, em vez do céu do ciclo do dia. Permanece em %@ e nunca é enviada. Combina-a com «Cartões transparentes» acima para a deixar transparecer."
           }
         },
         "pt-PT": {
@@ -255974,7 +255974,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zonas de RH personalizadas"
+            "value": "Zonas de FC personalizadas"
           }
         },
         "pt-PT": {
@@ -261404,7 +261404,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fica numa faixa confortável; nunca forces retenções."
+            "value": "Fica em uma faixa confortável; nunca forces retenções."
           }
         },
         "pt-PT": {
@@ -261544,7 +261544,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se te sentir tonto ou mal, para e respira normalmente."
+            "value": "Se você se sentir tonto ou mal, para e respira normalmente."
           }
         },
         "pt-PT": {
@@ -261754,7 +261754,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salta se estiver grávida, com tonturas ou hipertensão não controlada. Para se te estiver a forçar."
+            "value": "Salta se estiver grávida, com tonturas ou hipertensão não controlada. Para se estiver forçando."
           }
         },
         "pt-PT": {
@@ -261894,7 +261894,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avançado. Evita se estiver grávida, com problemas cardiovasculares ou te sentir mal. Não é aconselhamento médico."
+            "value": "Avançado. Evita se estiver grávida, com problemas cardiovasculares ou se sentir mal. Não é aconselhamento médico."
           }
         },
         "pt-PT": {
@@ -262664,7 +262664,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clássico 4-7-8: inspiração nasal calma 4, retenção 7, expiração longa pela boca 8. Muitas vezes para abrandar. Começa com poucos ciclos; para se te sentir leve na cabeça."
+            "value": "Clássico 4-7-8: inspiração nasal calma 4, retenção 7, expiração longa pela boca 8. Muitas vezes para abrandar. Começa com poucos ciclos; para se você se sentir leve na cabeça."
           }
         },
         "pt-PT": {
@@ -262944,7 +262944,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Respiração profunda com pausa curta: inspira 4 s, segura 2 s, expira 6 s. Pelo nariz quando puder, enche os pulmões sem forçar e deixa a expiração mais longa abrandar-te."
+            "value": "Respiração profunda com pausa curta: inspira 4 s, segura 2 s, expira 6 s. Pelo nariz quando puder, enche os pulmões sem forçar e deixa a expiração mais longa acalmar você."
           }
         },
         "pt-PT": {
@@ -263224,7 +263224,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um ciclo inspirado em Tummo com tempos médios: expiração forçada curta, retenção vazia, inspiração lenta, retenção cheia, expiração lenta. Avançado e intenso — mantém sessões curtas e para se te estiver a forçar."
+            "value": "Um ciclo inspirado em Tummo com tempos médios: expiração forçada curta, retenção vazia, inspiração lenta, retenção cheia, expiração lenta. Avançado e intenso — mantém sessões curtas e para se estiver forçando."
           }
         },
         "pt-PT": {
@@ -263504,7 +263504,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O trabalho estilo holotropico é contínuo, muitas vezes respiração ligada rápida num contexto acompanhado. O Tup só oferece timer e educação — não um auto-pacer — porque a intensidade varia muito e normalmente é facilitada."
+            "value": "O trabalho estilo holotropico é contínuo, muitas vezes respiração ligada rápida em um contexto acompanhado. O Tup só oferece timer e educação — não um auto-pacer — porque a intensidade varia muito e normalmente é facilitada."
           }
         },
         "pt-PT": {
@@ -263644,7 +263644,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Respiração conscientemente ligada (CCB): inspira e expira num ciclo contínuo sem retenção no topo nem no fundo. Encontra um ritmo confortável — a conexão importa mais do que a intensidade. A prática típica é cerca de 15 minutos, duas vezes por dia. Regular é o ritmo inicial sustentável; Mid um arranque mais rápido para rondas posteriores; Punching Through só quando precisa de ultrapassar sonolência ou bloqueio (não é o padrão para principiantes)."
+            "value": "Respiração conscientemente ligada (CCB): inspira e expira em um ciclo contínuo sem retenção no topo nem no fundo. Encontra um ritmo confortável — a conexão importa mais do que a intensidade. A prática típica é cerca de 15 minutos, duas vezes por dia. Regular é o ritmo inicial sustentável; Mid um arranque mais rápido para rondas posteriores; Punching Through só quando precisa de ultrapassar sonolência ou bloqueio (não é o padrão para principiantes)."
           }
         },
         "pt-PT": {
@@ -263714,7 +263714,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Respiração conscientemente ligada (CCB): inspira e expira num ciclo contínuo sem retenção no topo nem no fundo. Encontra um ritmo confortável — a conexão importa mais do que a intensidade. A prática típica é cerca de 15 minutos, duas vezes por dia. Regular é o ritmo inicial sustentável; Mid um arranque mais rápido para rondas posteriores; Punching Through só quando precisa de ultrapassar sonolência ou bloqueio (não é o padrão para principiantes)."
+            "value": "Respiração conscientemente ligada (CCB): inspira e expira em um ciclo contínuo sem retenção no topo nem no fundo. Encontra um ritmo confortável — a conexão importa mais do que a intensidade. A prática típica é cerca de 15 minutos, duas vezes por dia. Regular é o ritmo inicial sustentável; Mid um arranque mais rápido para rondas posteriores; Punching Through só quando precisa de ultrapassar sonolência ou bloqueio (não é o padrão para principiantes)."
           }
         },
         "pt-PT": {
@@ -264644,7 +264644,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sincroniza em segundo plano a cada hora em vez de a cada 15 minutos, seja qual for a carga da pulseira — menos religações é a maior economia numa WHOOP 4.0. Nada se perde: a pulseira guarda tudo e entrega em lotes maiores. A sincronização manual continua imediata e a frequência cardíaca ao vivo não é afetada."
+            "value": "Sincroniza em segundo plano a cada hora em vez de a cada 15 minutos, seja qual for a carga da pulseira — menos religações é a maior economia em uma WHOOP 4.0. Nada se perde: a pulseira guarda tudo e entrega em lotes maiores. A sincronização manual continua imediata e a frequência cardíaca ao vivo não é afetada."
           }
         },
         "pt-PT": {
@@ -264842,7 +264842,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pulseira continua salvando os dados sozinha, por isso nada se perde — o Tup apenas fala com ela menos vezes para durar até a poderes carregar."
+            "value": "A pulseira continua salvando os dados sozinha, por isso nada se perde — o Tup apenas fala com ela menos vezes para durar até você poder carregar."
           }
         },
         "pt-PT": {
@@ -265110,7 +265110,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pontua o Esforço numa curva de intensidade exponencial (TRIMP de Banister) em vez das zonas de frequência cardíaca predefinidas (Edwards). A padrão não conta nada abaixo de metade da sua reserva de frequência cardíaca, por isso uma hora de musculação — em que as séries duras se compensam com os descansos — pode pontuar quase zero. A curva exponencial não tem limiar e pondera muito mais os esforços curtos e intensos. Volta a pontuar o seu histórico e ambas as escalas atingem o mesmo máximo. Desativado por padrão."
+            "value": "Pontua o Esforço em uma curva de intensidade exponencial (TRIMP de Banister) em vez das zonas de frequência cardíaca predefinidas (Edwards). A padrão não conta nada abaixo de metade da sua reserva de frequência cardíaca, por isso uma hora de musculação — em que as séries duras se compensam com os descansos — pode pontuar quase zero. A curva exponencial não tem limiar e pondera muito mais os esforços curtos e intensos. Volta a pontuar o seu histórico e ambas as escalas atingem o mesmo máximo. Desativado por padrão."
           }
         },
         "pt-PT": {
@@ -265180,7 +265180,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma carga cardiovascular a partir do tempo nas zonas de frequência cardíaca (TRIMP de Edwards): cada zona é ponderada para que as mais difíceis contem mais, resumido num valor diário. Nas Configurações existe uma alternativa exponencial (Banister) que valoriza mais os esforços curtos e intensos."
+            "value": "Uma carga cardiovascular a partir do tempo nas zonas de frequência cardíaca (TRIMP de Edwards): cada zona é ponderada para que as mais difíceis contem mais, resumido em um valor diário. Nas Configurações existe uma alternativa exponencial (Banister) que valoriza mais os esforços curtos e intensos."
           }
         },
         "pt-PT": {
@@ -266615,7 +266615,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As pulseiras WHOOP 5/MG fornecem uma nova aplicativo apenas para frequência cardíaca ao vivo. O aplicativo oficial ativa os fluxos mais profundos (HR de alta taxa + movimento + histórico) escrevendo um conjunto de sinalizadores de recursos, uma sequência documentada por dois projetos independentes. Com isto ativado, o botão abaixo envia esta sequência exata para a sua pulseira. Ao contrário de tudo aqui, grava na pulseira, mas é reversível (apenas altera os dados que a pulseira emite) e é a mesma coisa que o aplicativo oficial faz. Experimental: pode não fazer nada no seu firmware."
+            "value": "As pulseiras WHOOP 5/MG fornecem uma nova aplicativo apenas para frequência cardíaca ao vivo. O aplicativo oficial ativa os fluxos mais profundos (HR de alta taxa + movimento + histórico) escrevendo um conjunto de marcadores de recursos, uma sequência documentada por dois projetos independentes. Com isto ativado, o botão abaixo envia esta sequência exata para a sua pulseira. Ao contrário de tudo aqui, grava na pulseira, mas é reversível (apenas altera os dados que a pulseira emite) e é a mesma coisa que o aplicativo oficial faz. Experimental: pode não fazer nada no seu firmware."
           }
         },
         "pt-PT": {
@@ -270961,7 +270961,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desativado: nada é gerado nem enviado num agendamento."
+            "value": "Desativado: nada é gerado nem enviado em um agendamento."
           }
         },
         "pt-PT": {
@@ -274609,7 +274609,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ligado: a sua carga, descanso, VFC e treinos são enviados ao fornecedor, cada treino com o esporte, duração, distância e frequência cardíaca."
+            "value": "Ligado: a sua Recuperação, Descanso, VFC e treinos são enviados ao fornecedor, cada treino com o esporte, duração, distância e frequência cardíaca."
           }
         },
         "pt-PT": {
@@ -274801,7 +274801,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta hora não te acorda. Só decide quando aparece o lembrete da noite."
+            "value": "Esta hora não acorda você. Só decide quando aparece o lembrete da noite."
           }
         },
         "pt-PT": {
@@ -277310,6 +277310,2967 @@
           "stringUnit": {
             "state": "translated",
             "value": "O Tup é uma versão modificada do NOOP, um projeto de código aberto."
+          }
+        }
+      }
+    },
+    "WHOOP Blue": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azul WHOOP"
+          }
+        }
+      }
+    },
+    "Ocean": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oceano"
+          }
+        }
+      }
+    },
+    "Midnight": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meia-noite"
+          }
+        }
+      }
+    },
+    "Frosted": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fosco"
+          }
+        }
+      }
+    },
+    "Fit": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustar"
+          }
+        }
+      }
+    },
+    "Stretch": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esticar"
+          }
+        }
+      }
+    },
+    "Tile": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir"
+          }
+        }
+      }
+    },
+    "Battery %@%%": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria %@%%"
+          }
+        }
+      }
+    },
+    "Heart": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coração"
+          }
+        }
+      }
+    },
+    "HR Zones 1-3": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonas de FC 1 a 3"
+          }
+        }
+      }
+    },
+    "HR Zones 4-5": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonas de FC 4 e 5"
+          }
+        }
+      }
+    },
+    "Band Sleep State": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono visto pela pulseira"
+          }
+        }
+      }
+    },
+    "Charge / Effort / Rest": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperação / Esforço / Descanso"
+          }
+        }
+      }
+    },
+    "Recovery Vitals": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinais da recuperação"
+          }
+        }
+      }
+    },
+    "Your Cards": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus cartões"
+          }
+        }
+      }
+    },
+    "Refresh battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar bateria"
+          }
+        }
+      }
+    },
+    "Your strap is bonded · %@%% battery.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua pulseira está pareada · %@%% de bateria."
+          }
+        }
+      }
+    },
+    "Newer WHOOP band with live data and history sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHOOP mais nova, com dados ao vivo e histórico"
+          }
+        }
+      }
+    },
+    "Use Tup with your watch": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use o Tup com o seu relógio"
+          }
+        }
+      }
+    },
+    "Your watch, Tup's brain": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu relógio, o cérebro do Tup"
+          }
+        }
+      }
+    },
+    "Haptics": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibração"
+          }
+        }
+      }
+    },
+    "Choose which in-session cues buzz your wrist during a breathing session, timer, or workout.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha o que faz a pulseira vibrar durante respiração, cronômetro ou treino."
+          }
+        }
+      }
+    },
+    "Breathing pacer": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ritmo da respiração"
+          }
+        }
+      }
+    },
+    "Buzz each inhale and exhale during a breathing or resonance session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibra a cada inspiração e expiração."
+          }
+        }
+      }
+    },
+    "Interval timer": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cronômetro de intervalos"
+          }
+        }
+      }
+    },
+    "Buzz on each interval change.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibra a cada troca de intervalo."
+          }
+        }
+      }
+    },
+    "Live Session cues": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisos da sessão ao vivo"
+          }
+        }
+      }
+    },
+    "Coaching buzzes during a live workout session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibrações de orientação durante o treino."
+          }
+        }
+      }
+    },
+    "Workout start & end": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Início e fim do treino"
+          }
+        }
+      }
+    },
+    "A buzz confirms a workout starting and saving.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibra quando o treino começa e quando é salvo."
+          }
+        }
+      }
+    },
+    "Suppress auto-nudges overnight (10pm-7am).": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem avisos automáticos à noite (22h às 7h)."
+          }
+        }
+      }
+    },
+    "Predictive runtime warning": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviso antecipado de bateria"
+          }
+        }
+      }
+    },
+    "An early \"recharge tonight\" heads-up when the strap has about a day of estimated runtime left, at most once per discharge cycle. Turn off to keep only the 15% warning.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisa para carregar hoje quando resta cerca de um dia de bateria. Desligue para manter só o aviso de 15%."
+          }
+        }
+      }
+    },
+    "No folder selected": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma pasta escolhida"
+          }
+        }
+      }
+    },
+    "Using Tup's folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usando a pasta do Tup"
+          }
+        }
+      }
+    },
+    "No deep sleep detected": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum sono profundo detectado"
+          }
+        }
+      }
+    },
+    "The Deep sleep HRV window needs a night with deep-stage sleep to score Charge. Switch to Whole night in Settings, or wait for a night with more deep sleep.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A opção \"Sono profundo\" precisa de uma noite com sono profundo para calcular a Recuperação. Mude para \"Noite inteira\" nas Configurações ou espere outra noite."
+          }
+        }
+      }
+    },
+    "Recovery %@ percent": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperação %@ por cento"
+          }
+        }
+      }
+    },
+    "Recovery %lld percent": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperação %lld por cento"
+          }
+        }
+      }
+    },
+    "Recovery calibrating, %@ of %@ nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperação calibrando, %@ de %@ noites"
+          }
+        }
+      }
+    },
+    "Recovery calibrating, %@ of %lld nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperação calibrando, %@ de %lld noites"
+          }
+        }
+      }
+    },
+    "Recovery calibrating, %lld of %@ nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperação calibrando, %lld de %@ noites"
+          }
+        }
+      }
+    },
+    "Recovery calibrating, %lld of %lld nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperação calibrando, %lld de %lld noites"
+          }
+        }
+      }
+    },
+    "Recovery, no data yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperação, ainda sem dados"
+          }
+        }
+      }
+    },
+    "Strenuous": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intenso"
+          }
+        }
+      }
+    },
+    "Sleep performance not available": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono indisponível"
+          }
+        }
+      }
+    },
+    "Sleep performance %@ percent": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono %@ por cento"
+          }
+        }
+      }
+    },
+    "Sleep performance %lld percent": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono %lld por cento"
+          }
+        }
+      }
+    },
+    "Sleep performance %@ percent. %@ slept, %@ needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono %@ por cento. %@ dormidas, %@ necessárias"
+          }
+        }
+      }
+    },
+    "Sleep performance %@ percent. %@ slept, %lld needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono %@ por cento. %@ dormidas, %lld necessárias"
+          }
+        }
+      }
+    },
+    "Sleep performance %@ percent. %lld slept, %@ needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono %@ por cento. %lld dormidas, %@ necessárias"
+          }
+        }
+      }
+    },
+    "Sleep performance %@ percent. %lld slept, %lld needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono %@ por cento. %lld dormidas, %lld necessárias"
+          }
+        }
+      }
+    },
+    "Sleep performance %lld percent. %@ slept, %@ needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono %lld por cento. %@ dormidas, %@ necessárias"
+          }
+        }
+      }
+    },
+    "Sleep performance %lld percent. %@ slept, %lld needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono %lld por cento. %@ dormidas, %lld necessárias"
+          }
+        }
+      }
+    },
+    "Sleep performance %lld percent. %lld slept, %@ needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono %lld por cento. %lld dormidas, %@ necessárias"
+          }
+        }
+      }
+    },
+    "Sleep performance %lld percent. %lld slept, %lld needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desempenho do sono %lld por cento. %lld dormidas, %lld necessárias"
+          }
+        }
+      }
+    },
+    "Estimated, updated weekly": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimativa, atualizada toda semana"
+          }
+        }
+      }
+    },
+    "Oura history import": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar histórico da Oura"
+          }
+        }
+      }
+    },
+    "A one-time import of your own Oura history over the Oura API. Runs only when you tap it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa uma vez o seu histórico da Oura. Só acontece quando você toca."
+          }
+        }
+      }
+    },
+    "1 paired": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 pareada"
+          }
+        }
+      }
+    },
+    "%@ paired": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pareadas"
+          }
+        }
+      }
+    },
+    "%lld paired": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pareadas"
+          }
+        }
+      }
+    },
+    "Data kept": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados mantidos"
+          }
+        }
+      }
+    },
+    "Connected, but not paired": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectada, mas não pareada"
+          }
+        }
+      }
+    },
+    "This strap doesn’t send SpO₂ over Bluetooth. Import a WHOOP export or Health Connect to see it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta pulseira não envia SpO₂ por Bluetooth. Importe os dados da WHOOP para ver."
+          }
+        }
+      }
+    },
+    "This strap sends no raw respiration stream. Your estimated respiratory rate appears on the Health screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta pulseira não envia a respiração bruta. A estimativa aparece na tela Saúde."
+          }
+        }
+      }
+    },
+    "still": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parado"
+          }
+        }
+      }
+    },
+    "asleep": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dormindo"
+          }
+        }
+      }
+    },
+    "Zone %@ · %@%%": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona %@ · %@%%"
+          }
+        }
+      }
+    },
+    "Zone %@ · %lld%%": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona %@ · %lld%%"
+          }
+        }
+      }
+    },
+    "Zone %lld · %@%%": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona %lld · %@%%"
+          }
+        }
+      }
+    },
+    "At least 1 year younger than your age": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelo menos 1 ano mais jovem que a sua idade"
+          }
+        }
+      }
+    },
+    "At least %@ years younger than your age": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelo menos %@ anos mais jovem que a sua idade"
+          }
+        }
+      }
+    },
+    "At least %lld years younger than your age": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelo menos %lld anos mais jovem que a sua idade"
+          }
+        }
+      }
+    },
+    "%@ or younger": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ou menos"
+          }
+        }
+      }
+    },
+    "%lld or younger": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ou menos"
+          }
+        }
+      }
+    },
+    "At least 1 year older than your age": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelo menos 1 ano mais velho que a sua idade"
+          }
+        }
+      }
+    },
+    "At least %@ years older than your age": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelo menos %@ anos mais velho que a sua idade"
+          }
+        }
+      }
+    },
+    "At least %lld years older than your age": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelo menos %lld anos mais velho que a sua idade"
+          }
+        }
+      }
+    },
+    "%@ or older": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ou mais"
+          }
+        }
+      }
+    },
+    "%lld or older": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ou mais"
+          }
+        }
+      }
+    },
+    "Add your age and sex below and we can show your Fitness Age.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe idade e sexo abaixo para ver a sua Idade de condicionamento."
+          }
+        }
+      }
+    },
+    "1 more night of wear and we can show your Fitness Age.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta 1 noite de uso para mostrar a sua Idade de condicionamento."
+          }
+        }
+      }
+    },
+    "1 more night of wear, plus your age and sex below, and we can show your Fitness Age.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta 1 noite de uso, além de idade e sexo abaixo, para mostrar a sua Idade de condicionamento."
+          }
+        }
+      }
+    },
+    "%@ more nights of wear and we can show your Fitness Age.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %@ noites de uso para mostrar a sua Idade de condicionamento."
+          }
+        }
+      }
+    },
+    "%lld more nights of wear and we can show your Fitness Age.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %lld noites de uso para mostrar a sua Idade de condicionamento."
+          }
+        }
+      }
+    },
+    "%@ more nights of wear, plus your age and sex below, and we can show your Fitness Age.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %@ noites de uso, além de idade e sexo abaixo, para mostrar a sua Idade de condicionamento."
+          }
+        }
+      }
+    },
+    "%lld more nights of wear, plus your age and sex below, and we can show your Fitness Age.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %lld noites de uso, além de idade e sexo abaixo, para mostrar a sua Idade de condicionamento."
+          }
+        }
+      }
+    },
+    "Refresh Fitness Age now": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar a Idade de condicionamento agora"
+          }
+        }
+      }
+    },
+    "Vitality %@ out of 100": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitalidade %@ de 100"
+          }
+        }
+      }
+    },
+    "Vitality %lld out of 100": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitalidade %lld de 100"
+          }
+        }
+      }
+    },
+    "%@%% of today's goal": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@%% da meta de hoje"
+          }
+        }
+      }
+    },
+    "Progress toward today's goal": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progresso da meta de hoje"
+          }
+        }
+      }
+    },
+    "Clear %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar %@"
+          }
+        }
+      }
+    },
+    "Clear %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar %lld"
+          }
+        }
+      }
+    },
+    "New item group": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupo do novo item"
+          }
+        }
+      }
+    },
+    "Choose a markers CSV file to import": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha um arquivo CSV de exames"
+          }
+        }
+      }
+    },
+    "That file is too large for a markers CSV import.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esse arquivo é grande demais."
+          }
+        }
+      }
+    },
+    "No usable rows found. Check the file has date, marker and value columns.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada aproveitável. Confira se o arquivo tem colunas de data, marcador e valor."
+          }
+        }
+      }
+    },
+    "Imported %@ readings (%@ markers)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ leituras importadas (%@ marcadores)"
+          }
+        }
+      }
+    },
+    "Imported %@ readings (%lld markers)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ leituras importadas (%lld marcadores)"
+          }
+        }
+      }
+    },
+    "Imported %lld readings (%@ markers)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld leituras importadas (%@ marcadores)"
+          }
+        }
+      }
+    },
+    "Imported %lld readings (%lld markers)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld leituras importadas (%lld marcadores)"
+          }
+        }
+      }
+    },
+    "Streaming": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transmitindo"
+          }
+        }
+      }
+    },
+    "Authenticated ring stream": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transmissão autenticada do anel"
+          }
+        }
+      }
+    },
+    "Average HR must be 25-250 bpm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A FC média deve ficar entre 25 e 250 bpm."
+          }
+        }
+      }
+    },
+    "Calories must be 0-20,000.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As calorias devem ficar entre 0 e 20.000."
+          }
+        }
+      }
+    },
+    "No measured temperature for these nights — showing the difference from your baseline instead. A re-score refills temperatures for nights that have one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem temperatura medida nestas noites. Mostrando a diferença para o seu normal."
+          }
+        }
+      }
+    },
+    "Only nights with a measured temperature are shown — the others only have a baseline difference.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só aparecem noites com temperatura medida."
+          }
+        }
+      }
+    },
+    "yes": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sim"
+          }
+        }
+      }
+    },
+    "partly": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "em parte"
+          }
+        }
+      }
+    },
+    "Some variation": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alguma variação"
+          }
+        }
+      }
+    },
+    "More varied": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais variado"
+          }
+        }
+      }
+    },
+    "No clear reading": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem leitura clara"
+          }
+        }
+      }
+    },
+    "Your cardiovascular load. NOOP turns every second of heart rate into a training-impulse using heart-rate-reserve zones (Karvonen), weights time in harder zones more heavily (Edwards / Banister), and places it on a logarithmic 0-100 scale, so easy days sit low and an all-out day approaches 100, which stays genuinely rare. A long walk with little cardio still counts, through a steps / active-energy floor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your cardiovascular load. Tup turns every second of heart rate into a training-impulse using heart-rate-reserve zones (Karvonen), weights time in harder zones more heavily (Edwards / Banister), and places it on a logarithmic 0-100 scale, so easy days sit low and an all-out day approaches 100, which stays genuinely rare. A long walk with little cardio still counts, through a steps / active-energy floor."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O quanto o seu coração trabalhou no dia. O Tup olha cada segundo de batimento e dá mais peso ao tempo nas zonas mais fortes. Dias leves ficam baixos e chegar perto do máximo é raro."
+          }
+        }
+      }
+    },
+    "Same cardiovascular-load idea as WHOOP's Day Strain (0-21). We rescaled the top of the ladder from 21 to 100 so all three scores share one scale. The rungs didn't move, so a 100 is as rare as a 21.0 was.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mesma ideia do Day Strain da WHOOP, de 0 a 21. Chegar a 21 é muito raro."
+          }
+        }
+      }
+    },
+    "How sure is Tup?  ·  Solid · Building · Calibrating": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanta certeza o Tup tem?  ·  Sólido · Formando · Calibrando"
+          }
+        }
+      }
+    },
+    "Date of birth, age %@ years": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data de nascimento, %@ anos"
+          }
+        }
+      }
+    },
+    "Date of birth, age %lld years": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data de nascimento, %lld anos"
+          }
+        }
+      }
+    },
+    "Trend chart style": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilo do gráfico de tendência"
+          }
+        }
+      }
+    },
+    "Reduce motion in Tup": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reduzir animações no Tup"
+          }
+        }
+      }
+    },
+    "How Tup works": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como o Tup funciona"
+          }
+        }
+      }
+    },
+    "Using Tup on iPhone": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usando o Tup no iPhone"
+          }
+        }
+      }
+    },
+    "Marked: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado: %@"
+          }
+        }
+      }
+    },
+    "Marked: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado: %lld"
+          }
+        }
+      }
+    },
+    "You've effectively met your current sleep need across %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você praticamente atingiu o sono necessário em %@."
+          }
+        }
+      }
+    },
+    "You've effectively met your current sleep need across %lld.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você praticamente atingiu o sono necessário em %lld."
+          }
+        }
+      }
+    },
+    "Add about %@ to your base sleep target tonight. Meeting that complete sleep need clears the displayed debt; recent shortfalls carry forward at a reduced weight.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durma cerca de %@ a mais que a sua meta hoje para zerar a dívida de sono mostrada."
+          }
+        }
+      }
+    },
+    "Add about %lld to your base sleep target tonight. Meeting that complete sleep need clears the displayed debt; recent shortfalls carry forward at a reduced weight.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durma cerca de %lld a mais que a sua meta hoje para zerar a dívida de sono mostrada."
+          }
+        }
+      }
+    },
+    "Sleep deleted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono apagado."
+          }
+        }
+      }
+    },
+    "Sleep deleted. Tup won't detect sleep between %@ and %@ again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono apagado. O Tup não vai mais detectar sono entre %@ e %@."
+          }
+        }
+      }
+    },
+    "Sleep deleted. Tup won't detect sleep between %@ and %lld again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono apagado. O Tup não vai mais detectar sono entre %@ e %lld."
+          }
+        }
+      }
+    },
+    "Sleep deleted. Tup won't detect sleep between %lld and %@ again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono apagado. O Tup não vai mais detectar sono entre %lld e %@."
+          }
+        }
+      }
+    },
+    "Sleep deleted. Tup won't detect sleep between %lld and %lld again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono apagado. O Tup não vai mais detectar sono entre %lld e %lld."
+          }
+        }
+      }
+    },
+    "Undo sleep deletion": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desfazer"
+          }
+        }
+      }
+    },
+    "raw on-device stages": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fases calculadas no iPhone"
+          }
+        }
+      }
+    },
+    "stages approximate (on-device)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fases aproximadas"
+          }
+        }
+      }
+    },
+    "%@ in bed · %@ efficiency · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ na cama · %@ de eficiência · %@"
+          }
+        }
+      }
+    },
+    "%@ in bed · %@ efficiency · %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ na cama · %@ de eficiência · %lld"
+          }
+        }
+      }
+    },
+    "%@ in bed · %lld efficiency · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ na cama · %lld de eficiência · %@"
+          }
+        }
+      }
+    },
+    "%@ in bed · %lld efficiency · %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ na cama · %lld de eficiência · %lld"
+          }
+        }
+      }
+    },
+    "%lld in bed · %@ efficiency · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld na cama · %@ de eficiência · %@"
+          }
+        }
+      }
+    },
+    "%lld in bed · %@ efficiency · %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld na cama · %@ de eficiência · %lld"
+          }
+        }
+      }
+    },
+    "%lld in bed · %lld efficiency · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld na cama · %lld de eficiência · %@"
+          }
+        }
+      }
+    },
+    "%lld in bed · %lld efficiency · %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld na cama · %lld de eficiência · %lld"
+          }
+        }
+      }
+    },
+    "Only %@%% of this night's window has stage data. The stage totals cover only that part of the night.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só %@%% desta noite tem dados de fases. Os totais valem só para essa parte."
+          }
+        }
+      }
+    },
+    "above your usual": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "acima do seu normal"
+          }
+        }
+      }
+    },
+    "below your usual": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "abaixo do seu normal"
+          }
+        }
+      }
+    },
+    "about your usual": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "perto do seu normal"
+          }
+        }
+      }
+    },
+    "Notifications are off": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As notificações estão desligadas"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes"
+          }
+        }
+      }
+    },
+    "Daily 0-3 proxy": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nota do dia, de 0 a 3"
+          }
+        }
+      }
+    },
+    "Requested": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedido"
+          }
+        }
+      }
+    },
+    "Connected live": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectada ao vivo"
+          }
+        }
+      }
+    },
+    "searching": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "procurando"
+          }
+        }
+      }
+    },
+    "movement": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "movimento"
+          }
+        }
+      }
+    },
+    "Last frame": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último dado"
+          }
+        }
+      }
+    },
+    "HRV %@%% over baseline": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VFC %@%% acima do normal"
+          }
+        }
+      }
+    },
+    "HRV %@%% under baseline": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VFC %@%% abaixo do normal"
+          }
+        }
+      }
+    },
+    "%@%% Charge": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@%% de Recuperação"
+          }
+        }
+      }
+    },
+    "%@-%@  ·  1 day": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-%@  ·  1 dia"
+          }
+        }
+      }
+    },
+    "%@-%lld  ·  1 day": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-%lld  ·  1 dia"
+          }
+        }
+      }
+    },
+    "%lld-%@  ·  1 day": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-%@  ·  1 dia"
+          }
+        }
+      }
+    },
+    "%lld-%lld  ·  1 day": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-%lld  ·  1 dia"
+          }
+        }
+      }
+    },
+    "%@-%@  ·  %@ days": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-%@  ·  %@ dias"
+          }
+        }
+      }
+    },
+    "%@-%@  ·  %lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-%@  ·  %lld dias"
+          }
+        }
+      }
+    },
+    "%@-%lld  ·  %@ days": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-%lld  ·  %@ dias"
+          }
+        }
+      }
+    },
+    "%@-%lld  ·  %lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-%lld  ·  %lld dias"
+          }
+        }
+      }
+    },
+    "%lld-%@  ·  %@ days": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-%@  ·  %@ dias"
+          }
+        }
+      }
+    },
+    "%lld-%@  ·  %lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-%@  ·  %lld dias"
+          }
+        }
+      }
+    },
+    "%lld-%lld  ·  %@ days": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-%lld  ·  %@ dias"
+          }
+        }
+      }
+    },
+    "%lld-%lld  ·  %lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-%lld  ·  %lld dias"
+          }
+        }
+      }
+    },
+    "Opens the full Charge metric.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre a Recuperação completa."
+          }
+        }
+      }
+    },
+    "Opens the full %@ metric.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre %@ completo."
+          }
+        }
+      }
+    },
+    "Opens the full %lld metric.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre %lld completo."
+          }
+        }
+      }
+    },
+    "Uncalibrated": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem calibração"
+          }
+        }
+      }
+    },
+    "Raw SpO₂": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SpO₂ bruto"
+          }
+        }
+      }
+    },
+    "No raw SpO₂ decode for the night": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem SpO₂ bruto nesta noite"
+          }
+        }
+      }
+    },
+    "phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "celular"
+          }
+        }
+      }
+    },
+    "Effort %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço %@ %@"
+          }
+        }
+      }
+    },
+    "Effort %@ %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço %@ %lld"
+          }
+        }
+      }
+    },
+    "Effort %lld %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço %lld %@"
+          }
+        }
+      }
+    },
+    "Effort %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço %lld %lld"
+          }
+        }
+      }
+    },
+    "Choose a workout": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha um treino"
+          }
+        }
+      }
+    },
+    "Pick an activity to begin recording heart rate, effort, peak, and average.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha a atividade para gravar batimento, esforço, pico e média."
+          }
+        }
+      }
+    },
+    "Search workouts": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar treinos"
+          }
+        }
+      }
+    },
+    "Name the merged session": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dê um nome ao treino unido"
+          }
+        }
+      }
+    },
+    "These sessions have no sport label yet. Pick one for the merged session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estes treinos ainda não têm esporte. Escolha um para o treino unido."
+          }
+        }
+      }
+    },
+    "Merge": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unir"
+          }
+        }
+      }
+    },
+    "All sports": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os esportes"
+          }
+        }
+      }
+    },
+    "Filter by sport": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrar por esporte"
+          }
+        }
+      }
+    },
+    "All sources": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas as fontes"
+          }
+        }
+      }
+    },
+    "Filter by source": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrar por fonte"
+          }
+        }
+      }
+    },
+    "Clear filters": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar filtros"
+          }
+        }
+      }
+    },
+    " · filtered": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · filtrado"
+          }
+        }
+      }
+    },
+    "Typical effort %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço típico %@"
+          }
+        }
+      }
+    },
+    "Typical effort %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço típico %lld"
+          }
+        }
+      }
+    },
+    "Typical effort, no data": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço típico, sem dados"
+          }
+        }
+      }
+    },
+    "Select": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecionar"
+          }
+        }
+      }
+    },
+    "Finish selecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concluir seleção"
+          }
+        }
+      }
+    },
+    "Select sessions to merge or delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione treinos para unir ou apagar"
+          }
+        }
+      }
+    },
+    "Merge (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unir (%@)"
+          }
+        }
+      }
+    },
+    "Merge (%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unir (%lld)"
+          }
+        }
+      }
+    },
+    "Delete (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar (%@)"
+          }
+        }
+      }
+    },
+    "Delete (%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar (%lld)"
+          }
+        }
+      }
+    },
+    "Double-tap to select": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque duas vezes para selecionar"
+          }
+        }
+      }
+    },
+    "Imported history can't be merged": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histórico importado não pode ser unido"
+          }
+        }
+      }
+    },
+    "Effort %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço %@"
+          }
+        }
+      }
+    },
+    "Effort %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço %lld"
+          }
+        }
+      }
+    },
+    "no Effort recorded": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sem Esforço gravado"
+          }
+        }
+      }
+    },
+    "%@. Imported, can't be merged.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. Importado, não pode ser unido."
+          }
+        }
+      }
+    },
+    "%lld. Imported, can't be merged.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld. Importado, não pode ser unido."
+          }
+        }
+      }
+    },
+    "%@. Selected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. Selecionado."
+          }
+        }
+      }
+    },
+    "%lld. Selected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld. Selecionado."
+          }
+        }
+      }
+    },
+    "%@. Not selected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. Não selecionado."
+          }
+        }
+      }
+    },
+    "%lld. Not selected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld. Não selecionado."
+          }
+        }
+      }
+    },
+    "%@ in bed · %@%% efficiency": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ na cama · %@%% de eficiência"
+          }
+        }
+      }
+    },
+    "%lld in bed · %@%% efficiency": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld na cama · %@%% de eficiência"
+          }
+        }
+      }
+    },
+    "%lld in bed · %lld%% efficiency": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld na cama · %lld%% de eficiência"
+          }
+        }
+      }
+    },
+    "%@%% when NOOP last heard from it, %@ ago. Charge it before tonight.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@%% when Tup last heard from it, %@ ago. Charge it before tonight."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estava com %@%% na última leitura, há %@. Carregue antes de dormir."
+          }
+        }
+      }
+    },
+    "%@%% when NOOP last heard from it, %lld ago. Charge it before tonight.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@%% when Tup last heard from it, %lld ago. Charge it before tonight."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estava com %@%% na última leitura, há %lld. Carregue antes de dormir."
+          }
+        }
+      }
+    },
+    "%lld%% when NOOP last heard from it, %lld ago. Charge it before tonight.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% when Tup last heard from it, %lld ago. Charge it before tonight."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estava com %lld%% na última leitura, há %lld. Carregue antes de dormir."
+          }
+        }
+      }
+    },
+    "%@%% left. The strap stops recording near 10%% — it won't capture tonight unless you charge it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restam %@%%. Perto de 10%% a pulseira para de gravar. Carregue antes de dormir."
+          }
+        }
+      }
+    },
+    "Coach brief unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumo do treinador indisponível"
+          }
+        }
+      }
+    },
+    "Couldn't generate today's brief. Tap to try again in Coach.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não deu para gerar o resumo de hoje. Toque para tentar de novo."
+          }
+        }
+      }
+    },
+    "Today's coaching brief": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumo do treinador de hoje"
+          }
+        }
+      }
+    },
+    "Stress, no reading today": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estresse, sem leitura hoje"
+          }
+        }
+      }
+    },
+    "Stress %@ of 3, average %@, peak %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estresse %@ de 3, média %@, pico %@"
+          }
+        }
+      }
+    },
+    "Stress %@ of 3, average %@, peak %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estresse %@ de 3, média %@, pico %lld"
+          }
+        }
+      }
+    },
+    "Stress %@ of 3, average %lld, peak %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estresse %@ de 3, média %lld, pico %@"
+          }
+        }
+      }
+    },
+    "Stress %@ of 3, average %lld, peak %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estresse %@ de 3, média %lld, pico %lld"
+          }
+        }
+      }
+    },
+    "Stress %lld of 3, average %@, peak %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estresse %lld de 3, média %@, pico %@"
+          }
+        }
+      }
+    },
+    "Stress %lld of 3, average %@, peak %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estresse %lld de 3, média %@, pico %lld"
+          }
+        }
+      }
+    },
+    "Stress %lld of 3, average %lld, peak %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estresse %lld de 3, média %lld, pico %@"
+          }
+        }
+      }
+    },
+    "Stress %lld of 3, average %lld, peak %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estresse %lld de 3, média %lld, pico %lld"
+          }
+        }
+      }
+    },
+    "CHARGE": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RECUPERAÇÃO"
+          }
+        }
+      }
+    },
+    "Did you drink any alcohol?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bebeu álcool?"
+          }
+        }
+      }
+    },
+    "Did you have caffeine late in the day?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomou cafeína no fim do dia?"
+          }
+        }
+      }
+    },
+    "Did you view a screen in bed?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usou telas na cama?"
+          }
+        }
+      }
+    },
+    "Did you eat close to bedtime?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comeu perto da hora de dormir?"
+          }
+        }
+      }
+    },
+    "Did you feel stressed?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sentiu estresse?"
+          }
+        }
+      }
+    },
+    "Did you use a sauna?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fez sauna?"
+          }
+        }
+      }
+    },
+    "Did you share your bed?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividiu a cama?"
+          }
+        }
+      }
+    },
+    "Did you feel sick or ill?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sentiu-se doente?"
+          }
+        }
+      }
+    },
+    "Did you take magnesium?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomou magnésio?"
+          }
+        }
+      }
+    },
+    "Did you read before bed?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leu antes de dormir?"
+          }
+        }
+      }
+    },
+    "Your Effort outpaced your Charge this week: you leaned into the red. Watch for a recovery dip.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você se esforçou mais do que se recuperou nesta semana. A recuperação pode cair."
+          }
+        }
+      }
+    },
+    "Effort and Charge tracked together this week: a sustainable load.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço e Recuperação andaram juntos nesta semana: um bom ritmo."
+          }
+        }
+      }
+    },
+    "You carried more Charge than you spent this week: there's room to push if you want it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobrou energia nesta semana. Dá para puxar mais, se quiser."
+          }
+        }
+      }
+    },
+    "Not enough Effort and Charge days this week to read your balance.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda há poucos dias nesta semana para comparar Esforço e Recuperação."
+          }
+        }
+      }
+    },
+    "A steady week: Rest held even (±%@ pts) and nothing moved much.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semana estável: o sono ficou regular (±%@ pontos) e nada mudou muito."
+          }
+        }
+      }
+    },
+    "A steady week: Rest held even (±%lld pts) and nothing moved much.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semana estável: o sono ficou regular (±%lld pontos) e nada mudou muito."
+          }
+        }
+      }
+    },
+    "%@ is up %@ week over week (avg %@ vs %@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: subiu %@ em relação à semana passada (média %@ contra %@)"
+          }
+        }
+      }
+    },
+    "%lld is up %lld week over week (avg %lld vs %lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld: subiu %lld em relação à semana passada (média %lld contra %lld)"
+          }
+        }
+      }
+    },
+    "%@ is down %@ week over week (avg %@ vs %@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: caiu %@ em relação à semana passada (média %@ contra %@)"
+          }
+        }
+      }
+    },
+    "%lld is down %lld week over week (avg %lld vs %lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld: caiu %lld em relação à semana passada (média %lld contra %lld)"
+          }
+        }
+      }
+    },
+    "%lld, a good sign.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld, bom sinal."
+          }
+        }
+      }
+    },
+    "%lld, worth a look.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld, vale ficar de olho."
+          }
+        }
+      }
+    },
+    "Only %@ days into this week so far, too early to call a week-over-week trend yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A semana ainda está no começo (dias com dados: %@). É cedo para comparar com a passada."
+          }
+        }
+      }
+    },
+    "Only %lld days into this week so far, too early to call a week-over-week trend yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A semana ainda está no começo (dias com dados: %lld). É cedo para comparar com a passada."
+          }
+        }
+      }
+    },
+    "Last week only had %@ days of data, so week-over-week changes are rough, not a trend.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A semana passada teve poucos dados (dias: %@), então a comparação é só aproximada."
+          }
+        }
+      }
+    },
+    "Last week only had %lld days of data, so week-over-week changes are rough, not a trend.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A semana passada teve poucos dados (dias: %lld), então a comparação é só aproximada."
+          }
+        }
+      }
+    },
+    "%@ is flat %@ week over week (avg %@ vs %@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: igual à semana passada, %@ (média %@ contra %@)"
+          }
+        }
+      }
+    },
+    "%lld is flat %lld week over week (avg %lld vs %lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld: igual à semana passada, %lld (média %lld contra %lld)"
+          }
+        }
+      }
+    },
+    "Only 1 day into this week so far, too early to call a week-over-week trend yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A semana só tem 1 dia com dados. É cedo para comparar com a passada."
+          }
+        }
+      }
+    },
+    "Last week only had 1 day of data, so week-over-week changes are rough, not a trend.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A semana passada só teve 1 dia com dados, então a comparação é só aproximada."
+          }
+        }
+      }
+    },
+    "A steady week: no metric moved meaningfully from last week.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semana estável: nada mudou muito em relação à passada."
           }
         }
       }

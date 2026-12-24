@@ -1,5 +1,18 @@
 import Foundation
 
+/// The host app's translation of `key`, with each `%@` filled in order. The package ships no strings of
+/// its own, so with no translation (and in the tests) the English key comes back unchanged.
+func digestLine(_ key: String, _ args: String...) -> String {
+    var rest = Bundle.main.localizedString(forKey: key, value: key, table: nil)[...]
+    var out = ""
+    for arg in args {
+        guard let hole = rest.range(of: "%@") else { break }
+        out += rest[..<hole.lowerBound] + arg
+        rest = rest[hole.upperBound...]
+    }
+    return out + rest
+}
+
 // WeeklyDigest.swift — a deterministic, offline "week in review".
 //
 // Pure, deterministic, DB-free. Given the daily series for each tracked metric
@@ -41,11 +54,11 @@ public enum WeeklyMetric: String, CaseIterable, Sendable {
     /// Human label for the metric (matches the rest of the app's naming).
     public var label: String {
         switch self {
-        case .charge: return "Charge"
-        case .effort: return "Effort"
-        case .rest:   return "Rest"
-        case .rhr:    return "Resting HR"
-        case .hrv:    return "HRV"
+        case .charge: return digestLine("Charge")
+        case .effort: return digestLine("Effort")
+        case .rest:   return digestLine("Rest")
+        case .rhr:    return digestLine("Resting HR")
+        case .hrv:    return digestLine("HRV")
         }
     }
 
@@ -195,13 +208,13 @@ public enum BalanceRead: String, Equatable, Sendable {
     public var sentence: String {
         switch self {
         case .overreaching:
-            return "Your Effort outpaced your Charge this week: you leaned into the red. Watch for a recovery dip."
+            return digestLine("Your Effort outpaced your Charge this week: you leaned into the red. Watch for a recovery dip.")
         case .balanced:
-            return "Effort and Charge tracked together this week: a sustainable load."
+            return digestLine("Effort and Charge tracked together this week: a sustainable load.")
         case .underloaded:
-            return "You carried more Charge than you spent this week: there's room to push if you want it."
+            return digestLine("You carried more Charge than you spent this week: there's room to push if you want it.")
         case .insufficient:
-            return "Not enough Effort and Charge days this week to read your balance."
+            return digestLine("Not enough Effort and Charge days this week to read your balance.")
         }
     }
 }
@@ -355,17 +368,19 @@ public enum WeeklyDigestEngine {
             let currentDays = summaries.map { $0.weekOverWeek.current.n }.max() ?? 0
             let prevDays = summaries.map { $0.weekOverWeek.previous.n }.max() ?? 0
             if currentDays >= 1 && currentDays < minDaysForFocus {
-                let dayWord = currentDays == 1 ? "day" : "days"
-                lines.append("Only \(currentDays) \(dayWord) into this week so far, too early to "
-                    + "call a week-over-week trend yet.")
+                lines.append(currentDays == 1
+                    ? digestLine("Only 1 day into this week so far, too early to call a week-over-week trend yet.")
+                    : digestLine("Only %@ days into this week so far, too early to call a week-over-week trend yet.",
+                                 "\(currentDays)"))
             } else if currentDays >= minDaysForFocus, prevDays >= 1, prevDays < minDaysForFocus {
-                let dayWord = prevDays == 1 ? "day" : "days"
-                lines.append("Last week only had \(prevDays) \(dayWord) of data, so week-over-week "
-                    + "changes are rough, not a trend.")
+                lines.append(prevDays == 1
+                    ? digestLine("Last week only had 1 day of data, so week-over-week changes are rough, not a trend.")
+                    : digestLine("Last week only had %@ days of data, so week-over-week changes are rough, not a trend.",
+                                 "\(prevDays)"))
             } else if let sd = consistencySD, sd <= 6.0 {
-                lines.append("A steady week: Rest held even (±\(round1(sd)) pts) and nothing moved much.")
+                lines.append(digestLine("A steady week: Rest held even (±%@ pts) and nothing moved much.", "\(round1(sd))"))
             } else {
-                lines.append("A steady week: no metric moved meaningfully from last week.")
+                lines.append(digestLine("A steady week: no metric moved meaningfully from last week."))
             }
         }
 
@@ -379,23 +394,23 @@ public enum WeeklyDigestEngine {
     static func moverSentence(_ s: WeeklyMetricSummary,
                               effortDisplayFactor: Double = 1.0) -> String {
         let f = s.metric == .effort ? effortDisplayFactor : 1.0
-        let directionWord = s.wowDelta > 0 ? "up" : (s.wowDelta < 0 ? "down" : "flat")
         let magnitude: String
         if let pct = s.weekOverWeek.pctChange, abs(pct) >= 1 {
             magnitude = "\(roundedInt(abs(pct)))%"
         } else {
             magnitude = "\(round1(abs(s.wowDelta) * f))\(s.metric.unit.isEmpty ? " pts" : " " + s.metric.unit)"
         }
-        let frame: String
-        switch s.wowGoodness {
-        case 1:  frame = ", a good sign"
-        case -1: frame = ", worth a look"
-        default: frame = ""
-        }
         let thisAvg = roundedInt(s.thisWeek.mean * f)
         let lastAvg = roundedInt(s.weekOverWeek.previous.mean * f)
-        return "\(s.metric.label) is \(directionWord) \(magnitude) week over week"
-            + " (avg \(thisAvg) vs \(lastAvg))\(frame)."
+        let key = s.wowDelta > 0 ? "%@ is up %@ week over week (avg %@ vs %@)"
+            : (s.wowDelta < 0 ? "%@ is down %@ week over week (avg %@ vs %@)"
+                              : "%@ is flat %@ week over week (avg %@ vs %@)")
+        let base = digestLine(key, s.metric.label, magnitude, "\(thisAvg)", "\(lastAvg)")
+        switch s.wowGoodness {
+        case 1:  return digestLine("%@, a good sign.", base)
+        case -1: return digestLine("%@, worth a look.", base)
+        default: return base + "."
+        }
     }
 
     // MARK: - Range extraction

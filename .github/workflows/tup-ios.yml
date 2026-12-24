@@ -18,7 +18,7 @@ on:
         default: false
 
 concurrency:
-  group: tup-ios-${{ github.ref }}
+  group: tup-ios-${{ github.ref }}-${{ inputs.shots }}
   cancel-in-progress: true
 
 permissions:

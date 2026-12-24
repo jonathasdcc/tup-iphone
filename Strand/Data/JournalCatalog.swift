@@ -267,7 +267,8 @@ final class JournalCatalogStore: ObservableObject {
 
     /// The display label for a canonical key: the user's rename, or the verbatim canonical.
     func displayName(for canonical: String) -> String {
-        item(for: canonical)?.displayName ?? canonical.trimmingCharacters(in: .whitespacesAndNewlines)
+        item(for: canonical)?.displayName
+            ?? JournalCatalogItem.translated(canonical.trimmingCharacters(in: .whitespacesAndNewlines))
     }
 
     /// True when `q` is a user-added custom question (not a starter/imported one).
@@ -361,8 +362,13 @@ struct JournalCatalogItem: Equatable, Codable, Identifiable {
     var id: String { canonical }
 
     /// What the UI renders: the rename if present, else the verbatim canonical.
-    var display: String {
-        displayName ?? canonical
+    var display: String { displayName ?? Self.translated(canonical) }
+
+    /// A starter question in the app's language. Display only: the stored key stays in English.
+    /// Anything that is not a starter question comes back as typed.
+    static func translated(_ canonical: String) -> String {
+        JournalCatalogStore.starterQuestions.contains(canonical)
+            ? Bundle.main.localizedString(forKey: canonical, value: canonical, table: nil) : canonical
     }
 
     init(canonical: String, displayName: String?, kind: JournalKind, group: JournalGroup,
