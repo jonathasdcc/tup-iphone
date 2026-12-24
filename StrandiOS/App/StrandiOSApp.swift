@@ -126,8 +126,17 @@ struct StrandiOSApp: App {
         // Held back only for a gym banner that will actually show: with its switch off, a session leaves the
         // Lock Screen to the sync, rather than to nothing.
         SyncLiveActivityController.shared.holdsBackNewBanner = { [weak liftSession] in
-            liftSession?.isActive == true && UnitPrefs.liftLiveActivityEnabled()
+            (liftSession?.isActive == true || TrainHub.shared.session != nil) && UnitPrefs.liftLiveActivityEnabled()
         }
+        // A workout of the Training tab uses the same banner. Attached here for the same reason as the line below.
+        TrainHub.shared.onLockScreen = { [weak liftSession, weak liftActivity] shown in
+            guard liftSession?.isActive != true else { return }
+            liftActivity?.update(state: shown.map {
+                LiftActivityAttributes.ContentState(isResting: $0.resting, exercise: $0.title, status: $0.status, detail: $0.detail, bpm: $0.heart,
+                                                    next: $0.next, stageStartedAt: $0.since, restEndsAt: $0.restEnds)
+            })
+        }
+        TrainHub.shared.attach(model)
         // Before any view or publisher exists: the first push to the Lock Screen banner must find the
         // session already running, or it ends the banner iOS kept alive across the restart.
         liftSession.resumeSaved()
@@ -425,6 +434,7 @@ struct StrandiOSApp: App {
     private func pushLiftActivity(alert: Bool = false) {
         let system = UnitSystem(rawValue: unitSystemRaw) ?? .metric
         guard let p = liftSession.presentation(system: system) else {
+            if TrainHub.shared.session != nil { return }   // the banner belongs to the Training tab now
             liftActivity.update(state: nil)
             return
         }

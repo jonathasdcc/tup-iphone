@@ -143,6 +143,10 @@ jobs:
           for T in sleep trends live settings; do shot $T 14 --demo-tab $T; shot ${T}2 16 --demo-tab $T --demo-scroll 620; done
           for P in health stress; do shot $P 18 --demo-push $P; shot ${P}2 20 --demo-push $P --demo-scroll 620; done
           for S in workouts insights devices; do shot $S 9 --demo-screen $S; done
+          shot train 14 --demo-train --demo-tab train
+          shot train2 16 --demo-train --demo-tab train --demo-scroll 620
+          for P in gymlist gymmake gymladders gymmuscles gymdays gymset; do shot $P 14 --demo-train --demo-tab train --demo-push $P; done
+          for W in run rest; do shot gym-$W 14 --demo-train $W --demo-tab train --demo-push gymrun; done
       - name: Upload
         if: always()
         env:

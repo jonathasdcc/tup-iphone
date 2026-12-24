@@ -37,6 +37,8 @@ struct RootTabView: View {
     /// Selected tab — bound so tab switches can crossfade (README §Motion: ~240ms opacity swap
     /// between tab roots, calm easing). Defaults to Today.
     @State private var selectedTab: Int = 0
+    /// The Training tab is there only when it is turned on in Settings.
+    @ObservedObject private var training = TrainTab.shared
     /// The bar steps aside while the keyboard is up.
     @State private var typing = false
     /// One `NavigationPath` per tab, indexed by tab tag. Re-tapping the already-active tab pops
@@ -44,12 +46,12 @@ struct RootTabView: View {
     /// root view alive, so an at-root re-tap keeps scroll position and never re-runs `.task`
     /// (#198; the #197 resetID/`.id()` rebuild reset both). Requires the tab roots' first-hop
     /// links to push `TabRoute`/`MoreDestination` VALUES — closure-destination links bypass the path.
-    @State private var tabPaths: [NavigationPath] = Array(repeating: NavigationPath(), count: 5)
+    @State private var tabPaths: [NavigationPath] = Array(repeating: NavigationPath(), count: TupTab.allCases.count)
     /// One scroll-to-top token per tab. Bumped when the user re-taps the active tab while it's ALREADY
     /// at its root — the other half of the iOS convention #197/#198 left unserved (an at-root re-tap was
     /// a no-op). Threaded into each tab's root via `\.scrollToTopSignal`; ScreenScaffold / LiquidTodayView
     /// scroll to their top anchor when their tab's token changes.
-    @State private var scrollTop: [Int] = Array(repeating: 0, count: 5)
+    @State private var scrollTop: [Int] = Array(repeating: 0, count: TupTab.allCases.count)
     /// Which More-tab groups are expanded (S2). Insights + Body stay open at rest; Data + App collapse to
     /// just their header until tapped. Persisted (#860 item 2): the user's open/closed choice must SURVIVE
     /// leaving and re-entering the More tab (and relaunch), not reset to the seed every visit. Backed by an
@@ -74,10 +76,12 @@ struct RootTabView: View {
             let args = CommandLine.arguments
             return args.firstIndex(of: name).flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil }
         }
+        if CommandLine.arguments.contains("--demo-train") { await TrainHub.shared.demo(value("--demo-train")) }
         if let name = value("--demo-tab"), let tab = TupTab.allCases.first(where: { "\($0)" == name }) { selectedTab = tab.rawValue }
         let pages: [String: TabRoute] = ["recovery": .recovery, "effort": .effort, "health": .health, "stress": .stress, "strong": .trends(.strong), "still": .trends(.still),
                                          "energy": .trends(.energy), "age": .trends(.bodyAge), "night": .trends(.nightHeart), "records": .trends(.records),
-                                         "helps": .trends(.helps), "chart": .trends(.figure(.hrv))]
+                                         "helps": .trends(.helps), "gymrun": .train(.run), "gymmake": .train(.make), "gymlist": .train(.list), "gymladders": .train(.ladders),
+                                         "gymmuscles": .train(.muscles), "gymdays": .train(.days), "gymplan": .train(.plan("")), "gymset": .train(.settings), "chart": .trends(.figure(.hrv))]
         try? await Task.sleep(for: .seconds(6))
         if let page = value("--demo-push").flatMap({ pages[$0] }) { tabPaths[selectedTab].append(page) }
         guard let y = value("--demo-scroll").flatMap(Double.init) else { return }
@@ -91,7 +95,8 @@ struct RootTabView: View {
 
     /// Opens pages from the cards of tab `tag`, on that tab.
     private func open(on tag: Int) -> TupOpen {
-        TupOpen(go: { tabPaths[tag].append($0) }, tab: { selectedTab = $0.rawValue })
+        TupOpen(go: { tabPaths[tag].append($0) }, tab: { selectedTab = $0.rawValue },
+                reset: { tabPaths[tag] = NavigationPath($0) })
     }
 
     private func reselectTab(_ tag: Int) {
@@ -110,6 +115,7 @@ struct RootTabView: View {
                 tab(TupTrendsView(), .trends)
                 tab(SleepView(), .sleep)
                 tab(LiveView(), .live)
+                if training.on { tab(TrainHome(), .train) }
                 moreTab.tag(TupTab.settings.rawValue).toolbar(.hidden, for: .tabBar)
             }
             // The running gym session, reachable from any tab: a workout outlives whichever screen the person

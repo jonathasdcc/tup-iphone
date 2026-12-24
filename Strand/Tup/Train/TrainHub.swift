@@ -96,6 +96,7 @@ struct StrapView: Equatable {
             loading = Task {
                 await store.load()
                 await Self.loadExercises()
+                store.gatherExercises()
             }
         }
         await loading?.value
@@ -117,7 +118,7 @@ struct StrapView: Equatable {
     // MARK: Running a workout
 
     func start(_ plan: Plan) {
-        guard session == nil, let catalog = Exercises.catalog else { return }
+        guard session == nil, let catalog = store.catalog else { return }
         let items = plan.items.compactMap { p in catalog[p.exercise].map { liveItem($0, p) } }
         heart = []
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
@@ -219,7 +220,7 @@ struct StrapView: Equatable {
         let before = store.data.workouts
         Task {
             await prepare()
-            store.saveWorkout(done, Exercises.catalog)
+            store.saveWorkout(done, store.catalog)
             finished = await score(done, samples, before)
             // The strap kept its history to itself during the workout.
             app?.ble.syncNow()
@@ -241,7 +242,7 @@ struct StrapView: Equatable {
     func clearFinished() { finished = nil }
 
     private func score(_ w: DoneWorkout, _ live: [HRSample], _ before: [DoneWorkout]) async -> Finished {
-        let catalog = Exercises.catalog
+        let catalog = store.catalog
         var f = Finished(workout: w, heart: live, records: TrainMath.records(before: before, now: w.sets, catalog))
         guard let app else { return f }
         let stored = await app.repo.hrSamples(from: w.start, to: w.end, limit: 50_000)
@@ -274,7 +275,7 @@ struct StrapView: Equatable {
     /// Opens a finished workout again, from what is stored.
     func review(_ w: DoneWorkout) async -> Finished {
         let before = store.data.workouts.filter { $0.start < w.start }
-        var f = Finished(workout: w, records: TrainMath.records(before: before, now: w.sets, Exercises.catalog))
+        var f = Finished(workout: w, records: TrainMath.records(before: before, now: w.sets, store.catalog))
         guard let app else { return f }
         f.heart = await app.repo.hrSamples(from: w.start, to: w.end, limit: 50_000)
         let row = await rows(for: [w.start]).first

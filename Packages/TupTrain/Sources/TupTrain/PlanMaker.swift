@@ -366,7 +366,7 @@ public enum PlanMaker {
 
 extension Array {
     /// Sorted, with equal ones kept in the order they were in.
-    func stable(_ before: (Element, Element) -> Bool) -> [Element] {
+    public func stable(_ before: (Element, Element) -> Bool) -> [Element] {
         enumerated().sorted { a, b in
             if before(a.element, b.element) { return true }
             if before(b.element, a.element) { return false }

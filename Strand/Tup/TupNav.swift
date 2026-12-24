@@ -9,6 +9,8 @@ import WhoopStore
 struct TupOpen {
     var go: (TabRoute) -> Void = { _ in }
     var tab: (TupTab) -> Void = { _ in }
+    /// Puts these pages on top of the tab's first one, whatever was open before.
+    var reset: ([TabRoute]) -> Void = { _ in }
     func callAsFunction(_ route: TabRoute) { go(route) }
     /// A metric by the name Android's pages give it.
     func metric(_ key: String) {
@@ -30,10 +32,10 @@ extension EnvironmentValues {
     }
 }
 
-/// The five destinations of the bottom bar. The raw values index the shell's navigation paths.
+/// The destinations of the bottom bar. Training is there only when it is turned on. The raw values index the shell's navigation paths.
 enum TupTab: Int, CaseIterable {
-    case today = 0, trends = 1, sleep = 2, live = 3, settings = 4
-    static let bar: [TupTab] = [.today, .sleep, .trends, .live, .settings]
+    case today = 0, trends = 1, sleep = 2, live = 3, settings = 4, train = 5
+    static func bar(training: Bool) -> [TupTab] { [.today, .sleep] + (training ? [.train] : []) + [.trends, .live, .settings] }
     var icon: String {
         switch self {
         case .today: return "HomeOutline"
@@ -41,6 +43,7 @@ enum TupTab: Int, CaseIterable {
         case .trends: return "TrendingUp"
         case .live: return "FavoriteBorder"
         case .settings: return "SettingsOutline"
+        case .train: return "TrainDumbbell"
         }
     }
     var label: String {
@@ -50,6 +53,7 @@ enum TupTab: Int, CaseIterable {
         case .trends: return T("nav_trends")
         case .live: return T("nav_live")
         case .settings: return T("tuup_settings")
+        case .train: return T("tuup_gym_tab")
         }
     }
 }
@@ -58,9 +62,10 @@ enum TupTab: Int, CaseIterable {
 struct TupBar: View {
     let selection: Int
     let onSelect: (TupTab) -> Void
+    @ObservedObject private var training = TrainTab.shared
     var body: some View {
         HStack(spacing: 0) {
-            ForEach(TupTab.bar, id: \.self) { tab in
+            ForEach(TupTab.bar(training: training.on), id: \.self) { tab in
                 let on = tab.rawValue == selection
                 Button { onSelect(tab) } label: {
                     VStack(spacing: 0) {

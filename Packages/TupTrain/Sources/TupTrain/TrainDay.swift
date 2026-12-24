@@ -75,7 +75,7 @@ extension Calendar {
 
 extension Array where Element: Hashable {
     /// The same list without repeats, in the same order.
-    func distinct() -> [Element] {
+    public func distinct() -> [Element] {
         var seen = Set<Element>()
         return filter { seen.insert($0).inserted }
     }

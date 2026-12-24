@@ -43,6 +43,8 @@ enum TabRoute: Hashable {
     /// One sign of the Health page, and the parts its list opens.
     case healthSign(HealthSigns.Sign)
     case healthPart(HealthPart)
+    /// A page of the Training tab.
+    case train(TrainRoute)
 }
 
 extension View {
@@ -84,6 +86,7 @@ extension View {
             case .trends(let page): TrendsDetailPage(route: page)
             case .healthSign(let sign): TupSignPage(sign: sign)
             case .healthPart(let part): HealthPartPage(part: part)
+            case .train(let page): TrainPageView(route: page)
             }
         }
     }

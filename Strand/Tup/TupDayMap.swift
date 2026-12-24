@@ -71,6 +71,8 @@ struct DayMap: View {
     let value: String
     let color: (String) -> Color?
     let onSelect: (String) -> Void
+    /// Days drawn as an empty outline.
+    var hollow: (String) -> Bool = { _ in false }
     @State private var width: CGFloat = 320
     @State private var sliding = false
 
@@ -83,6 +85,7 @@ struct DayMap: View {
         let total = max(0, DayMapMath.days(start, today))
         let at = min(total, max(0, DayMapMath.days(start, selected)))
         let fills = (0...total).map { color(DayKey.shift(start, $0)) }
+        let outlined = (0...total).map { hollow(DayKey.shift(start, $0)) }
         func pick(_ p: CGPoint) {
             let week = min(weeks - 1, max(0, Int(p.x / pitch)))
             let day = min(6, max(0, Int(p.y / pitch)))
@@ -111,7 +114,11 @@ struct DayMap: View {
                             let inset = side * (1 - t) / 2
                             let c = corner(i)
                             let box = Path(roundedRect: CGRect(x: c.x + inset, y: c.y + inset, width: side - inset * 2, height: side - inset * 2), cornerRadius: 3.5)
-                            ctx.fill(box, with: .color((fill ?? Palette.surfaceInset).opacity(i > total ? 0.45 : 1)))
+                            if i <= total, outlined[i] {
+                                ctx.stroke(Path(roundedRect: CGRect(x: c.x + 0.75, y: c.y + 0.75, width: side - 1.5, height: side - 1.5), cornerRadius: 3), with: .color(Palette.textTertiary), lineWidth: 1.5)
+                            } else {
+                                ctx.fill(box, with: .color((fill ?? Palette.surfaceInset).opacity(i > total ? 0.45 : 1)))
+                            }
                         }
                         let c = corner(at)
                         ctx.stroke(Path(roundedRect: CGRect(x: c.x - 2, y: c.y - 2, width: side + 4, height: side + 4), cornerRadius: 5), with: .color(Palette.textPrimary), lineWidth: 2)

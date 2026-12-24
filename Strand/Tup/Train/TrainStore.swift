@@ -10,6 +10,8 @@ import WhoopStore
     private static let settingsId = "tup.train.settings"
 
     @Published private(set) var data = TrainData()
+    /// Every exercise, the person's own ones included.
+    @Published private(set) var catalog: Catalog?
     var database: () async -> WhoopStore? = { nil }
     /// One change at a time, in the order they were asked for.
     private var writing: Task<Void, Never>?
@@ -50,10 +52,17 @@ import WhoopStore
         data = TrainData(plans: plans, workouts: workouts, settings: settings, ready: true)
     }
 
+    /// Once the exercise file is read, or when the person changed one of their own.
+    func gatherExercises() {
+        Exercises.own = data.settings.own
+        catalog = Exercises.catalog?.with(data.settings.own)
+    }
+
     func changeSettings(_ change: (inout TrainSettings) -> Void) {
         guard data.ready else { return }
+        let own = data.settings.own
         change(&data.settings)
-        Exercises.own = data.settings.own
+        if data.settings.own != own { gatherExercises() }
         let row = LiftProgramRow(id: Self.settingsId, deviceId: Self.device, name: "", note: data.settings.json, createdAt: now, updatedAt: now, archived: true)
         write { _ = try await $0.upsertLiftPrograms([row]) }
     }
