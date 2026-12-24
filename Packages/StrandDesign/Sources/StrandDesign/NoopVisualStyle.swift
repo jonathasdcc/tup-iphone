@@ -8,23 +8,23 @@ import SwiftUI
 
 public enum NoopVisualStyle {
     // Tup's "black with green" identity: the values of Android's BlackTokens (dark) and LightTokens (light).
-    public static let canvas = Color(light: "#F2F2F7", dark: "#000000")
-    public static let surface = Color(light: "#FFFFFF", dark: "#0C0D0F")
-    public static let surfaceTop = Color(light: "#FFFFFF", dark: "#131417")
-    public static let surfaceBottom = Color(light: "#FFFFFF", dark: "#0C0D0F")
-    public static let inset = Color(light: "#E6E6EC", dark: "#1C1E22")
+    public static let canvas = Color(light: "#F2F2F7", dark: "#000000", night: "#0B0C0F")
+    public static let surface = Color(light: "#FFFFFF", dark: "#0C0D0F", night: "#17191F")
+    public static let surfaceTop = Color(light: "#FFFFFF", dark: "#131417", night: "#1C1F26")
+    public static let surfaceBottom = Color(light: "#FFFFFF", dark: "#0C0D0F", night: "#17191F")
+    public static let inset = Color(light: "#E6E6EC", dark: "#1C1E22", night: "#23262E")
 
-    public static let border = Color(light: "#DCDCE3", dark: "#1B1D21")
-    public static let borderHighlight = Color(light: "#DCDCE3", dark: "#1B1D21")
-    public static let divider = Color(light: "#DCDCE3", dark: "#1B1D21")
+    public static let border = Color(light: "#DCDCE3", dark: "#1B1D21", night: "#262A32")
+    public static let borderHighlight = Color(light: "#DCDCE3", dark: "#1B1D21", night: "#262A32")
+    public static let divider = Color(light: "#DCDCE3", dark: "#1B1D21", night: "#262A32")
 
     public static let primaryText = Color(light: "#111116", dark: "#F5F6F8")
     public static let secondaryText = Color(light: "#50505C", dark: "#A0A5B0")
     public static let tertiaryText = Color(light: "#6B6B78", dark: "#8B909C")
 
-    public static let mint = Color(light: "#006B2B", dark: "#F5F6F8")
-    public static let mintDeep = Color(light: "#D6F5E0", dark: "#1C1E22")
-    public static let mintGlow = Color(light: "#008A38", dark: "#FFFFFF")
+    public static let mint = Color(light: "#006B2B", dark: "#F5F6F8", night: "#00E055")
+    public static let mintDeep = Color(light: "#D6F5E0", dark: "#1C1E22", night: "#06351A")
+    public static let mintGlow = Color(light: "#008A38", dark: "#FFFFFF", night: "#6BFF9E")
 
     public static let cardRadius: CGFloat = 18
     public static let compactRadius: CGFloat = 12

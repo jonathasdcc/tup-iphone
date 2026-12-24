@@ -239,6 +239,10 @@ targets:
       - path: android/app/src/main/assets/train
         type: folder
         buildPhase: resources
+      # The awards' drawings.
+      - path: android/app/src/main/assets/awards
+        type: folder
+        buildPhase: resources
     # Same tracked wrapper as the macOS target (Strand/Oura/ is shared, not per-platform).
     configFiles:
       Debug: Strand/Oura/OuraConfig.xcconfig
@@ -269,6 +273,24 @@ targets:
         CFBundleIcons:
           CFBundleAlternateIcons:
             AppIcon-Navy:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-WhiteBlack:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-BlackWhite:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-WhiteGreen:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-GreenWhite:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-SilverBlack:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-GreenBlack:
               CFBundleIconFiles: []
               UIPrerenderedIcon: false
         NSSupportsLiveActivities: true
@@ -312,6 +334,7 @@ targets:
           # the re-score task, which is submitted only when a re-score is OWED, and a missing strap owes
           # none, so that task would never run in the one case the warning exists for.
           - $(PRODUCT_BUNDLE_IDENTIFIER).stalebattery
+        NSAlarmKitUsageDescription: "Tup rings on your iPhone five minutes after your strap buzzes, so you do not oversleep."
         NSBluetoothAlwaysUsageDescription: "Tup connects directly to your WHOOP strap over Bluetooth to read heart rate, R-R intervals, battery, and sensor data locally on your iPhone. Nothing leaves your device."
         NSLocationWhenInUseUsageDescription: "Tup records your route during an outdoor workout to show distance, pace, and a map, and keeps recording while the screen is off. The route stays on your device. Nothing leaves it."
         NSHealthShareUsageDescription: "Tup reads your own Apple Health data on-device to compute recovery, strain, and sleep. Nothing leaves your device."

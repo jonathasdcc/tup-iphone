@@ -124,7 +124,7 @@ struct DayMap: View {
                         ctx.stroke(Path(roundedRect: CGRect(x: c.x - 2, y: c.y - 2, width: side + 4, height: side + 4), cornerRadius: 5), with: .color(Palette.textPrimary), lineWidth: 2)
                     }
                 }
-                .frame(width: pitch * CGFloat(weeks), height: pitch * 7)
+                .frame(width: pitch * CGFloat(weeks) - gap, height: pitch * 7)
                 .contentShape(Rectangle())
                 .onTapGesture { pick($0) }
                 // Sideways only, so the page still scrolls under the finger.
@@ -136,7 +136,8 @@ struct DayMap: View {
                 .accessibilityAdjustableAction { d in onSelect(DayKey.shift(start, min(total, max(0, at + (d == .increment ? 1 : -1))))) }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        // The width comes from the page, never from the squares, or each pass would widen the next.
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .background(GeometryReader { g in Color.clear.onAppear { width = g.size.width }.onChange(of: g.size.width) { _, w in width = w } })
     }
 }

@@ -22,19 +22,11 @@ final class StrandDesignTests: XCTestCase {
         XCTAssertEqual(StrandPalette.recoveryStops.last?.location, 1.0)
     }
 
-    func testRecoveryColorEndpoints() {
-        // Score 0 should equal the indigo start; 100 the mint end.
-        let low = StrandPalette.recoveryColor(0).rgbaComponents
-        let indigo = StrandPalette.recovery000.rgbaComponents
-        XCTAssertEqual(low.r, indigo.r, accuracy: 0.02)
-        XCTAssertEqual(low.g, indigo.g, accuracy: 0.02)
-        XCTAssertEqual(low.b, indigo.b, accuracy: 0.02)
-
-        let high = StrandPalette.recoveryColor(100).rgbaComponents
-        let mint = StrandPalette.recovery100.rgbaComponents
-        XCTAssertEqual(high.r, mint.r, accuracy: 0.02)
-        XCTAssertEqual(high.g, mint.g, accuracy: 0.02)
-        XCTAssertEqual(high.b, mint.b, accuracy: 0.02)
+    func testRecoveryColorBands() {
+        for (score, band) in [(0.0, StrandPalette.statusCritical), (33.9, StrandPalette.statusCritical), (34, StrandPalette.statusWarning),
+                              (66.9, StrandPalette.statusWarning), (67, StrandPalette.chargeColor), (100, StrandPalette.chargeColor)] {
+            XCTAssertEqual(StrandPalette.recoveryColor(score).rgbaComponents.g, band.rgbaComponents.g, accuracy: 0.001, "\(score)")
+        }
     }
 
     func testRecoveryColorClamps() {

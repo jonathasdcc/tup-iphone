@@ -45,6 +45,12 @@ enum TabRoute: Hashable {
     case healthPart(HealthPart)
     /// A page of the Training tab.
     case train(TrainRoute)
+    case awards
+    case settings(SettingsPage)
+    /// How it works; nil is its first page.
+    case learn(Learn?)
+    /// A page of NOOP that kept its own look.
+    case old(MoreDestination)
 }
 
 extension View {
@@ -87,6 +93,14 @@ extension View {
             case .healthSign(let sign): TupSignPage(sign: sign)
             case .healthPart(let part): HealthPartPage(part: part)
             case .train(let page): TrainPageView(route: page)
+            case .awards: AwardsPage()
+            case .settings(let page): SettingsPageView(page: page)
+            case .learn(let page): LearnPage(page: page)
+            case .old(let page):
+                page.destination
+                    .background(StrandPalette.surfaceBase.ignoresSafeArea())
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbarBackground(.hidden, for: .navigationBar)
             }
         }
     }

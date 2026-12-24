@@ -159,6 +159,14 @@ public extension View {
     }
 }
 
+public extension View {
+    /// Switches the dark theme between pure black and the blue-black "Night" look. Same rebuild as `noopAccent`.
+    func nightLook(_ raw: String) -> some View {
+        StrandPalette.isNight = AppearanceMode.resolve(raw) == .night
+        return self.id("noop.night.\(StrandPalette.isNight)")
+    }
+}
+
 /// A named THEME preset — a one-tap bundle that coordinates the accent, the chart colour world, the
 /// day-cycle backdrop, and the card opacity. Purely an orchestration over settings that already exist:
 /// selecting a preset writes those four prefs, and the granular controls stay available underneath. There
@@ -236,6 +244,7 @@ public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
     case system
     case light
     case dark
+    case night
 
     public var id: String { rawValue }
 
@@ -256,6 +265,7 @@ public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
         case .system: return String(localized: "System", bundle: .module)
         case .light:  return String(localized: "appearance.light", defaultValue: "Light", bundle: .module)
         case .dark:   return String(localized: "Dark", bundle: .module)
+        case .night:  return String(localized: "Night", bundle: .module)
         }
     }
 
@@ -265,6 +275,7 @@ public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
         case .system: return "circle.lefthalf.filled"
         case .light:  return "sun.max"
         case .dark:   return "moon.stars"
+        case .night:  return "moon"
         }
     }
 
@@ -273,7 +284,7 @@ public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .system: return nil
         case .light:  return .light
-        case .dark:   return .dark
+        case .dark, .night: return .dark
         }
     }
 

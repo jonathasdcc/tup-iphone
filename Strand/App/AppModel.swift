@@ -360,6 +360,7 @@ final class AppModel: ObservableObject {
         repo.$days.sink { [weak self] days in
             self?.evaluateIllness(days)
             self?.evaluateStrainTarget()
+            if let self { Reports.check(self.repo) }
             // Keep the battery night-guard's learned bedtime warm off the same signal (throttled inside).
             self?.refreshHabitualMidsleep()
         }.store(in: &hrCancellables)
@@ -1507,8 +1508,7 @@ final class AppModel: ObservableObject {
     /// `onSmartAlarmFired` hook. No-op on macOS and when wrist alerts are off.
     static func postSmartAlarm() {
         #if os(iOS)
-        postWristAlert(identifier: "smart-alarm-wake", title: String(localized: "Smart alarm"),
-                       body: String(localized: "Good morning. Your smart alarm just woke you."))
+        postWristAlert(identifier: "smart-alarm-wake", title: T("tuup_aj_n_good_morning"), body: T("tuup_aj_n_strap_buzzed"))
         #endif
     }
 
@@ -1694,31 +1694,20 @@ final class AppModel: ObservableObject {
     }
 
     func applySmartAlarm() {
-        let overrides = WindDownNudge.perDayWakeOverrides
         guard behavior.smartAlarmEnabled else {
             ble.disableStrapAlarm()
-            Self.cancelSmartAlarmBackupNotification()
+            WakePlan.shared.followOnPhone(behavior)
             return
         }
-        guard let next = Self.nextSmartAlarmDate(minutes: behavior.smartAlarmMinutes,
-                                                 weekdays: behavior.smartAlarmWeekdays,
-                                                 overrides: overrides) else {
+        guard let next = WakePlan.shared.next(1, behavior).first else {
             // No enabled weekday in the next week (only possible from a corrupted set) , disarm rather
             // than arm a misleading time the user never asked for.
             ble.disableStrapAlarm()
-            Self.cancelSmartAlarmBackupNotification()
+            WakePlan.shared.followOnPhone(behavior)
             return
         }
         ble.armStrapAlarm(at: next)
-        // Replace (remove + re-add by stable identifier) on every re-arm so the backup never stacks.
-        // The log sink hops to the main actor because the auth check completes off-main and LiveState is
-        // @MainActor - the same Task hop the importTraceSink uses.
-        Self.scheduleSmartAlarmBackupNotification(minutes: behavior.smartAlarmMinutes,
-                                                  weekdays: behavior.smartAlarmWeekdays,
-                                                  overrides: overrides,
-                                                  log: { [weak self] line in
-                                                      Task { @MainActor in self?.live.append(log: line) }
-                                                  })
+        WakePlan.shared.followOnPhone(behavior)
     }
 
     /// Compute the next fire date for the smart alarm, honouring the weekday selection.

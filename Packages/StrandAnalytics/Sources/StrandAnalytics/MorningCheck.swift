@@ -26,6 +26,9 @@ public enum MorningCheck {
         public let doubtful: Bool
         public let blocks: [CachedSleepSession]
         public let found: Bool
+        public init(start: Int, end: Int, asleepMin: Double, doubtful: Bool, blocks: [CachedSleepSession], found: Bool) {
+            self.start = start; self.end = end; self.asleepMin = asleepMin; self.doubtful = doubtful; self.blocks = blocks; self.found = found
+        }
     }
 
     /// The usual bedtime and wake time in minutes of the day.

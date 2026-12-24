@@ -37,6 +37,12 @@ struct RootTabView: View {
     /// Selected tab — bound so tab switches can crossfade (README §Motion: ~240ms opacity swap
     /// between tab roots, calm easing). Defaults to Today.
     @State private var selectedTab: Int = 0
+    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var trainHub = TrainHub.shared
+    /// Something is running or open that a greeting must not cover.
+    private var busy: Bool {
+        model.activeWorkout != nil || trainHub.session != nil || liftSession.isActive || quickAction != nil || showDevices || routedPillar != nil || !homeScreenQuickActionsEnabled
+    }
     /// The Training tab is there only when it is turned on in Settings.
     @ObservedObject private var training = TrainTab.shared
     /// The bar steps aside while the keyboard is up.
@@ -52,13 +58,6 @@ struct RootTabView: View {
     /// a no-op). Threaded into each tab's root via `\.scrollToTopSignal`; ScreenScaffold / LiquidTodayView
     /// scroll to their top anchor when their tab's token changes.
     @State private var scrollTop: [Int] = Array(repeating: 0, count: TupTab.allCases.count)
-    /// Which More-tab groups are expanded (S2). Insights + Body stay open at rest; Data + App collapse to
-    /// just their header until tapped. Persisted (#860 item 2): the user's open/closed choice must SURVIVE
-    /// leaving and re-entering the More tab (and relaunch), not reset to the seed every visit. Backed by an
-    /// `@AppStorage` CSV string (keyed identically to the Android `MoreSectionPrefs`), bridged to a
-    /// `Set<String>` through `MoreSectionPrefs` so the section logic below is unchanged.
-    @AppStorage(MoreSectionPrefs.storageKey) private var expandedMoreSectionsCSV = MoreSectionPrefs.defaultCSV
-    private var expandedMoreSections: Set<String> { MoreSectionPrefs.decode(expandedMoreSectionsCSV) }
 
     /// V8 liquid redesign is the default Today; the Settings toggle lets a user fall back to the classic
     /// Today if they prefer it (keyed identically to the SettingsView toggle). Default ON.
@@ -76,12 +75,18 @@ struct RootTabView: View {
             let args = CommandLine.arguments
             return args.firstIndex(of: name).flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil }
         }
-        if CommandLine.arguments.contains("--demo-train") { await TrainHub.shared.demo(value("--demo-train")) }
+        if CommandLine.arguments.contains("--demo-train") {
+            TrainTab.shared.on = true
+            try? await Task.sleep(for: .seconds(1))
+        }
         if let name = value("--demo-tab"), let tab = TupTab.allCases.first(where: { "\($0)" == name }) { selectedTab = tab.rawValue }
+        if CommandLine.arguments.contains("--demo-train") { await TrainHub.shared.demo(value("--demo-train")) }
         let pages: [String: TabRoute] = ["recovery": .recovery, "effort": .effort, "health": .health, "stress": .stress, "strong": .trends(.strong), "still": .trends(.still),
                                          "energy": .trends(.energy), "age": .trends(.bodyAge), "night": .trends(.nightHeart), "records": .trends(.records),
                                          "helps": .trends(.helps), "gymrun": .train(.run), "gymmake": .train(.make), "gymlist": .train(.list), "gymladders": .train(.ladders),
-                                         "gymmuscles": .train(.muscles), "gymdays": .train(.days), "gymplan": .train(.plan("")), "gymset": .train(.settings), "chart": .trends(.figure(.hrv))]
+                                         "gymmuscles": .train(.muscles), "gymdays": .train(.days), "gymplan": .train(.plan("")), "gymset": .train(.settings), "awards": .awards, "tools": .settings(.tools), "strap": .settings(.strap), "profile": .settings(.profile), "alarm": .settings(.alarm),
+                                         "alerts": .settings(.alerts), "personal": .settings(.personal), "look": .settings(.look), "data": .settings(.data), "about": .settings(.about),
+                                         "advanced": .settings(.advanced), "learn": .learn(nil), "learnrecovery": .learn(.recovery), "learnstages": .learn(.stages), "chart": .trends(.figure(.hrv))]
         try? await Task.sleep(for: .seconds(6))
         if let page = value("--demo-push").flatMap({ pages[$0] }) { tabPaths[selectedTab].append(page) }
         guard let y = value("--demo-scroll").flatMap(Double.init) else { return }
@@ -108,6 +113,8 @@ struct RootTabView: View {
         }
     }
 
+    @ObservedObject private var morning = MorningWatch.shared
+
     var body: some View {
         VStack(spacing: 0) {
             TabView(selection: $selectedTab) {
@@ -118,6 +125,7 @@ struct RootTabView: View {
                 if training.on { tab(TrainHome(), .train) }
                 moreTab.tag(TupTab.settings.rawValue).toolbar(.hidden, for: .tabBar)
             }
+            .overlay(alignment: .bottom) { DayUndoStrip() }
             // The running gym session, reachable from any tab: a workout outlives whichever screen the person
             // wandered to, and swiping its sheet away minimises the session rather than ending it.
             if liftSession.isActive {
@@ -129,7 +137,18 @@ struct RootTabView: View {
                 }
             }
         }
+        .overlay {
+            NewAwards(free: selectedTab == TupTab.today.rawValue && tabPaths[TupTab.today.rawValue].isEmpty && !busy && morning.morning == nil) {
+                tabPaths[TupTab.today.rawValue].append(TabRoute.awards)
+            }
+        }
         .tint(StrandPalette.accent)
+        .onAppear {
+            let pages = SettingsReturn.take()
+            guard !pages.isEmpty else { return }
+            selectedTab = TupTab.settings.rawValue
+            tabPaths[TupTab.settings.rawValue] = NavigationPath(pages.map { TabRoute.settings($0) })
+        }
         #if DEBUG
         .task { await showDemoPage() }
         #endif
@@ -384,144 +403,12 @@ struct RootTabView: View {
         .tag(tag)
     }
 
-    // The "More" tab is the app's catch-all index. It was a plain SwiftUI `List` with system large-title
-    // + system title-case section headers, so it didn't match any other page (which all use ScreenScaffold
-    // + SectionHeader's UPPERCASE overline + the 28pt section rhythm). Rebuilt on the shared page chrome:
-    // ScreenScaffold for the title1 "More" + subtitle, a `SectionHeader` overline per group, and the group's
-    // rows in a single grouped NoopCard with hairline dividers — the same row idiom Settings/Health use.
     private var moreTab: some View {
         NavigationStack(path: $tabPaths[TupTab.settings.rawValue]) {
-            ScreenScaffold(title: "Settings",
-                           onRefresh: { await repo.refresh() },
-                           topBackground: liquidScaffoldSky()) {
-                NoopCard(padding: 0) { MenuRow("Settings", "gearshape.fill", .settings) }
-                moreSection("Insights") {
-                    if coachEnabled { MenuRow("Coach", "sparkles", .coach) }
-                    MenuRow("What Moves You", "wand.and.sparkles", .insightsHub)
-                    MenuRow("Intelligence", "brain.head.profile", .intelligence)
-                    // K3: Coach promoted to a top-level tab — no longer listed under More.
-                    MenuRow("Insights", "lightbulb.fill", .insights)
-                    MenuRow("Explore", "square.grid.2x2.fill", .explore)
-                    MenuRow("Compare", "rectangle.split.2x1.fill", .compare)
-                    MenuRow("Weekly review", "calendar", .review)
-                }
-                moreSection("Body") {
-                    MenuRow("Workouts", "figure.run", .workouts)
-                    MenuRow("Lift Log", "dumbbell.fill", .liftLog)
-                    MenuRow("Health", "heart.text.square.fill", .health)
-                    MenuRow("Lab Book", "books.vertical.fill", .labBook)
-                    MenuRow("Stress", "bolt.heart.fill", .stress)
-                    MenuRow("Breathe", "wind", .breathe)
-                    MenuRow("Intervals", "timer", .intervals)
-                    // Experimental beat-to-beat regularity visualization — self-gates on its own consent.
-                    MenuRow("Rhythm", "waveform.path", .rhythm)
-                }
-                moreSection("Data") {
-                    MenuRow("Your Data, Fused", "square.stack.3d.up.fill", .fusedRecord)
-                    MenuRow("Apple Health", "heart.fill", .appleHealth)
-                    MenuRow("Mi Band", "figure.walk.motion", .miBand)
-                    MenuRow("Data Sources", "externaldrive.fill", .dataSources)
-                    MenuRow("Backup & Sync", "externaldrive.fill.badge.icloud", .backupSync)
-                    // #155: HealthKit-free Apple Health path for sideloaded installs (Siri Shortcut
-                    // reads the opt-in Documents/noop_sync.txt drop file).
-                    MenuRow("Shortcuts Export", "square.and.arrow.up.fill", .shortcutsExport)
-                    // The plain 4.0 vs 5.0/MG capability grid — what NOOP reads live off each strap.
-                    MenuRow("NOOP Limitations", "list.bullet.rectangle", .noopLimitations)
-                }
-                moreSection("App") {
-                    // #805/#811: the v7.3.1 #766 alarm consolidation moved Smart Alarm under a single
-                    // "Alarms" sidebar entry (RootView .smartAlarm) but the regression dropped the row
-                    // from the iPhone More list, leaving Alarms unreachable on iPhone. Restore it here
-                    // (route to SmartAlarmView, the cross-platform iOS/macOS surface).
-                    //
-                    // Notifications (RootView .notifications) is deliberately NOT added: that screen is
-                    // macOS-only (it picks which Mac apps tap your wrist via NSWorkspace, imports AppKit,
-                    // and project.yml excludes Screens/NotificationSettingsView.swift from the iOS target),
-                    // so it can't compile or apply on iPhone. iPhone's wrist-alert controls live on the
-                    // Automations screen instead. Its absence from the iPhone More list is correct.
-                    MenuRow("Alarms", "alarm.fill", .alarms)
-                    MenuRow("Automations", "wand.and.stars", .automations)
-                    // The Test Centre (the diagnostics + bug-report hub) gets a first-class home here, not
-                    // just buried in Settings, so the feedback loop is one tap from the More tab.
-                    MenuRow("Test Centre", "stethoscope", .testCentre)
-                    MenuRow("Siri & Shortcuts", "mic.fill", .siriShortcuts)
-                    // #477 lives here rather than inside Settings: the strap-battery levers are the
-                    // ones people reach for when a strap is running down, so they get their own row.
-                    MenuRow("Power saving", "battery.25", .powerSaving)
-                }
-            }
-            // The rows push MoreDestination VALUES so a re-tap of the More tab can pop them off the
-            // bound path (#135/#198). Each destination keeps the per-screen wrapper the rows used to
-            // apply inline (surfaceBase background, inline title bar, hidden bar background):
-            // #1027 — a pushed sky-scaffold screen (Live, Workouts, Health, …) draws a full-bleed liquid
-            // sky; an opaque surfaceBase nav-bar band sat over it and clipped the top on scroll. A hidden
-            // bar background keeps the sky edge-to-edge. On the flat (no-sky) screens this is visually
-            // identical at rest — the destination's own surfaceBase background shows through the bar.
-            .tabRouteDestinations()
-            .navigationDestination(for: MoreDestination.self) { route in
-                route.destination
-                    .background(StrandPalette.surfaceBase.ignoresSafeArea())
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbarBackground(.hidden, for: .navigationBar)
-            }
+            SettingsIndex().tabRouteDestinations()
         }
-        // Scroll the More index to the top on an at-root re-tap (#198 follow-up); read by its ScreenScaffold.
         .environment(\.scrollToTopSignal, scrollTop[TupTab.settings.rawValue])
         .environment(\.tupOpen, open(on: TupTab.settings.rawValue))
-    }
-
-    /// One titled, COLLAPSIBLE group in the More index (S2): the app's overline (UPPERCASE) becomes a
-    /// tappable header with a disclosure chevron; tapping it expands/collapses the grouped rows card.
-    /// Insights + Body default open, Data + App default collapsed (the `expandedMoreSections` seed) so the
-    /// list is shorter at rest without dropping a single row. The grouped card is unchanged: a single
-    /// `NoopCard` holding a `VStack(spacing: 0)` whose `MenuRow`s draw their own hairlines, clipped to the
-    /// card's rounded shape so the last divider is trimmed inside the corners. Same idiom Settings/Health use.
-    @ViewBuilder
-    private func moreSection<Rows: View>(_ title: String,
-                                         @ViewBuilder rows: @escaping () -> Rows) -> some View {
-        let isOpen = expandedMoreSections.contains(title)
-        VStack(alignment: .leading, spacing: 10) {
-            // Tappable overline header: the same ALL-CAPS tracked label as before, now with a trailing
-            // chevron that rotates open. A plain Button (not a SwiftUI DisclosureGroup) so the header keeps
-            // the exact strandOverline styling and the card layout below stays identical to before.
-            Button {
-                withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) {
-                    // Persist the toggle via the CSV-backed @AppStorage so the choice survives leaving and
-                    // re-entering the More tab and relaunch (#860 item 2). MoreSectionPrefs owns encode/decode.
-                    var open = expandedMoreSections
-                    if isOpen { open.remove(title) } else { open.insert(title) }
-                    expandedMoreSectionsCSV = MoreSectionPrefs.encode(open)
-                }
-            } label: {
-                HStack(spacing: 6) {
-                    Text(title).strandOverline()
-                    Spacer(minLength: 8)
-                    Image(systemName: "chevron.down")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(StrandPalette.textTertiary)
-                        .rotationEffect(.degrees(isOpen ? 0 : -90))
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text(title))
-            .accessibilityValue(Text(isOpen ? String(localized: "Expanded") : String(localized: "Collapsed")))
-            .accessibilityHint(Text(isOpen ? String(localized: "Double tap to collapse") : String(localized: "Double tap to expand")))
-
-            if isOpen {
-                // Zero internal padding so each MenuRow owns its own comfortable insets + height; the rows
-                // supply their own hairline separators (drawn at the bottom of every row but the last via the
-                // divider overlay) so the group reads as one continuous grouped list, matching Settings/Health.
-                NoopCard(padding: 0) {
-                    VStack(spacing: 0) { rows() }
-                        // Clip the rows column to the card's rounded shape so the last row's bottom hairline is
-                        // trimmed inside the corners (the card draws its surface in the BACKGROUND and doesn't
-                        // clip content itself, so without this the final divider would run past the rounded edge).
-                        .clipShape(RoundedRectangle(cornerRadius: NoopMetrics.cardRadius, style: .continuous))
-                }
-            }
-        }
     }
 }
 
@@ -529,10 +416,10 @@ struct RootTabView: View {
 /// (#198): a closure-destination push would bypass the path and be un-poppable on tab re-tap. The
 /// per-screen chrome the old inline links applied lives at the single `navigationDestination(for:)`
 /// registration in `moreTab`.
-private enum MoreDestination: Hashable {
+enum MoreDestination: Hashable {
     case insightsHub, intelligence, coach, insights, explore, compare, review
     case live, workouts, liftLog, health, labBook, stress, breathe, intervals, rhythm
-    case fusedRecord, appleHealth, miBand, dataSources, backupSync, shortcutsExport, noopLimitations
+    case devices, fusedRecord, appleHealth, miBand, dataSources, backupSync, shortcutsExport, noopLimitations
     case alarms, automations, testCentre, siriShortcuts, powerSaving, settings
 
     @ViewBuilder var destination: some View {
@@ -553,6 +440,7 @@ private enum MoreDestination: Hashable {
         case .breathe:         BreathingView()
         case .intervals:       IntervalTimerView()
         case .rhythm:          RhythmHost()
+        case .devices:         DevicesView()
         case .fusedRecord:     FusedRecordHost()
         case .appleHealth:     AppleHealthView()
         case .miBand:          XiaomiBandView()
@@ -570,54 +458,6 @@ private enum MoreDestination: Hashable {
     }
 }
 
-
-/// One tappable destination row in the More index. A `NavigationLink` whose label is the standard app row:
-/// the SF Symbol icon tinted `StrandPalette.accent`, the title in the body text colour, a `Spacer`, and a
-/// trailing `chevron.right` in `textTertiary`. ~44pt min height + the card's row insets keep the whole row a
-/// comfortable tap target.
-private struct MenuRow: View {
-    let title: LocalizedStringKey
-    let icon: String
-    let route: MoreDestination
-
-    init(_ title: LocalizedStringKey, _ icon: String, _ route: MoreDestination) {
-        self.title = title; self.icon = icon; self.route = route
-    }
-
-    var body: some View {
-        NavigationLink(value: route) {
-            HStack(spacing: 14) {
-                // Pin the icon to the accent explicitly. A plain inherited tint gets re-resolved by iOS to
-                // its default blue a beat after first render — so the icons flashed green→blue (#184). The
-                // explicit foregroundStyle on the image overrides that; the title keeps the primary colour.
-                Image(systemName: icon)
-                    .font(.system(size: 17, weight: .regular))
-                    .foregroundStyle(StrandPalette.accent)
-                    .frame(width: 26, alignment: .center)
-                Text(title)
-                    .font(StrandFont.body)
-                    .foregroundStyle(StrandPalette.textPrimary)
-                Spacer(minLength: 8)
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(StrandPalette.textTertiary)
-            }
-            .padding(.horizontal, 16)
-            .frame(minHeight: 44)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-            // Hairline under every row; the grouped container clips the last one's overflow so the bottom
-            // edge stays clean (the divider sits inside the card's rounded corners).
-            .overlay(alignment: .bottom) {
-                Rectangle()
-                    .fill(StrandPalette.hairline)
-                    .frame(height: 1)
-                    .padding(.leading, 16)
-            }
-        }
-        .buttonStyle(.plain)
-    }
-}
 
 // MARK: - Quick actions (centre FAB)
 

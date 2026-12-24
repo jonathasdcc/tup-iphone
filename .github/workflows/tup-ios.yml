@@ -142,11 +142,20 @@ jobs:
           shot effort2 20 --demo-push effort --demo-scroll 620
           for T in sleep trends live settings; do shot $T 14 --demo-tab $T; shot ${T}2 16 --demo-tab $T --demo-scroll 620; done
           for P in health stress; do shot $P 18 --demo-push $P; shot ${P}2 20 --demo-push $P --demo-scroll 620; done
+          for P in tools strap profile alarm alerts personal look data about advanced learn learnrecovery learnstages; do shot set-$P 15 --demo-tab settings --demo-push $P; done
+          shot night 14 -theme.appearance night
+          shot night-settings 14 --demo-tab settings -theme.appearance night
           for S in workouts insights devices; do shot $S 9 --demo-screen $S; done
-          shot train 14 --demo-train --demo-tab train
-          shot train2 16 --demo-train --demo-tab train --demo-scroll 620
-          for P in gymlist gymmake gymladders gymmuscles gymdays gymset; do shot $P 14 --demo-train --demo-tab train --demo-push $P; done
-          for W in run rest; do shot gym-$W 14 --demo-train $W --demo-tab train --demo-push gymrun; done
+          shot train 26 --demo-train --demo-tab train
+          shot train2 30 --demo-train --demo-tab train --demo-scroll 620
+          for P in gymlist gymmake gymladders gymmuscles gymdays gymset; do shot $P 30 --demo-train --demo-tab train --demo-push $P; done
+          shot awards 16 --demo-push awards
+          shot award-new 22 --demo-awards
+          shot morning 14 --demo-morning
+          shot morning-doubt 14 --demo-morning doubt
+          shot sheet 16 --demo-sheet show
+          shot sheet-edit 18 --demo-sheet edit
+          for W in run rest; do shot gym-$W 30 --demo-train $W --demo-tab train --demo-push gymrun; done
       - name: Upload
         if: always()
         env:

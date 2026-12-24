@@ -95,6 +95,8 @@ struct TrainFrame<Trailing: View, Content: View>: View {
                 }
                 .padding(.horizontal, TM.screenPadding).padding(.top, 10).padding(.bottom, 28)
             }
+            // A point of its own keeps the scroll out of the status bar, so nothing runs under the clock.
+            .padding(.top, 1)
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: scrollToTop) { _, _ in withAnimation(.easeOut(duration: 0.35)) { proxy.scrollTo("top", anchor: .bottom) } }
         }

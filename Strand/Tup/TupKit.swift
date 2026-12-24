@@ -919,6 +919,8 @@ struct TupPage<Trailing: View, Content: View>: View {
             }
             .padding(.horizontal, TM.screenPadding).padding(.top, 10).padding(.bottom, 28)
         }
+        // A point of its own keeps the scroll out of the status bar, so nothing runs under the clock.
+        .padding(.top, 1)
         .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
         .background(Palette.surfaceBase.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)

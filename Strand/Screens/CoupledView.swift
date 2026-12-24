@@ -710,7 +710,7 @@ struct CoupledView: View {
     // nil recovery (calibrating / unscored day) → nil, the caller renders a dash, never a guessed band.
 
     /// The pure recovery→optimal-strain band. Returns nil when recovery is unknown. Bands per the doc above.
-    static func optimalStrainRange(recovery: Double?) -> ClosedRange<Int>? {
+    nonisolated static func optimalStrainRange(recovery: Double?) -> ClosedRange<Int>? {
         guard let r = recovery else { return nil }
         switch r {
         case 67...:   return 14...18

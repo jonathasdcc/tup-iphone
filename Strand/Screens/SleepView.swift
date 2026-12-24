@@ -28,7 +28,7 @@ import UIKit
 
 struct SleepView: View {
     @EnvironmentObject var repo: Repository
-    @EnvironmentObject private var router: NavRouter
+    @Environment(\.tupOpen) private var open
     // NOTE: SleepView itself deliberately does NOT observe `LiveState` OR `AppModel`. A connected strap
     // publishes at ~1 Hz, and `AppModel` itself publishes `bpm` at that same ~1 Hz (AppModel.swift:202) —
     // `@EnvironmentObject` subscribes to the WHOLE object's `objectWillChange` regardless of which
@@ -143,7 +143,7 @@ struct SleepView: View {
         let key = dataKey
         let resolved: SleepModel? = (key == modelKey) ? model : buildModel()
         sheets(on: TupTabPage(title: T("l10n_sleep_screen_sleep_3cac34e6"), onRefresh: { await repo.refresh() }, avatar: false) {
-            AlarmChip { router.openAlarms() }
+            AlarmChip { open(.settings(.alarm)) }
         } content: {
             VStack(alignment: .leading, spacing: TM.gap) {
                 if let sleepUndo { SleepUndoCard(message: undoMessage(sleepUndo)) { Task { await undoSleepDelete(sleepUndo) } } }
@@ -288,7 +288,7 @@ struct SleepView: View {
 
     @ViewBuilder private var empty: some View {
         TupPending(title: T("l10n_sleep_screen_no_nights_here_yet_607248f5"), text: T("tuup_sleep_empty"))
-        TapCard({ router.openAlarms() }) {
+        TapCard({ open(.settings(.alarm)) }) {
             HStack(spacing: 12) {
                 TIcon("Alarm", 24, Palette.restColor)
                 Text(T("nav_alarms")).nt(.headline).frame(maxWidth: .infinity, alignment: .leading)

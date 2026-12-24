@@ -1742,7 +1742,10 @@ final class Repository: ObservableObject {
     /// separate session row with `userEdited = 1`, so the recompute overlap guard preserves it and it is
     /// NEVER folded into the night's main sleep (which would mislabel awake daytime as light sleep). Purely
     /// additive , `insertManualSleepSession` no-ops if a session already exists at that exact onset.
-    func addManualNap(startTs: Int, endTs: Int) async {
+    ///
+    /// `asleep`: the person, or the nap search, says it was slept through, so without raw data it counts as sleep
+    /// of an unknown stage (light) instead of time awake.
+    func addManualNap(startTs: Int, endTs: Int, asleep: Bool = false) async {
         // #940 belt-and-braces (same rule as editSleepTimes): a manually-added session can't end in
         // the future or invert; a future nap would otherwise own the tab's newest day as an
         // all-awake phantom exactly like the bad edit did. The clamped end is used verbatim.
@@ -1753,14 +1756,19 @@ final class Repository: ObservableObject {
         // Stage from raw over the chosen window; fall back to a single awake block when the strap has no
         // dense data there yet (the self-heal re-stages once raw arrives). A nap's efficiency is the asleep
         // fraction of the staged window; nil for the fallback (no real stages yet).
-        let stagesJSON = await restageFromRaw(start: safeStartTs, end: safeEndTs)
-            ?? AnalyticsEngine.encodeStages([StageSegment(start: safeStartTs, end: safeEndTs, stage: "wake")])
+        var staged = await restageFromRaw(start: safeStartTs, end: safeEndTs)
+        // Known to be sleep: a staging that reads most of it as awake is the staging being wrong.
+        if asleep && (sleepEfficiency(fromStagesJSON: staged) ?? 0) < 0.5 { staged = nil }
+        let stagesJSON = staged ?? AnalyticsEngine.encodeStages([StageSegment(start: safeStartTs, end: safeEndTs, stage: asleep ? "light" : "wake")])
         let efficiency = sleepEfficiency(fromStagesJSON: stagesJSON)
         _ = try? await store.insertManualSleepSession(
             deviceId: computedDeviceId, startTs: safeStartTs, endTs: safeEndTs,
             efficiency: efficiency, stagesJSON: stagesJSON)
         await refresh()
     }
+
+    /// "That was not sleep": neither the nap search nor the sleep detector offers this stretch again.
+    func refuseSleep(startTs: Int, endTs: Int) { dismissedSleepSpans = DismissedSleepSpans.adding(startTs: startTs, endTs: endTs, to: dismissedSleepSpans) }
 
     /// Asleep fraction (light+deep+rem ÷ total in-bed) of a segment-array `stagesJSON`, or nil when the
     /// JSON is the fallback awake-only block / unparseable. Used to seed a manually-added nap's efficiency
@@ -2816,7 +2824,8 @@ final class Repository: ObservableObject {
         // #687: collapse the SAME activity tracked live under the strap AND imported from Health Connect /
         // Apple Health into one richer entry , they sit under different sources so without this they show
         // as two sessions. Dedup runs on the dismissed-filtered set, before the final newest-first sort.
-        let filtered = rows.filter { !WorkoutSource.isDismissed($0, spans: spans) }
+        let removed = Set(removedActivities)
+        let filtered = rows.filter { !WorkoutSource.isDismissed($0, spans: spans) && !removed.contains(Self.removalToken($0)) }
         // Workouts & GPS test mode: when on, run the dedup twin which returns the BYTE-IDENTICAL kept list
         // plus a trace line per collapsed cross-source pair, tagged `.workouts`. Zero-cost when off (the gate
         // is one UserDefaults bool read inside emitWorkouts), and the kept list equals dedupCrossSource(...)
@@ -3087,6 +3096,69 @@ final class Repository: ObservableObject {
         // detected row's owning id and is therefore the only safe deletion target.
         _ = try? await store.deleteWorkouts(deviceId: row.source, sport: row.sport,
                                             from: row.startTs, to: row.startTs)
+    }
+
+    /// Imported activities the person took off a day. The import itself is never rewritten: it is only not shown,
+    /// so bringing one back is dropping its token.
+    private var removedActivities: [String] {
+        get { UserDefaults.standard.stringArray(forKey: "tup.removedActivities") ?? [] }
+        set { UserDefaults.standard.set(newValue, forKey: "tup.removedActivities") }
+    }
+    nonisolated private static func removalToken(_ r: WorkoutRow) -> String { "\(r.source)|\(r.startTs)|\(r.sport)" }
+
+    /// One activity may be stored twice, by the strap and by an import: a change must reach both.
+    private func copies(of row: WorkoutRow, _ store: WhoopStore) async -> [WorkoutRow] {
+        var all = [row]
+        for id in Self.workoutNamespaces(rawIds: rawPhysiologyReadIds(store: store)) {
+            for r in (try? await store.workouts(deviceId: id, from: row.startTs - 86_400, to: row.endTs, limit: 500)) ?? []
+            where WorkoutSource.sameActivity(r, row) && !all.contains(where: { Self.removalToken($0) == Self.removalToken(r) }) { all.append(r) }
+        }
+        return all
+    }
+
+    /// Takes an activity off its day for good. The answer brings it back.
+    func removeActivity(_ row: WorkoutRow) async -> @MainActor () async -> Void {
+        guard let store = await ensureStore() else { return {} }
+        let gone = await copies(of: row, store)
+        let spans = dismissedDetectedSpans
+        let route = RouteStore.loadWithPoints(startTs: row.startTs, sport: row.sport)
+        // The same stretch is not suggested again.
+        dismissedDetectedSpans = spans + [WorkoutSource.dismissedToken(for: row)].filter { !spans.contains($0) }
+        for r in gone {
+            switch WorkoutSource.classify(r.source) {
+            case .manual, .detected: await deleteWorkout(r)
+            default: removedActivities = removedActivities.filter { $0 != Self.removalToken(r) } + [Self.removalToken(r)]
+            }
+        }
+        return { [weak self] in
+            guard let self, let store = await self.ensureStore() else { return }
+            self.dismissedDetectedSpans = self.dismissedDetectedSpans.filter { spans.contains($0) }
+            for r in gone {
+                switch WorkoutSource.classify(r.source) {
+                case .manual: _ = try? await store.upsertWorkouts([r], deviceId: self.deviceId)
+                case .detected: _ = try? await store.upsertWorkouts([r], deviceId: r.source)
+                default: self.removedActivities = self.removedActivities.filter { $0 != Self.removalToken(r) }
+                }
+            }
+            if let route { RouteStore.store(route, startTs: row.startTs, sport: row.sport) }
+        }
+    }
+
+    /// Saves `edited`, the person's own from now on, in place of every copy of `row`.
+    func replaceActivity(_ row: WorkoutRow, with edited: WorkoutRow) async {
+        guard let store = await ensureStore() else { return }
+        let old = await copies(of: row, store)
+        do { _ = try await store.upsertWorkouts([edited], deviceId: deviceId) } catch { return }
+        if edited.startTs != row.startTs || edited.sport != row.sport, let route = RouteStore.loadWithPoints(startTs: row.startTs, sport: row.sport) {
+            RouteStore.store(route, startTs: edited.startTs, sport: edited.sport)
+            RouteStore.remove(startTs: row.startTs, sport: row.sport)
+        }
+        for r in old where Self.removalToken(r) != Self.removalToken(edited) {
+            switch WorkoutSource.classify(r.source) {
+            case .manual, .detected: await deleteWorkout(r)
+            default: removedActivities = removedActivities.filter { $0 != Self.removalToken(r) } + [Self.removalToken(r)]
+            }
+        }
     }
 
     /// Delete ONE workout by natural key. A detected row carries its computed owner in `source` and also

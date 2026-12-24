@@ -120,6 +120,8 @@ struct TupTabPage<Trailing: View, Content: View>: View {
     let onRefresh: () async -> Void
     /// Live has nothing on the left, as on Android.
     var avatar = true
+    /// Where the picture leads; Settings, unless the page is Settings itself.
+    var onAvatar: (() -> Void)?
     @ViewBuilder let trailing: () -> Trailing
     @ViewBuilder let content: () -> Content
     @EnvironmentObject private var profile: ProfileStore
@@ -132,7 +134,7 @@ struct TupTabPage<Trailing: View, Content: View>: View {
                     ZStack {
                         Text(title).nt(NT.headline.sized(17)).lineLimit(1).frame(maxWidth: 230)
                         HStack(spacing: 0) {
-                            if avatar { TupAvatar(data: profile.avatarImageData) { open.tab(.settings) } }
+                            if avatar { TupAvatar(data: profile.avatarImageData) { if let onAvatar { onAvatar() } else { open.tab(.settings) } } }
                             Spacer(minLength: 0)
                             trailing()
                         }
@@ -142,6 +144,8 @@ struct TupTabPage<Trailing: View, Content: View>: View {
                 .padding(.horizontal, TM.screenPadding).padding(.top, 10).padding(.bottom, 28)
             }
             .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            // A point of its own keeps the scroll out of the status bar, so nothing runs under the clock.
+            .padding(.top, 1)
             .refreshable { await onRefresh() }
             .onChange(of: scrollToTop) { _, _ in withAnimation(.easeOut(duration: 0.35)) { proxy.scrollTo("top", anchor: .bottom) } }
         }
@@ -212,7 +216,7 @@ private struct WorkoutSheet: ViewModifier {
     @EnvironmentObject private var repo: Repository
     func body(content: Content) -> some View {
         content.sheet(item: $item) { it in
-            NavigationStack { WorkoutDetailView(row: it.row).environmentObject(repo) }.noopSheetPresentation(largeFirst: true)
+            ActivitySheet(row: it.row).environmentObject(repo)
         }
     }
 }

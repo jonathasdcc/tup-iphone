@@ -30,7 +30,8 @@ public extension Color {
     /// Backed by a `UIColor`/`NSColor` dynamic provider, so a single token automatically re-resolves
     /// at every one of its call sites when the colour scheme flips — no per-view environment plumbing.
     /// This is the whole light-theme strategy: only the token definitions change, never the call sites.
-    init(light: String, dark: String) {
+    /// `night` is the dark theme's second look; left out, both are the same.
+    init(light: String, dark: String, night: String? = nil) {
         // #2393: parse BOTH hexes ONCE, here, and let the provider pick between two ready tuples.
         //
         // The provider closure is not called once per token — it is called once per RESOLUTION, and the
@@ -47,7 +48,7 @@ public extension Color {
         // One declaration rather than two `let`s: watchOS resolves straight to the dark hex, so a separate
         // `lightComponents` would be unused on that platform and warn. A pair that is always read as a
         // whole has no such half.
-        let components = (light: Color.sRGBComponents(hex: light), dark: Color.sRGBComponents(hex: dark))
+        let components = (light: Color.sRGBComponents(hex: light), dark: Color.sRGBComponents(hex: dark), night: Color.sRGBComponents(hex: night ?? dark))
         #if os(watchOS)
         // watchOS has no UITraitCollection / dynamic-provider UIColor, and our watch app is effectively
         // always dark, so a token resolves straight to its dark hex. No per-scheme plumbing on the wrist.
@@ -55,13 +56,13 @@ public extension Color {
                   blue: components.dark.b, opacity: components.dark.a)
         #elseif canImport(UIKit)
         self.init(UIColor { trait in
-            let c = trait.userInterfaceStyle == .dark ? components.dark : components.light
+            let c = trait.userInterfaceStyle == .dark ? (StrandPalette.isNight ? components.night : components.dark) : components.light
             return UIColor(red: CGFloat(c.r), green: CGFloat(c.g), blue: CGFloat(c.b), alpha: CGFloat(c.a))
         })
         #elseif canImport(AppKit)
         self.init(nsColor: NSColor(name: nil) { appearance in
             let isDark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-            let c = isDark ? components.dark : components.light
+            let c = isDark ? (StrandPalette.isNight ? components.night : components.dark) : components.light
             return NSColor(srgbRed: CGFloat(c.r), green: CGFloat(c.g), blue: CGFloat(c.b), alpha: CGFloat(c.a))
         })
         #else
@@ -85,6 +86,9 @@ public extension Color {
 
 public enum StrandPalette {
 
+    /// The blue-black "Night" look in place of the pure black one. Set from the stored theme at the app root.
+    public static var isNight = false
+
     // MARK: Surfaces — deep navy canvas, tinted frosted cards
     // Background is a near-black navy (NOT pure black); cards float just above it.
     public static let surfaceBase    = NoopVisualStyle.canvas
@@ -92,7 +96,7 @@ public enum StrandPalette {
     public static let surfaceOverlay = NoopVisualStyle.surfaceTop
     public static let surfaceInset   = NoopVisualStyle.inset
     public static let hairline       = NoopVisualStyle.border
-    public static let hairlineStrong = NoopVisualStyle.borderHighlight
+    public static let hairlineStrong = Color(light: "#C3C3CD", dark: "#3A3F4A")
 
     // MARK: Text — deep navy-ink on paper / cool off-white on navy
     public static let textPrimary    = NoopVisualStyle.primaryText
@@ -116,11 +120,11 @@ public enum StrandPalette {
     // Light, so the hero fits in with the other cards. Its own text uses the regular text*/tint tokens
     // (which flip) — NOT onDark*, which stays fixed for the genuinely-always-dark SKY backdrop
     // (ScreenScaffold's over-sky title). 8-digit hex = RRGGBBAA (alpha last).
-    public static let heroFill   = Color(light: "#FFFFFFD9", dark: "#0C0D0F")
-    public static let heroBorder = Color(light: "#00000014", dark: "#1B1D21")
+    public static let heroFill   = Color(light: "#FFFFFFD9", dark: "#0C0D0F", night: "#17191F")
+    public static let heroBorder = Color(light: "#00000014", dark: "#1B1D21", night: "#262A32")
 
     // MARK: Glow — ambient bloom behind heroes / charts (additive on dark; faint warm on light)
-    public static let glowAmbient    = Color(light: "#D0F2DB", dark: "#1C1E22")
+    public static let glowAmbient    = Color(light: "#D0F2DB", dark: "#1C1E22", night: "#06351A")
 
     // MARK: Accent — chrome anchor (links, selection, focus, generic accent). USER-SELECTABLE (mint /
     // WHOOP blue / custom) via `accentChoice` below, default mint (#1068). Only the chrome accent is
@@ -319,14 +323,14 @@ public enum StrandPalette {
 
     // MARK: Scenic background (NEW) — detail-screen hero gradient + starfield.
     /// Radial canvas: lit center → deep edge. Used by `ScenicHeroBackground` (warm-lit on light).
-    public static let scenicCenter     = Color(light: "#FFFFFF", dark: "#0C0D0F")
-    public static let scenicEdge       = Color(light: "#F2F2F7", dark: "#000000")
+    public static let scenicCenter     = Color(light: "#FFFFFF", dark: "#0C0D0F", night: "#14161B")
+    public static let scenicEdge       = Color(light: "#F2F2F7", dark: "#000000", night: "#0B0C0F")
     /// Star tint for the scenic starfield (very faint on light; the hero suppresses stars there).
     public static let scenicStar       = Color(light: "#C3C3CD", dark: "#A0A5B0")
 
     /// Frosted-card tint endpoints (white→warm on light; the accent wash sits over them).
-    public static let cardFillTop      = Color(light: "#FFFFFF", dark: "#0C0D0F")
-    public static let cardFillBottom   = Color(light: "#F8F8FB", dark: "#0C0D0F")
+    public static let cardFillTop      = Color(light: "#FFFFFF", dark: "#0C0D0F", night: "#17191F")
+    public static let cardFillBottom   = Color(light: "#F8F8FB", dark: "#0C0D0F", night: "#17191F")
 
     // MARK: - Titanium & Gold core tokens (NEW)
     //
@@ -336,13 +340,13 @@ public enum StrandPalette {
 
     /// Brand gold — primary accent. Gold FILLS stay bright (dark text on them is legible in both schemes);
     /// only a hair deeper on light so the fill doesn't wash out against white.
-    public static let gold          = Color(light: "#006B2B", dark: "#F5F6F8") // repointed to WHOOP blue (gold killed 2026-06-22)
+    public static let gold          = Color(light: "#006B2B", dark: "#F5F6F8", night: "#00E055") // repointed to WHOOP blue (gold killed 2026-06-22)
     /// Bright blue — accent highlight / hover (was champagne).
-    public static let goldLight     = Color(light: "#1FC463", dark: "#FFFFFF")
+    public static let goldLight     = Color(light: "#1FC463", dark: "#FFFFFF", night: "#6BFF9E")
     /// Deep blue — accent low stop (was bronze).
-    public static let goldDeep      = Color(light: "#004F20", dark: "#C9CFD4")
+    public static let goldDeep      = Color(light: "#004F20", dark: "#C9CFD4", night: "#00A33C")
     /// Near-black brown — text / icons placed ON gold surfaces (scheme-invariant; gold fills stay gold).
-    public static let goldDeepText  = Color(light: "#FFFFFF", dark: "#000000") // ink on an accent fill: black on the white of dark mode, white on the green of light mode
+    public static let goldDeepText  = Color(light: "#FFFFFF", dark: "#000000", night: "#0B0C0F") // ink on an accent fill: black on the white of dark mode, white on the green of light mode
     /// The bright core dot at a gauge arc tip / sparkline head. White reads as a highlight on the dark
     /// canvas; on light it would vanish into the white card, so it flips to a deep ink that reads as a
     /// crisp centre on the (deepened) coloured tip bead.
@@ -363,10 +367,9 @@ public enum StrandPalette {
 
     // MARK: - Sampling helpers
 
-    /// Sample the recovery gradient (bronze → champagne) at a recovery score 0...100.
-    /// Returns the exact interpolated color used everywhere recovery is tinted.
+    /// Three plain bands: green from 67, amber from 34, red below.
     public static func recoveryColor(_ score: Double) -> Color {
-        sample(stops: recoveryStops, at: score / 100.0)
+        score >= 67 ? chargeColor : score >= 34 ? statusWarning : statusCritical
     }
 
     /// Sample the strain ("Effort") gradient at a value on NOOP's 0...100 Effort scale.

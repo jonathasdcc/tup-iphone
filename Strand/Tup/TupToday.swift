@@ -282,7 +282,7 @@ private struct SmallArc: View {
                             if let note = a.note { Text(note).nt(.caption, Palette.textSecondary).lineLimit(1) }
                         } else {
                             if let note = a.note { Text(note).nt(NT.caption.bold()).lineLimit(1).fixedSize() }
-                            Text(a.empty).nt(.caption, Palette.textSecondary).multilineTextAlignment(.center).frame(width: size * 0.62)
+                            Text(a.empty).nt(.caption, Palette.textSecondary).multilineTextAlignment(.center).lineLimit(a.empty.contains(" ") ? 2 : 1).minimumScaleFactor(0.7).frame(width: size * 0.62)
                         }
                     }
                 }.frame(width: size, height: size).opacity(a.faded ? 0.7 : 1)
@@ -451,9 +451,12 @@ struct MyDayCard: View {
     let onOpenSleep: () -> Void
     let onOpenWorkout: (WorkoutRow) -> Void
     @State private var picked: Int?
+    @State private var openNap: OpenNap?
+    @ObservedObject private var edits = DayEdits.shared
 
     var body: some View {
         let now = Int(Date().timeIntervalSince1970)
+        let doubt = edits.doubt(on: dayStart)
         let workouts = heart.workouts.filter { $0.endTs >= dayStart && $0.startTs < dayStart + 86_400 }.sorted { $0.startTs < $1.startTs }
         let nights = (heart.sleep.map { [DayBlock(start: $0.start, end: $0.end, color: Palette.restColor)] } ?? [])
             + heart.naps.map { DayBlock(start: $0.effectiveStartTs, end: $0.endTs, color: Palette.restColor) }
@@ -467,7 +470,7 @@ struct MyDayCard: View {
                     now: isToday ? now : nil, picked: picked,
                     under: Self.heartBlocks(heart.buckets.map(\.ts).filter { $0 >= dayStart })).padding(.top, 10)
             DayHours().padding(.top, 2)
-            if heart.sleep != nil || !workouts.isEmpty || !heart.naps.isEmpty { Color.clear.frame(height: 10) }
+            if heart.sleep != nil || !workouts.isEmpty || !heart.naps.isEmpty || doubt != nil { Color.clear.frame(height: 10) }
             if let s = heart.sleep {
                 EventRow(icon: "BedtimeOutline", value: spanText(asleepMin ?? Double(s.end - s.start) / 60), color: Palette.restColor,
                          name: T("nav_sleep"), detail: "\(clockOf(s.start)) \u{2013} \(clockOf(s.end))", onTap: onOpenSleep)
@@ -477,9 +480,12 @@ struct MyDayCard: View {
                 ForEach(Array(workouts.filter { $0.startTs == at }.enumerated()), id: \.offset) { _, w in
                     WorkoutEventRow(w: w, scale: effortScale) { onOpenWorkout(w) }
                 }
-                ForEach(Array(heart.naps.filter { $0.effectiveStartTs == at }.enumerated()), id: \.offset) { _, n in NapEventRow(nap: n) }
+                ForEach(Array(heart.naps.filter { $0.effectiveStartTs == at }.enumerated()), id: \.offset) { _, n in NapEventRow(nap: n) { openNap = OpenNap(nap: n) } }
             }
-        }.modifier(DayScrub(at: $picked, dayStart: dayStart, until: isToday ? now : dayStart + 86_399, inset: TM.cardPadding))
+            if let doubt { NapQuestion(nap: doubt) { edits.answer(doubt, $0) } }
+        }
+        .modifier(DayScrub(at: $picked, dayStart: dayStart, until: isToday ? now : dayStart + 86_399, inset: TM.cardPadding))
+        .sheet(item: $openNap) { NapSheet(nap: $0.nap) }
     }
 
     /// The part of the day with heart rate, and in the estimate's blue the silences joined between readings.
@@ -533,10 +539,11 @@ struct WorkoutEventRow: View {
 
 struct NapEventRow: View {
     let nap: CachedSleepSession
+    let onTap: () -> Void
     var body: some View {
         let minutes = Int((Double(nap.endTs - nap.effectiveStartTs) / 60).rounded())
         EventRow(icon: "TupNap", value: minutes < 60 ? "\(minutes)m" : spanText(Double(minutes)), color: Palette.restColor,
-                 name: T("tuup_ed_nap"), detail: "\(clockOf(nap.effectiveStartTs)) \u{2013} \(clockOf(nap.endTs))", onTap: nil)
+                 name: T("tuup_ed_nap"), detail: "\(clockOf(nap.effectiveStartTs)) \u{2013} \(clockOf(nap.endTs))", onTap: onTap)
     }
 }
 

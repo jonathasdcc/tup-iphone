@@ -29,6 +29,8 @@ import MapKit
 
 struct WorkoutDetailView: View {
     let row: WorkoutRow
+    /// Set, the page is the inside of the day's sheet, with a pencil that opens the editor.
+    var onEdit: (() -> Void)?
 
     @EnvironmentObject private var repo: Repository
     @StateObject private var profile = ProfileStore()
@@ -71,6 +73,10 @@ struct WorkoutDetailView: View {
     @State private var steps: StepReadout?
 
     var body: some View {
+        if let onEdit { VStack(alignment: .leading, spacing: 14) { sheet(onEdit) }.task { await load() } } else { page }
+    }
+
+    private var page: some View {
         ScreenScaffold(title: "\(WorkoutSource.displaySport(row.sport))",
                        subtitle: "\(dateLabel(row.startTs))",
                        // PERF: chart/map-heavy column (a MapKit route map, the session HR curve, the
@@ -100,6 +106,95 @@ struct WorkoutDetailView: View {
             }
         }
         .task { await load() }
+    }
+
+    // MARK: - In the day's sheet
+
+    @ViewBuilder private func sheet(_ onEdit: @escaping () -> Void) -> some View {
+        SheetHead(icon: tupSportIcon(row.sport), color: Palette.effortColor, name: WorkoutSource.displaySport(row.sport),
+                  date: Date(timeIntervalSince1970: Double(row.startTs)).formatted(.dateTime.weekday(.wide).day().month(.abbreviated).year()), onEdit: onEdit)
+        RowLine()
+        sheetFacts
+        if let strain = row.strain {
+            RowLine()
+            sheetEffort(strain)
+        }
+        sheetHeart
+        sheetZones
+        if heartRateRecovery != nil {
+            RowLine()
+            heartRateRecoveryCard
+        }
+        routeCard
+    }
+
+    @ViewBuilder private var sheetFacts: some View {
+        SheetFact(String(localized: "Time"), timeRangeLabel(row.startTs, row.endTs))
+        SheetFact(String(localized: "Duration"), durationLabel(row.durationS))
+        if let hr = row.avgHr { SheetFact(String(localized: "Avg HR"), "\(hr) bpm") }
+        if let hr = row.maxHr { SheetFact(String(localized: "Max HR"), "\(hr) bpm") }
+        if let kcal = row.energyKcal { SheetFact(String(localized: "Calories"), "\(grouped(kcal)) kcal") }
+        if row.distanceM != nil { SheetFact(String(localized: "Distance"), distanceLabel(row.distanceM)) }
+        if let steps { SheetFact(String(localized: "Steps"), grouped(Double(steps.count))) }
+        if let notes = row.notes, !notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { SheetFact(String(localized: "Notes"), notes) }
+    }
+
+    private func sheetEffort(_ strain: Double) -> some View {
+        HStack(alignment: .center, spacing: 16) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("This session").strandOverline()
+                Text(UnitFormatter.effortDisplay(strain, scale: effortScale)).nt(.number(34), Palette.effortColor)
+            }.fixedSize()
+            Text("This session's contribution to the day's Effort, as captured during the workout.")
+                .nt(.footnote, Palette.textSecondary).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    @ViewBuilder private var sheetHeart: some View {
+        let values = hrPoints.map(\.value)
+        if values.count > 1, let low = values.min(), let top = values.max() {
+            RowLine()
+            Text("Heart rate").strandOverline()
+            TrendChart(points: hrPoints, gradient: StrandPalette.effortGradient, valueRange: max(0, low - 8)...(top + 8), showsArea: true,
+                       valueFormat: { "\(Int($0.rounded())) bpm" }, dateFormat: { Self.tooltipTime.string(from: $0) },
+                       workoutTimeAxis: Date(timeIntervalSince1970: TimeInterval(row.startTs))...Date(timeIntervalSince1970: TimeInterval(row.endTs)))
+            HStack(spacing: 12) {
+                sheetStat(String(localized: "Avg"), row.avgHr)
+                sheetStat(String(localized: "Peak"), row.maxHr ?? Int(top.rounded()))
+                sheetStat(String(localized: "Low"), Int(low.rounded()))
+            }
+            if avgHrEditedDisclosure(traceMean: values.reduce(0, +) / Double(values.count)) {
+                Text("The average above was edited. The graph, zones and Effort stay from the recorded session.")
+                    .nt(.footnote, Palette.textTertiary).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func sheetStat(_ name: String, _ bpm: Int?) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(name).strandOverline()
+            Text(bpm.map { "\($0) bpm" } ?? "\u{2013}").nt(.number(15))
+        }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private var sheetZones: some View {
+        if let z = zoneMinutes, z.count >= 5, z.reduce(0, +) > 0 {
+            let total = z.reduce(0, +)
+            RowLine()
+            HStack {
+                Text("HR Zones").strandOverline()
+                Spacer(minLength: 8)
+                Text(zonesFromImport ? "Whoop import" : "From strap HR").nt(.footnote, Palette.textTertiary)
+            }
+            GeometryReader { g in
+                HStack(spacing: 2) {
+                    ForEach(0..<5, id: \.self) { i in
+                        StrandPalette.hrZoneColor(i + 1).frame(width: max(0, CGFloat(z[i] / total) * (g.size.width - 8)))
+                    }
+                }
+            }.frame(height: 24).clipShape(RoundedRectangle(cornerRadius: 8))
+            HStack(spacing: 0) { ForEach(0..<5, id: \.self) { zoneStat($0 + 1, minutes: z[$0], total: total) } }
+        }
     }
 
     // MARK: - Load

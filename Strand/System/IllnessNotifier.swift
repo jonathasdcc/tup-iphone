@@ -30,9 +30,8 @@ enum IllnessNotifier {
         center.getNotificationSettings { settings in
             guard settings.authorizationStatus == .authorized else { return }
             let content = UNMutableNotificationContent()
-            content.title = String(localized: "Early warning: take it easy")
-            content.subtitle = String(localized: "On-device estimate (approximate), not a diagnosis.")
-            content.body = message
+            content.title = T("tuup_aj_n_ill_title")
+            content.body = T("tuup_aj_n_ill")
             content.sound = .default
             center.add(UNNotificationRequest(identifier: "illness-watch",
                                              content: content, trigger: nil))

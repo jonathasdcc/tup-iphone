@@ -28,6 +28,48 @@
 				<key>UIPrerenderedIcon</key>
 				<false/>
 			</dict>
+			<key>AppIcon-WhiteBlack</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array/>
+				<key>UIPrerenderedIcon</key>
+				<false/>
+			</dict>
+			<key>AppIcon-BlackWhite</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array/>
+				<key>UIPrerenderedIcon</key>
+				<false/>
+			</dict>
+			<key>AppIcon-WhiteGreen</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array/>
+				<key>UIPrerenderedIcon</key>
+				<false/>
+			</dict>
+			<key>AppIcon-GreenWhite</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array/>
+				<key>UIPrerenderedIcon</key>
+				<false/>
+			</dict>
+			<key>AppIcon-SilverBlack</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array/>
+				<key>UIPrerenderedIcon</key>
+				<false/>
+			</dict>
+			<key>AppIcon-GreenBlack</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array/>
+				<key>UIPrerenderedIcon</key>
+				<false/>
+			</dict>
 		</dict>
 	</dict>
 	<key>CFBundleIdentifier</key>

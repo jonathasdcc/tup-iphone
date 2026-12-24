@@ -121,7 +121,7 @@ struct StrapView: Equatable {
         guard session == nil, let catalog = store.catalog else { return }
         let items = plan.items.compactMap { p in catalog[p.exercise].map { liveItem($0, p) } }
         heart = []
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+        if !CommandLine.arguments.contains("--demo-train") { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in } }
         begin(Session(id: TrainStore.newId(), planId: plan.id.isEmpty ? nil : plan.id, name: plan.name, startedAt: now, items: items))
     }
 

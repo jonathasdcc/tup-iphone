@@ -75,7 +75,6 @@ struct LiquidTodayView: View {
     @State private var customizationDestination: TodayCustomizationDestination?
     /// #1862: the optional Coach launcher sheet. Presentation state only — opening it requests nothing.
     @State private var showCoachLauncher = false
-    @State private var showSettings = false
     @State private var synthesisExpanded = false
     @State private var showLiveSession = false
 
@@ -302,7 +301,7 @@ struct LiquidTodayView: View {
                     TodayTopBar(dayTitle: dayName(selectedLogicalDay), canGoBack: selectedDayOffset < earliestDayOffset,
                                 canGoForward: selectedDayOffset > 0, avatar: profile.avatarImageData,
                                 onPrevious: { openDay(selectedDayOffset + 1) }, onNext: { openDay(selectedDayOffset - 1) },
-                                onPickDay: { showDayPicker = true }, onOpenSettings: { showSettings = true }) { EmptyView() }
+                                onPickDay: { showDayPicker = true }, onOpenSettings: { open.tab(.settings) }) { TrophyButton() }
                         .id(Self.topAnchorID)
                         .popover(isPresented: $showDayPicker) {
                             DatePicker("", selection: dayPickerBinding, in: ...Repository.logicalDay(Date()), displayedComponents: [.date])
@@ -367,14 +366,14 @@ struct LiquidTodayView: View {
         .sheet(isPresented: $showCoachLauncher) {
             CoachLauncherSheet()
         }
-        .sheet(isPresented: $showSettings) {
-            NavigationStack {
-                SettingsView()
-                    .background(StrandPalette.surfaceBase.ignoresSafeArea())
-                    .liquidSheetDoneChrome { showSettings = false }
-            }
-        }
         .workoutSheet($openWorkout)
+        #if DEBUG
+        .onChange(of: dayHeart.loaded) { _, loaded in
+            // `--demo-sheet show|edit`: the first workout of the last days, for a screenshot.
+            guard loaded, CommandLine.arguments.contains("--demo-sheet") else { return }
+            Task { if let w = await repo.workoutRows(days: 14).first { openWorkout = OpenWorkout(row: w) } }
+        }
+        #endif
         // The in-session screen owns the whole display.
         .liveSessionCover(isPresented: $showLiveSession)
     }
@@ -510,7 +509,9 @@ struct LiquidTodayView: View {
             return item(grouped(caloriesCount), "kcal", "energy_kcal") { open(.metricSourced(key: key, source: source)) }
         case .skinTemp:
             let reading = skinTempLeadReading
-            return item(reading == nil ? nil : TodayView.skinTempCardValue(reading: reading, fahrenheit: temperatureUnit == .fahrenheit), "", "skin_temp") { open.metric("skin") }
+            let text = reading.map { UnitFormatter.skinTempSignalPhrase($0.value, fahrenheit: temperatureUnit == .fahrenheit, locale: .current) }
+            let parts = text?.replacingOccurrences(of: "\u{394}", with: "").components(separatedBy: " ")
+            return item(parts?.first, parts?.last ?? "", "skin_temp") { open.metric("skin") }
         }
     }
 

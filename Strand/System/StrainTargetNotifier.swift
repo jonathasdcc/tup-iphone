@@ -64,16 +64,14 @@ enum StrainTargetNotifier {
                                               target: target21.map(Double.init),
                                               lastNotifiedDay: d.string(forKey: lastDayKey),
                                               today: day) else { return }
-        // Non-nil: shouldNotify above required a non-nil target before returning true.
-        let copy = StrainTargetPolicy.copy(target: target21!)
         let center = UNUserNotificationCenter.current()
         // Authorization is requested once via requestAuthorization() when the toggle is enabled; here we
         // only check status (no second system prompt) — the BatteryNotifier idiom.
         center.getNotificationSettings { settings in
             guard settings.authorizationStatus == .authorized else { return }
             let content = UNMutableNotificationContent()
-            content.title = copy.title
-            content.body = copy.body
+            content.title = T("tuup_aj_n_goal_title")
+            content.body = T("tuup_aj_n_goal", "\(target21 ?? 0)")
             content.sound = .default
             center.add(UNNotificationRequest(identifier: "strain-target", content: content, trigger: nil))
             UserDefaults.standard.set(day, forKey: lastDayKey)
