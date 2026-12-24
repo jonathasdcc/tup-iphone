@@ -1,0 +1,80 @@
+# Tup for iPhone: test the calculations on Linux (cheap minutes), then build the unsigned .ipa on a Mac.
+# The .ipa replaces the one in the "ipa" pre-release; the sideloader (SideStore) signs it on the phone.
+name: Tup iPhone
+
+on:
+  push:
+    branches: [tup-ios]
+    paths-ignore: ['android/**', 'docs/**', '**.md']
+  workflow_dispatch:
+    inputs:
+      ipa:
+        description: Build the .ipa too
+        type: boolean
+        default: true
+
+concurrency:
+  group: tup-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [WhoopStore, StrandAnalytics]
+    steps:
+      - name: Tools
+        run: apt-get update -qq && apt-get install -yqq curl unzip
+      - uses: actions/checkout@v5
+      # GRDB needs SQLite's snapshot API, which the distribution's library leaves out (docs/BUILD.md).
+      - name: SQLite with snapshots
+        run: |
+          mkdir -p /opt/sqlite && cd /opt/sqlite
+          curl -fsSLo s.zip https://sqlite.org/2026/sqlite-amalgamation-3530400.zip
+          unzip -qj s.zip '*/sqlite3.c' '*/sqlite3.h'
+          echo "b1dd5d74ec7f29055a6684fa06fb3c2f6821c87dd38f9a458dfd2e8a1db28189  sqlite3.c" | sha256sum --check
+          clang -shared -fPIC -DSQLITE_ENABLE_SNAPSHOT=1 sqlite3.c -o libsqlite3.so.0
+          ln -s libsqlite3.so.0 libsqlite3.so
+      - name: Test
+        working-directory: Packages/${{ matrix.package }}
+        env:
+          LD_LIBRARY_PATH: /opt/sqlite
+        run: swift test -Xcc -I/opt/sqlite -Xlinker -L/opt/sqlite
+
+  ipa:
+    needs: tests
+    if: ${{ github.event_name == 'push' || inputs.ipa }}
+    # The iOS 26 SDK (Xcode 26) is needed for Liquid Glass.
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build (Release, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -scheme NOOPiOS -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1 \
+            || { grep -E "error:|BUILD FAILED" build.log | sort -u | head -100; exit 1; }
+      - name: Package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APP=build/dd/Build/Products/Release-iphoneos/Tup.app
+          test -d "$APP"
+          VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
+          rm -rf "$APP/Watch"
+          Tools/prepare-ios-sideload-app.sh "$APP"
+          mkdir Payload && cp -R "$APP" Payload/
+          zip -qry "Tup-iPhone-$VER.ipa" Payload
+          gh release view ipa >/dev/null 2>&1 || gh release create ipa --prerelease --target "$GITHUB_SHA" --title "Tup iPhone" --notes "Test build"
+          gh release upload ipa "Tup-iPhone-$VER.ipa" --clobber

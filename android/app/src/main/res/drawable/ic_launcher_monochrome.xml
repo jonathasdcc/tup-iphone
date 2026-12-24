@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon layer: the mark as one silhouette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.033862" android:scaleY="0.033862" android:translateX="28.8746" android:translateY="36.8999">
+        <path android:pathData="M425,80 L1450,80 L1360,224 C1322,285 1262,322 1190,322 L225,322 C160,322 110,338 62,368 L232,172 C290,108 345,80 425,80 Z" android:fillColor="#FFFFFFFF"/>
+    </group>
+    <group android:scaleX="0.033862" android:scaleY="0.033862" android:translateX="28.8746" android:translateY="36.8999">
+        <path android:pathData="M755,385 L937,385 L725,825 C684,910 610,968 500,968 L352,968 L592,470 C620,412 672,385 755,385 Z" android:fillColor="#FFFFFFFF"/>
+    </group>
+</vector>
