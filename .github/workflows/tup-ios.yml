@@ -5,13 +5,17 @@ name: Tup iPhone
 on:
   push:
     branches: [tup-ios]
-    paths-ignore: ['android/**', 'docs/**', '**.md']
+    paths-ignore: ['android/**', 'docs/**', '**.md', '.github/**']
   workflow_dispatch:
     inputs:
       ipa:
         description: Build the .ipa too
         type: boolean
         default: true
+      shots:
+        description: Only open the app in a simulator and take screenshots
+        type: boolean
+        default: false
 
 concurrency:
   group: tup-ios-${{ github.ref }}
@@ -22,6 +26,7 @@ permissions:
 
 jobs:
   tests:
+    if: ${{ !inputs.shots }}
     runs-on: ubuntu-latest
     container: swift:6.1
     timeout-minutes: 30
@@ -50,7 +55,7 @@ jobs:
 
   ipa:
     needs: tests
-    if: ${{ github.event_name == 'push' || inputs.ipa }}
+    if: ${{ github.event_name == 'push' || (inputs.ipa && !inputs.shots) }}
     # The iOS 26 SDK (Xcode 26) is needed for Liquid Glass.
     runs-on: macos-26
     timeout-minutes: 40
@@ -78,3 +83,58 @@ jobs:
           zip -qry "Tup-iPhone-$VER.ipa" Payload
           gh release view ipa >/dev/null 2>&1 || gh release create ipa --prerelease --target "$GITHUB_SHA" --title "Tup iPhone" --notes "Test build"
           gh release upload ipa "Tup-iPhone-$VER.ipa" --clobber
+
+  # Opens the app in a simulated iPhone: the Release build as a new user sees it, then the Debug build
+  # with NOOP's own synthetic demo data, one screenshot per screen. Run by hand: it costs Mac minutes.
+  shots:
+    if: ${{ inputs.shots }}
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          for CONF in Release Debug; do
+            xcodebuild -scheme NOOPiOS -configuration $CONF -destination 'generic/platform=iOS Simulator' \
+              -derivedDataPath build/dd ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1 \
+              || { grep -E "error:|BUILD FAILED" build.log | sort -u | head -100; exit 1; }
+          done
+      - name: Screenshots
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x['udid'] for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'].startswith('iPhone') and x['name'].endswith('Pro')]
+          print(c[-1])")
+          xcrun simctl bootstatus "$UDID" -b > /dev/null
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryLevel 100 || true
+          ID=com.tupapp.noop
+          LANG_ARGS=(-AppleLanguages "(pt-BR)" -AppleLocale pt_BR)
+          mkdir -p shots
+          alive() { xcrun simctl spawn "$UDID" launchctl list | grep -q "$ID" && echo "OK $1" || echo "CRASHED $1"; }
+          P=build/dd/Build/Products
+          xcrun simctl install "$UDID" "$P/Release-iphonesimulator/Tup.app"
+          xcrun simctl launch "$UDID" $ID "${LANG_ARGS[@]}"
+          sleep 15; xcrun simctl io "$UDID" screenshot shots/00-first-open.png; alive first-open | tee -a shots/result.txt
+          xcrun simctl launch --terminate-running-process "$UDID" $ID "${LANG_ARGS[@]}" -noop.onboarded YES
+          sleep 40; xcrun simctl io "$UDID" screenshot shots/01-release-reopen.png; alive release-reopen | tee -a shots/result.txt
+          xcrun simctl uninstall "$UDID" $ID
+          xcrun simctl install "$UDID" "$P/Debug-iphonesimulator/Tup.app"
+          xcrun simctl launch "$UDID" $ID "${LANG_ARGS[@]}" --demo-seed
+          sleep 60; xcrun simctl io "$UDID" screenshot shots/02-home.png; alive home | tee -a shots/result.txt
+          for S in liquidtoday sleep trends health stress workouts live insights settings chargebreakdown devices; do
+            xcrun simctl launch --terminate-running-process "$UDID" $ID "${LANG_ARGS[@]}" --demo-seed --demo-screen $S
+            sleep 9; xcrun simctl io "$UDID" screenshot shots/$S.png; alive $S | tee -a shots/result.txt
+          done
+      - name: Upload
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp ~/Library/Logs/DiagnosticReports/*Tup* shots/ 2>/dev/null || true
+          zip -qr shots.zip shots
+          gh release upload ipa shots.zip --clobber
