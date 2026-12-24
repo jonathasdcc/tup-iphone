@@ -180,7 +180,7 @@ struct TestCentreView: View {
             ScheduledDebugExport.activateIfEnabled()
         }
         .sheet(item: $report.pending) { _ in
-            ReportReviewSheet(report: report)
+            ReportReviewSheet(report: report).tupSheet()
         }
         .confirmationDialog("Recalibrate your Charge baseline?",
                             isPresented: $showRecalibrateConfirm, titleVisibility: .visible) {

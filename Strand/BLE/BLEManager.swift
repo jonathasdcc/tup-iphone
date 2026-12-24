@@ -5804,7 +5804,7 @@ extension BLEManager: @preconcurrency CBCentralManagerDelegate {
                 log("Bluetooth is off — cannot scan or connect")
                 radioStateErrorShown = true
             case .unsupported:
-                state.lastSyncError = "This device can't use Bluetooth Low Energy."
+                state.lastSyncError = T("ios_no_ble")
                 log("Bluetooth LE unsupported on this device")
                 radioStateErrorShown = true
             default:

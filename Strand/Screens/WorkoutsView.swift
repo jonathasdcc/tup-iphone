@@ -59,10 +59,6 @@ struct WorkoutsView: View {
     @State private var allRows: [WorkoutRow]
     @State private var loaded: Bool
     @State private var seededInitialRange = false
-    /// Current (the most recent sessions) or Archived (everything older). A view split only: archived rows
-    /// stay in the database and are one tap away.
-    @State private var scope: Scope = .current
-
     @State private var range: Range = .all
     /// #797: how many trailing days of workouts are currently LOADED into `allRows`. First paint loads
     /// `Self.firstPaintWindowDays`; picking "All" (or a range wider than this) pages the full history in on
@@ -200,15 +196,11 @@ struct WorkoutsView: View {
                 // Compute the per-sport groups ONCE per body evaluation, then thread them into every
                 // section — same idea as `unscopedRows` above, applied to the rest of the fan-out
                 // (rows → sportGroups → …) that used to rebuild several times per render.
-                // Current / Archived applies to what the LIST and its summaries show. `unscopedRows`
-                // itself stays unscoped so the HR-recovery trend and the auto-widen probe keep seeing the
-                // whole window.
-                let windowRows = Self.scopedRows(unscopedRows, scope: scope)
+                let windowRows = unscopedRows
                 let groups = sportGroups(from: windowRows)
                 let zonesSummary = WorkoutZones.summary(from: windowRows)
 
                 workoutActionRow
-                scopeBar
                 rangeBar(rows: windowRows, effectiveRange: resolved)
                 if let postLogNote { postLogBanner(postLogNote) }
                 effortHero(rows: windowRows, effectiveRange: resolved, groups: groups)
@@ -272,7 +264,7 @@ struct WorkoutsView: View {
                     await reload()
                     // Post-log note (#439): if this sport now has a solid/building recovery-cost
                     // entry, surface its personal-pattern sentence as a transient caption.
-                    await showPostLogNote(forSport: WorkoutSource.displaySport(row.sport))
+                    await showPostLogNote(forSport: WorkoutSource.editableSport(row.sport))
                 }
             }
         }
@@ -284,6 +276,7 @@ struct WorkoutsView: View {
                 WorkoutDetailView(row: target.row)
                     .environmentObject(repo)
             }
+            .tupSheet()
             #if os(iOS)
             .noopSheetPresentation(largeFirst: true)
             #else
@@ -454,7 +447,7 @@ struct WorkoutsView: View {
         Task {
             await repo.relabelDetected(row, sport: sport)
             await reload()
-            await showPostLogNote(forSport: WorkoutSource.displaySport(sport))
+            await showPostLogNote(forSport: WorkoutSource.editableSport(sport))
         }
     }
 
@@ -477,36 +470,17 @@ struct WorkoutsView: View {
 
     // MARK: - Range control
 
-    /// Current / Archived. Sits above the range bar because it is the coarser cut: it decides WHICH rows
-    /// the range then narrows.
-    ///
-    /// Always shown, including when everything still fits in Current. A segment that appeared only once a
-    /// wearer crossed ten sessions would shift the whole screen down the first time it did, and an empty
-    /// Archived tab answers "where did my older workouts go" plainly: nothing is hidden yet.
-    private var scopeBar: some View {
-        Picker("Scope", selection: $scope) {
-            ForEach(Scope.allCases) { s in Text(s.label).tag(s) }
-        }
-        .pickerStyle(.segmented)
-        .padding(.horizontal, 2)
-    }
-
     private func rangeBar(rows: [WorkoutRow], effectiveRange: Range) -> some View {
         let fellBack = effectiveRange != range
         let caption = rangeCaption(rows: rows, effectiveRange: effectiveRange, fellBack: fellBack)
         return VStack(alignment: .leading, spacing: 8) {
-            SegmentedPillControl(
-                Range.allCases,
-                selection: $range,
-                fillsAvailableWidth: true
-            ) { $0.label }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            filterBar
+            SegmentedPillControl(Range.allCases, selection: $range) { $0.label }
             Text(caption)
                 .font(StrandFont.footnote)
                 .foregroundStyle(fellBack ? StrandPalette.statusWarning : StrandPalette.textTertiary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityLabel(caption)
+            filterBar.padding(.top, 4)
         }
     }
 
@@ -527,7 +501,6 @@ struct WorkoutsView: View {
                         Button(s) { sportFilter = s }
                     }
                 }
-                .frame(maxWidth: .infinity)
                 filterMenu(
                     title: sourceFilter.map(Self.sourceFilterLabel) ?? String(localized: "All sources"),
                     active: sourceFilter != nil,
@@ -539,11 +512,20 @@ struct WorkoutsView: View {
                         Button(Self.sourceFilterLabel(opt)) { sourceFilter = opt }
                     }
                 }
-                .frame(maxWidth: .infinity)
+                Spacer(minLength: 0)
             }
             HStack(alignment: .center, spacing: NoopMetrics.space2) {
-                NoopLiquidGlassSearchField(text: $searchText,
-                                           prompt: String(localized: "Search sport"))
+                HStack(spacing: 14) {
+                    TIcon("Search", 18, Palette.textTertiary)
+                    TextField("", text: $searchText, prompt: Text("Search sport").foregroundColor(Palette.textTertiary))
+                        .font(StrandFont.body).foregroundStyle(Palette.textPrimary).autocorrectionDisabled()
+                    if !searchText.isEmpty {
+                        Button { searchText = "" } label: { TIcon("Close", 16, Palette.textTertiary).frame(width: 32, height: 44) }
+                            .buttonStyle(.plain).accessibilityLabel(String(localized: "Clear"))
+                    }
+                }
+                .padding(.horizontal, 16).frame(height: 56)
+                .background(Palette.surfaceInset, in: RoundedRectangle(cornerRadius: 8))
                 if filter.isActive {
                     Button {
                         withAnimation(.easeOut(duration: 0.15)) {
@@ -574,18 +556,16 @@ struct WorkoutsView: View {
                 Text(title).font(StrandFont.footnote).lineLimit(1)
                 Image(systemName: "chevron.down").font(.system(size: 9, weight: .semibold))
             }
-            .frame(maxWidth: .infinity)
             .foregroundStyle(active ? StrandPalette.effortColor : StrandPalette.textSecondary)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .background(
                 (active ? StrandPalette.effortColor.opacity(0.14) : StrandPalette.surfaceInset.opacity(0.6)),
-                in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                in: Capsule()
             )
-            .contentShape(Rectangle())
+            .contentShape(Capsule())
         }
         .menuStyle(.borderlessButton)
-        .frame(maxWidth: .infinity)
         .accessibilityLabel(a11y)
         .accessibilityValue(title)
     }
@@ -742,139 +722,45 @@ struct WorkoutsView: View {
         return .all
     }
 
-    // MARK: - Effort hero (typical effort on a flat Reset card)
+    // MARK: - Effort hero
 
-    /// Design Reset hero for the windowed range: the typical session Effort on the clean flat ring
-    /// (GlowRing, bloom OFF), on a flat opaque Reset card — NO scenic backdrop float — with the session
-    /// count + total time alongside. The ring reads the AVERAGE per-session strain (the stored 0–100
-    /// Effort axis, mirroring the Today effort ring); the headline number is shown on the user's scale.
-    @ViewBuilder
+    /// The typical Effort of the window on its arc, with how much was trained beside it.
     private func effortHero(rows: [WorkoutRow], effectiveRange: Range, groups: [SportGroup]) -> some View {
         let strains = rows.compactMap(\.strain)
-        let avgStrain = strains.isEmpty ? 0 : strains.reduce(0, +) / Double(strains.count)
-        let totalTimeH = rows.compactMap(\.durationS).reduce(0, +) / 3600.0
-        NoopCard(padding: 20, tint: StrandPalette.effortColor) {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .center, spacing: 24) {
-                    effortHeroGauge(avgStrain: avgStrain, hasData: !strains.isEmpty)
-                    effortHeroStats(rows: rows, effectiveRange: effectiveRange,
-                                    groups: groups, totalTimeH: totalTimeH)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                VStack(alignment: .center, spacing: 16) {
-                    effortHeroGauge(avgStrain: avgStrain, hasData: !strains.isEmpty)
-                    effortHeroStats(rows: rows, effectiveRange: effectiveRange,
-                                    groups: groups, totalTimeH: totalTimeH)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func effortHeroGauge(avgStrain: Double, hasData: Bool) -> some View {
-        // The signature liquid gauge: a filling `LiquidVessel` tinted Effort with the typical effort
-        // counting up over it — the SAME hero language Today's score cells, the Sleep Rest hero and the
-        // Trends headline use. The vessel fills to value/max on the user's selected Effort scale; the big
-        // number is the same `effortDisplay` read-out the old ring showed.
-        let diameter: CGFloat = 168
-        let scaleMax: Double = effortScale == .whoop ? 21 : 100
-        let displayValue = UnitFormatter.effortValue(avgStrain, scale: effortScale)
-        let fraction = max(0, min(1, displayValue / scaleMax))
-        VStack(spacing: 18) {
-            Text("TYPICAL EFFORT")
-                .font(StrandFont.overline).tracking(StrandFont.overlineTracking)
-                .foregroundStyle(StrandPalette.effortColor)
-            if hasData {
-                ZStack {
-                    // Hero vessel → animated (this is one of the page's live gauges, like the Sleep Rest
-                    // hero and the Today score cells). Reduce-Motion falls back to the static frame inside
-                    // LiquidVessel itself.
-                    LiquidVessel(value: fraction, tint: StrandPalette.effortColor, animated: true)
-                        .frame(width: diameter, height: diameter)
-                    VStack(spacing: 0) {
-                        // `displayValue` is already on the selected scale (0–100 or 0–21), so the count-up
-                        // interpolates it straight to one decimal — no re-scaling in the format closure.
-                        CountUpText(
-                            value: displayValue,
-                            format: { String(format: "%.1f", $0) },
-                            font: StrandFont.rounded(46),
-                            color: StrandPalette.textPrimary
-                        )
-                        .shadow(color: .black.opacity(0.5), radius: 6, y: 1)
-                        Text(effortScale == .whoop ? "of 21" : "of 100")
-                            .font(StrandFont.caption)
-                            .foregroundStyle(StrandPalette.textSecondary)
-                    }
-                    .allowsHitTesting(false)   // taps fall through to the vessel → splash
-                }
-                .frame(maxWidth: .infinity)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(String(localized: "Typical effort \(UnitFormatter.effortDisplay(avgStrain, scale: effortScale))"))
-            } else {
-                // No strain data in the window — an empty vessel (posed, no fill) with a centred "No data",
-                // the honest liquid analogue of the old empty ring.
-                ZStack {
-                    LiquidVessel(value: 0, tint: StrandPalette.effortColor, animated: false)
-                        .frame(width: diameter, height: diameter)
-                    Text("No data")
-                        .font(StrandFont.headline)
-                        .foregroundStyle(StrandPalette.textSecondary)
-                        .lineLimit(1).minimumScaleFactor(0.7).fixedSize()
-                        .allowsHitTesting(false)
-                }
-                .frame(maxWidth: .infinity)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(String(localized: "Typical effort, no data"))
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func effortHeroStats(rows: [WorkoutRow], effectiveRange: Range,
-                                 groups: [SportGroup], totalTimeH: Double) -> some View {
+        let avg = strains.isEmpty ? 0 : strains.reduce(0, +) / Double(strains.count)
+        let hours = rows.compactMap(\.durationS).reduce(0, +) / 3600.0
         let modal = modalSport(from: groups)
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Effort this \(effectiveRange.heroWord)")
-                .font(StrandFont.headline)
-                .foregroundStyle(StrandPalette.textPrimary)
-            HStack(spacing: NoopMetrics.gap) {
-                heroCountStat(String(localized: "Sessions"), value: Double(rows.count),
-                              format: { "\(Int($0.rounded()))" }, tint: StrandPalette.effortColor)
-                heroStat(String(localized: "Active"), String(localized: "\(oneDecimal(totalTimeH))h"), tint: StrandPalette.textPrimary)
-                heroStat(String(localized: "Top sport"), modal.count > 0 ? "\(modal.count)×" : "—",
-                         tint: StrandPalette.effortBright)
+        return NoopCard(padding: 20) {
+            HStack(spacing: 20) {
+                VStack(spacing: 18) {
+                    Text(T("ios_wk_mean")).nt(.overline, Palette.effortColor)
+                    ArcGauge(avg / 100, Palette.effortColor, stroke: 11) {
+                        if !strains.isEmpty {
+                            CountUp(UnitFormatter.effortValue(avg, scale: effortScale), .number(30, .bold)) { oneDecimal($0) }
+                        }
+                    }
+                    .frame(width: 140, height: 140)
+                }
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Effort this \(effectiveRange.heroWord)").font(StrandFont.headline).foregroundStyle(StrandPalette.textPrimary)
+                    HStack(alignment: .top, spacing: NoopMetrics.gap) {
+                        heroStat(String(localized: "Sessions"), "\(rows.count)", tint: StrandPalette.effortColor)
+                        heroStat(String(localized: "Active"), "\(oneDecimal(hours)) h", tint: StrandPalette.textPrimary)
+                    }
+                    if modal.count > 0 {
+                        Text(T("ios_wk_mostly", WorkoutSource.displaySport(modal.sport))).nt(.footnote, Palette.textTertiary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Text(modal.count > 0
-                 ? "Mostly \(WorkoutSource.displaySport(modal.sport)) (\(effectiveRange.caption))."
-                 : "Logged sessions across \(effectiveRange.caption).")
-                .font(StrandFont.footnote)
-                .foregroundStyle(StrandPalette.textTertiary)
-                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private func heroStat(_ title: String, _ value: String, tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title.uppercased())
-                .font(StrandFont.overline).tracking(StrandFont.overlineTracking)
-                .foregroundStyle(StrandPalette.textSecondary)
-            Text(value).font(StrandFont.number(20))
-                .foregroundStyle(tint).lineLimit(1).minimumScaleFactor(0.6)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    /// A hero stat whose number ticks up to its value on appear/change — the NOOP signature for a big
-    /// count. Same layout as `heroStat`; used for the plain session count.
-    private func heroCountStat(_ title: String, value: Double,
-                               format: @escaping (Double) -> String, tint: Color) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title.uppercased())
-                .font(StrandFont.overline).tracking(StrandFont.overlineTracking)
-                .foregroundStyle(StrandPalette.textSecondary)
-            CountUpText(value: value, format: format, font: StrandFont.number(20), color: tint)
-                .lineLimit(1).minimumScaleFactor(0.6)
+            Text(title).nt(.overline, Palette.textSecondary).lineLimit(1).minimumScaleFactor(0.7)
+            Text(value).font(StrandFont.number(20)).foregroundStyle(tint).lineLimit(1).minimumScaleFactor(0.6)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -1019,7 +905,7 @@ struct WorkoutsView: View {
                      caption: effectiveRange.caption,
                      accent: StrandPalette.effortColor)
             StatTile(label: "Total Time",
-                     value: String(localized: "\(oneDecimal(totalTimeH))h"),
+                     value: "\(oneDecimal(totalTimeH)) h",
                      caption: String(localized: "active"),
                      accent: StrandPalette.textPrimary)
             StatTile(label: "Total Calories",
@@ -1031,7 +917,7 @@ struct WorkoutsView: View {
                      caption: String(localized: "covered"),
                      accent: StrandPalette.metricCyan)
             StatTile(label: "Most Active",
-                     value: modal.sport,
+                     value: modal.count > 0 ? WorkoutSource.displaySport(modal.sport) : "\u{2013}",
                      caption: modal.count > 0
                          ? (modal.count == 1 ? String(localized: "1 session") : String(localized: "\(modal.count) sessions"))
                          : nil,
@@ -1081,10 +967,10 @@ struct WorkoutsView: View {
                 Divider().overlay(StrandPalette.hairline)
                 // Identical 4-up stat strip for every card.
                 HStack(spacing: 0) {
-                    miniStat(String(localized: "SESSIONS"), "\(g.count)")
-                    miniStat(String(localized: "TIME"), String(localized: "\(oneDecimal(g.totalTimeH))h"))
-                    miniStat(String(localized: "KCAL"), grouped(g.totalKcal), tint: StrandPalette.metricAmber)
-                    miniStat(String(localized: "AVG/SESS"), String(localized: "\(Int(g.avgTimePerSessionMin.rounded()))m"))
+                    miniStat(String(localized: "Sessions"), "\(g.count)")
+                    miniStat(String(localized: "Time"), String(localized: "\(oneDecimal(g.totalTimeH))h"))
+                    miniStat("Kcal", grouped(g.totalKcal), tint: StrandPalette.metricAmber)
+                    miniStat(T("ios_wk_each"), String(localized: "\(Int(g.avgTimePerSessionMin.rounded()))m"))
                 }
             }
         }
@@ -1626,7 +1512,7 @@ struct WorkoutsView: View {
         case .detected:
             Menu("Re-label as") {
                 ForEach(Self.relabelSports, id: \.self) { sport in
-                    Button(sport) { relabel(row, to: sport) }
+                    Button(SportWords.shown(sport)) { relabel(row, to: sport) }
                 }
             }
             Button("Edit details…") { editWorkout(row) }
@@ -1645,7 +1531,7 @@ struct WorkoutsView: View {
     /// A manual-source copy of an imported row, so "Duplicate as manual" opens the add sheet pre-filled
     /// without ever mutating the imported original (the sheet saves under the strap source).
     private func asManualCopy(_ row: WorkoutRow) -> WorkoutRow {
-        WorkoutRow(startTs: row.startTs, endTs: row.endTs, sport: WorkoutSource.displaySport(row.sport),
+        WorkoutRow(startTs: row.startTs, endTs: row.endTs, sport: WorkoutSource.editableSport(row.sport),
                    source: "manual", durationS: row.durationS, energyKcal: row.energyKcal,
                    avgHr: row.avgHr, maxHr: row.maxHr, strain: row.strain, distanceM: row.distanceM,
                    zonesJSON: row.zonesJSON, notes: row.notes, steps: row.steps)
@@ -1783,7 +1669,7 @@ struct WorkoutsView: View {
 
     private static let dateFmt: DateFormatter = {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX")
+        f.locale = AppLanguage.activeLocale
         f.dateFormat = "d MMM yyyy"
         return f
     }()
@@ -1827,7 +1713,7 @@ struct WorkoutsView: View {
         return UnitFormatter.distanceFromMeters(m, system: distanceUnitSystem)
     }
 
-    private func oneDecimal(_ v: Double) -> String { String(format: "%.1f", v) }
+    private func oneDecimal(_ v: Double) -> String { String(format: "%.1f", locale: AppLanguage.activeLocale, v) }
 
     private func grouped(_ v: Double) -> String {
         Self.intFmt.string(from: NSNumber(value: Int(v.rounded()))) ?? "\(Int(v.rounded()))"

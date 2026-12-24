@@ -83,14 +83,16 @@ struct LabBookView: View {
             MarkerEditorView { drafts in
                 await save(drafts)
             }
+            .tupSheet()
         }
         .sheet(item: detailBinding) { key in
             MarkerDetailView(markerKey: key.id,
                              readings: readings(for: key.id),
                              onDelete: { id in await delete(id) })
+                .tupSheet()
         }
         .sheet(isPresented: $showingDisclaimer) {
-            LabBookDisclaimerView()
+            LabBookDisclaimerView().tupSheet()
         }
         // macOS picker for the markers CSV; iOS goes through DocumentPicker (see
         // presentCsvImporter) for the iCloud download-on-pick behaviour (#179).

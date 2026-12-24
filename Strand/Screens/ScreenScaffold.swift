@@ -31,6 +31,9 @@ struct ScreenScaffold<Content: View, Trailing: View>: View {
     // by `#if os(iOS)` — a runtime size-class check alone would also narrow the Mac detail pane.
     #if os(iOS)
     @Environment(\.horizontalSizeClass) private var hSizeClass
+    @Environment(\.tupPushed) private var pushed
+    @Environment(\.dismiss) private var dismiss
+    @State private var showInfo = false
     #endif
 
     /// Bumped (via the environment) when the iOS tab shell wants THIS screen scrolled to the top — an
@@ -49,7 +52,7 @@ struct ScreenScaffold<Content: View, Trailing: View>: View {
             // Unified side margins matching the floating navigation bar so every page's cards + header line up
             // to the same edges (2026-07-02); macOS keeps the classic 28 in the #else branch.
             .padding(.horizontal, NoopMetrics.screenHPadding)
-            .padding(.top, 24)
+            .padding(.top, 10)
             // The tab bar floats over the scroll content, so the last card sat hidden behind it.
             // Reserve extra bottom scroll room so every screen's final card clears the floating bar.
             .padding(.bottom, NoopMetrics.tabBarClearance)
@@ -64,6 +67,8 @@ struct ScreenScaffold<Content: View, Trailing: View>: View {
             #endif
         }
         #if os(iOS)
+        // A point of its own keeps the scroll out of the status bar, so nothing runs under the clock.
+        .padding(.top, 1)
         // #697: stop a vertical scroll from drifting/bouncing the screen left-right. `.basedOnSize` only
         // permits horizontal bounce when content genuinely overflows the width (it does not here, the column
         // is width-capped), so the spurious horizontal rubber-band that caused the sideways drift is gone.
@@ -114,6 +119,28 @@ struct ScreenScaffold<Content: View, Trailing: View>: View {
         }
     }
 
+    #if os(iOS)
+    /// Back, title in the middle, and an info button that opens the subtitle, as on every page of Tup.
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ZStack {
+                if let title {
+                    Text(title).nt(NT.headline.scaled(1.08)).lineLimit(1).minimumScaleFactor(0.8).padding(.horizontal, 74)
+                }
+                HStack(spacing: 0) {
+                    if pushed { TupBack { dismiss() } }
+                    Spacer(minLength: 0)
+                    if subtitle != nil { InfoButton(open: showInfo) { showInfo.toggle() } }
+                    trailing()
+                }
+            }
+            .frame(minHeight: 44)
+            if showInfo, let subtitle {
+                Text(subtitle).font(StrandFont.subhead).foregroundStyle(StrandPalette.textSecondary).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+    #else
     private var header: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
@@ -130,6 +157,7 @@ struct ScreenScaffold<Content: View, Trailing: View>: View {
             trailing()
         }
     }
+    #endif
 }
 
 extension ScreenScaffold where Trailing == EmptyView {
@@ -265,4 +293,26 @@ extension EnvironmentValues {
         get { self[ScrollToTopSignalKey.self] }
         set { self[ScrollToTopSignalKey.self] = newValue }
     }
+}
+
+/// True on a page pushed over a tab: its own header carries the back button, and the system bar stays away.
+private struct TupPushedKey: EnvironmentKey { static let defaultValue = false }
+
+extension EnvironmentValues {
+    var tupPushed: Bool {
+        get { self[TupPushedKey.self] }
+        set { self[TupPushedKey.self] = newValue }
+    }
+}
+
+extension View {
+    /// A page of NOOP opened from Tup, with Tup's header. A sheet it opens goes back to its own bar with `tupSheet`.
+    @ViewBuilder func tupPushedPage() -> some View {
+        #if os(iOS)
+        environment(\.tupPushed, true).toolbar(.hidden, for: .navigationBar)
+        #else
+        self
+        #endif
+    }
+    func tupSheet() -> some View { environment(\.tupPushed, false) }
 }

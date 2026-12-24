@@ -216,7 +216,6 @@ struct IntervalTimerView: View {
                     .contentTransition(.numericText())
                 Text(isFinished ? "SESSION DONE" : "SECONDS")
                     .font(StrandFont.footnote)
-                    .tracking(1.5)
                     .foregroundStyle(StrandPalette.textTertiary)
             }
             .padding(.horizontal, lineWidth + 4)

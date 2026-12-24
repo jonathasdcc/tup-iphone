@@ -393,6 +393,23 @@
         }
       }
     },
+    "ios_awake_one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 awakening"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 despertar"
+          }
+        }
+      }
+    },
     "ios_f_same": {
       "extractionState": "manual",
       "localizations": {
@@ -767,6 +784,40 @@
         }
       }
     },
+    "ios_no_ble": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device can't use Bluetooth Low Energy."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este aparelho não tem o Bluetooth que a pulseira usa."
+          }
+        }
+      }
+    },
+    "ios_out_of": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de %@"
+          }
+        }
+      }
+    },
     "ios_ps_hrv_n": {
       "extractionState": "manual",
       "localizations": {
@@ -831,6 +882,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pronto. Feche o Tup e abra de novo para ver seus dados."
+          }
+        }
+      }
+    },
+    "ios_rhr_short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RHR"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulso"
           }
         }
       }
@@ -1396,6 +1464,23 @@
         }
       }
     },
+    "ios_sleep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono"
+          }
+        }
+      }
+    },
     "ios_st_sustained": {
       "extractionState": "manual",
       "localizations": {
@@ -1579,6 +1664,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Igual ao Android"
+          }
+        }
+      }
+    },
+    "ios_wk_each": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg/sess"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Média"
+          }
+        }
+      }
+    },
+    "ios_wk_mean": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typical effort"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço médio"
+          }
+        }
+      }
+    },
+    "ios_wk_mostly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostly %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Principal: %@"
           }
         }
       }

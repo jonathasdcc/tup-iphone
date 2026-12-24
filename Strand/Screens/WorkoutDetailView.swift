@@ -647,14 +647,14 @@ struct WorkoutDetailView: View {
                                         font: StrandFont.rounded(28),
                                         color: StrandPalette.textPrimary)
                                 .shadow(color: .black.opacity(0.5), radius: 5, y: 1)
-                            Text(effortScale == .whoop ? "of 21" : "of 100")
+                            Text(T("ios_out_of", UnitFormatter.effortScaleMax(effortScale)))
                                 .font(StrandFont.caption)
                                 .foregroundStyle(StrandPalette.textSecondary)
                         }
                         .allowsHitTesting(false)
                     }
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(String(localized: "Effort \(UnitFormatter.effortDisplay(strain, scale: effortScale)) \(effortScale == .whoop ? "of 21" : "of 100")"))
+                    .accessibilityLabel(String(localized: "Effort \(UnitFormatter.effortDisplay(strain, scale: effortScale)) \(T("ios_out_of", UnitFormatter.effortScaleMax(effortScale)))"))
                     Spacer(minLength: 0)
                     Text("This session's contribution to the day's Effort, as captured during the workout.")
                         .font(StrandFont.subhead)

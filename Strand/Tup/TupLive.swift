@@ -354,7 +354,7 @@ struct LiveWorkoutCard: View {
         TCard {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 8) {
-                    Text("● " + workout.sport.uppercased()).nt(.overline, Palette.statusCritical).lineLimit(1)
+                    Text("● " + SportWords.shown(workout.sport).uppercased()).nt(.overline, Palette.statusCritical).lineLimit(1)
                     if workout.isPaused { Text(T("workout_action_paused")).nt(.overline, Palette.textSecondary) }
                     Spacer(minLength: 0)
                     TimelineView(.periodic(from: .now, by: 1)) { t in

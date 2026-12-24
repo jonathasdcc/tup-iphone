@@ -908,7 +908,7 @@ struct TupPage<Trailing: View, Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: TM.gap) {
                 ZStack {
-                    Text(title).nt(NT.headline.scaled(1.08)).lineLimit(1).padding(.horizontal, 90)
+                    Text(title).nt(NT.headline.scaled(1.08)).lineLimit(1).minimumScaleFactor(0.8).padding(.horizontal, Trailing.self == EmptyView.self ? 46 : 74)
                     HStack(spacing: 0) {
                         if back { TupBack { dismiss() } }
                         Spacer(minLength: 0)

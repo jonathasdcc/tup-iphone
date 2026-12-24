@@ -64,7 +64,7 @@ extension View {
     func tabRouteDestinations() -> some View {
         navigationDestination(for: TabRoute.self) { route in
             switch route {
-            case .fullDayChart: FullDayChartView()
+            case .fullDayChart: FullDayChartView().tupPushedPage()
             case .metric(let key):
                 // Every caller passes a catalog key, so the fallback is theoretical; Health is the
                 // catch-all vitals surface. (Pre-#198 Trends fell back to the Explorer instead —
@@ -83,14 +83,14 @@ extension View {
                 } else {
                     HealthView()
                 }
-            case .metricExplorer: MetricExplorerView()
-            case .workouts: WorkoutsView()
-            case .dataSources: DataSourcesView()
+            case .metricExplorer: MetricExplorerView().tupPushedPage()
+            case .workouts: WorkoutsView().tupPushedPage()
+            case .dataSources: DataSourcesView().tupPushedPage()
             case .stress: StressView()
             case .sleep: SleepView()
             case .health: HealthView()
-            case .hydration: HydrationView()
-            case .coupled: CoupledView()
+            case .hydration: HydrationView().tupPushedPage()
+            case .coupled: CoupledView().tupPushedPage()
             case .recovery: RecoveryHost()
             case .effort: EffortHost()
             case .trends(let page): TrendsDetailPage(route: page)
@@ -105,6 +105,9 @@ extension View {
             case .diary: DiaryPage()
             case .saving: PowerSavingPage()
             case .insight(let part): InsightsView(part: part)
+            // These two draw outside the shared header at times, so the system's bar keeps their way back.
+            case .old(let page) where page != .coach && page != .rhythm:
+                page.destination.background(StrandPalette.surfaceBase.ignoresSafeArea()).tupPushedPage()
             case .old(let page):
                 page.destination
                     .background(StrandPalette.surfaceBase.ignoresSafeArea())

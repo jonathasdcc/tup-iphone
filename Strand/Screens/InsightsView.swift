@@ -77,8 +77,8 @@ struct InsightsView: View {
             switch self {
             case .recovery: return String(localized: "Charge")
             case .hrv:      return T("tuup_aj_t_hrv")
-            case .sleep:    return String(localized: "Rest")
-            case .rhr:      return "RHR"
+            case .sleep:    return T("ios_sleep")
+            case .rhr:      return T("ios_rhr_short")
             }
         }
         /// The metricSeries key (source is always "my-whoop" for these).
@@ -95,7 +95,7 @@ struct InsightsView: View {
             switch self {
             case .recovery: return String(localized: "Charge")
             case .hrv:      return "HRV"
-            case .sleep:    return String(localized: "Rest")
+            case .sleep:    return T("ios_sleep")
             case .rhr:      return String(localized: "Resting HR")
             }
         }
@@ -553,7 +553,7 @@ struct InsightsView: View {
         for w in workouts {
             // displaySport collapses the detector's "detected" token into one "Activity" bucket and
             // de-camelCases WHOOP sport names; manual/imported labels pass through unchanged.
-            let sport = WorkoutSource.displaySport(w.sport)
+            let sport = WorkoutSource.editableSport(w.sport)
             guard !sport.isEmpty else { continue }
             let day = AnalyticsEngine.dayString(w.startTs, offsetSec: tzOffset)
             activityDaysBySport[sport, default: []].insert(day)
@@ -1227,7 +1227,7 @@ struct InsightsView: View {
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(accent)
                         .frame(width: 20)
-                    Text(cost.sport)
+                    Text(SportWords.shown(cost.sport))
                         .font(StrandFont.headline)
                         .foregroundStyle(StrandPalette.textPrimary)
                         .lineLimit(1)

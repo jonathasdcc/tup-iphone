@@ -29,7 +29,7 @@ struct WorkoutStartControl: View {
                 }
             } else {
                 NoopButton(model.activeWorkout == nil ? "Start workout" : "View active workout",
-                           systemImage: model.activeWorkout == nil ? "figure.run" : "timer",
+                           systemImage: model.activeWorkout == nil ? nil : "timer",
                            kind: .primary,
                            fullWidth: true) {
                     // No active session → pick a named sport first (#519), then the sheet's onStart begins it

@@ -273,7 +273,7 @@ struct StagesOfNight: View {
         let real = night.realSegments.flatMap { $0.count >= 2 ? $0 : nil }
         let woken = real?.filter { $0.stage == .awake }.count ?? 0
         TCard {
-            CardHead(T("tuup_stages")) { if woken > 0 { Note(T("tuup_awakenings", woken)) } }
+            CardHead(T("tuup_stages")) { if woken > 0 { Note(woken == 1 ? T("ios_awake_one") : T("tuup_awakenings", woken)) } }
             if let real {
                 NightSteps(intervals: real, onset: night.session.effectiveStartTs, wake: night.session.endTs, filled: style.isFilled, palette: style.stagePalette)
                     .padding(.top, 14)

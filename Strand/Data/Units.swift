@@ -365,9 +365,9 @@ enum UnitFormatter {
 
     // MARK: Helpers
 
-    private static func oneDecimal(_ v: Double) -> String { String(format: "%.1f", v) }
+    private static func oneDecimal(_ v: Double) -> String { String(format: "%.1f", locale: AppLanguage.activeLocale, v) }
 
     private static func decimalString(_ v: Double, _ decimals: Int) -> String {
-        decimals == 0 ? "\(Int(v.rounded()))" : String(format: "%.\(decimals)f", v)
+        decimals == 0 ? "\(Int(v.rounded()))" : String(format: "%.\(decimals)f", locale: AppLanguage.activeLocale, v)
     }
 }

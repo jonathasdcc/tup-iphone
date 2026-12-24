@@ -124,7 +124,7 @@ struct LiveSessionView: View {
 
     private var betaPill: some View {
         Text("BETA")
-            .font(StrandFont.overlineScaled(8.5)).tracking(1.2)
+            .font(StrandFont.overlineScaled(8.5))
             .foregroundStyle(StrandPalette.textSecondary)
             .padding(.horizontal, 8).padding(.vertical, 2.5)
             .background(Capsule().fill(StrandPalette.surfaceInset)

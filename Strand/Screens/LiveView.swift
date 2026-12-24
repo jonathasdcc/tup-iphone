@@ -200,7 +200,7 @@ struct LiveView: View {
     private func saved(_ row: WorkoutRow) -> String {
         let parts = ["\(Int((row.durationS ?? 0) / 60)) min", row.avgHr.map { "\($0) bpm" },
                      row.strain.map { T("today_metric_effort") + " " + UnitFormatter.effortDisplay($0, scale: effortScale) }].compactMap { $0 }
-        return T("live_workout_saved_summary", row.sport, parts.joined(separator: " · "))
+        return T("live_workout_saved_summary", WorkoutSource.displaySport(row.sport), parts.joined(separator: " · "))
     }
 
     @ViewBuilder private var connection: some View {

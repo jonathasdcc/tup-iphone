@@ -322,7 +322,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obtenha a rota GPS mais recente como arquivo GPX ou FIT, pronta a enviar para o Strava, o Garmin Connect ou qualquer outra app."
+            "value": "Obtenha a rota GPS mais recente como arquivo GPX ou FIT, pronto para enviar para o Strava, o Garmin Connect ou qualquer outro app."
           }
         },
         "pt-PT": {
@@ -870,7 +870,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apenas para o anel Oura. Mantém o seu anel a medir a frequência cardíaca durante o dia, parando apenas para a sua noite. Uma pulseira WHOOP não é afetada."
+            "value": "Apenas para o anel Oura. Mantém o seu anel medindo a frequência cardíaca durante o dia, parando apenas para a sua noite. Uma pulseira WHOOP não é afetada."
           }
         },
         "pt-PT": {
@@ -1004,7 +1004,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O seu anel Oura só mede a frequência cardíaca diurna enquanto o Tup o mantém nesse modo, e o Tup deixa de pedir sempre que a tela está apagado há cinco minutos — o que protege o próprio registro de sono do anel à noite, mas também deixa em branco o dia de um celular no bolso nos gráficos de Frequência cardíaca e VFC. Ligado, o Tup continua pedindo durante o dia e só pára para a sua noite habitual, aprendida do seu histórico de sono (de uma hora antes da sua hora típica de deitar até uma hora depois do seu acordar habitual), então a noite não muda. Gasta bateria do anel: o seu sensor ótico funciona todo o dia. Até serem aprendidas noites suficientes comporta-se como desligado. Desligado por padrão."
+            "value": "O seu anel Oura só mede a frequência cardíaca diurna enquanto o Tup o mantém nesse modo, e o Tup deixa de pedir sempre que a tela está apagada há cinco minutos — o que protege o próprio registro de sono do anel à noite, mas também deixa em branco o dia de um celular no bolso nos gráficos de Frequência cardíaca e VFC. Ligado, o Tup continua pedindo durante o dia e só pára para a sua noite habitual, aprendida do seu histórico de sono (de uma hora antes da sua hora típica de deitar até uma hora depois do seu acordar habitual), então a noite não muda. Gasta bateria do anel: o seu sensor ótico funciona todo o dia. Até serem aprendidas noites suficientes comporta-se como desligado. Desligado por padrão."
           }
         },
         "pt-PT": {
@@ -4034,7 +4034,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voltar a ligar termina a conexão atual, se existir, e conecta de novo ao anel. Para parear ou mudar de banda, abra Dispositivos."
+            "value": "Ligar de novo termina a conexão atual, se existir, e conecta de novo ao anel. Para parear ou mudar de banda, abra Dispositivos."
           }
         },
         "pt-PT": {
@@ -4098,7 +4098,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voltar a ligar o anel"
+            "value": "Ligar de novo o anel"
           }
         },
         "pt-PT": {
@@ -4232,7 +4232,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na tela de bloqueio e na Dynamic Island. Um interruptor apenas oculta a notificação: o Tup continua medindo e a registrar tudo."
+            "value": "Na tela de bloqueio e na Dynamic Island. Um interruptor apenas oculta a notificação: o Tup continua medindo e registrando tudo."
           }
         },
         "pt-PT": {
@@ -25716,7 +25716,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ainda estamos aprendendo o seu valor de referência e a acompanhar os seus sinais."
+            "value": "Ainda estamos aprendendo o seu valor de referência e acompanhando os seus sinais."
           }
         },
         "pt-PT": {
@@ -27710,7 +27710,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Tup remove este dispositivo da sua lista e apaga os dados registrados aqui. Pode voltar a parear a banda para obter novamente o histórico recente."
+            "value": "O Tup remove este dispositivo da sua lista e apaga os dados registrados aqui. Você pode parear de novo a banda para obter novamente o histórico recente."
           }
         },
         "pt-PT": {
@@ -27861,7 +27861,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": " ESFORÇO"
+            "value": " Esforço"
           }
         },
         "pt-PT": {
@@ -41003,7 +41003,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld sessões"
+            "value": "%lld treinos"
           }
         },
         "pt-PT": {
@@ -41161,7 +41161,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld sessões · %@"
+            "value": "%lld treinos · %@"
           }
         },
         "pt-PT": {
@@ -41255,7 +41255,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld sessões · poucas, ampliado para %@"
+            "value": "%lld treinos · poucos, ampliado para %@"
           }
         },
         "pt-PT": {
@@ -41559,7 +41559,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld quadros de descarregamento histórico tipo 0x2F vistos fora da nossa sincronização. Isto é histórico (por exemplo, outro aplicativo a puxar o backlog da pulseira), não uma transmissão ao vivo do R22 (#494)."
+            "value": "%lld quadros de descarregamento histórico tipo 0x2F vistos fora da nossa sincronização. Isto é histórico (por exemplo, outro aplicativo puxando o backlog da pulseira), não uma transmissão ao vivo do R22 (#494)."
           }
         },
         "pt-PT": {
@@ -46552,7 +46552,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 sessão"
+            "value": "1 treino"
           }
         },
         "pt-PT": {
@@ -46680,7 +46680,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 sessão · %@"
+            "value": "1 treino · %@"
           }
         },
         "pt-PT": {
@@ -46744,7 +46744,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 sessão · poucas, ampliado para %@"
+            "value": "1 treino · poucos, ampliado para %@"
           }
         },
         "pt-PT": {
@@ -46872,7 +46872,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 fotograma de descarregamento histórico tipo 0x2F visto fora da nossa sincronização. Isto é histórico (por exemplo, outro aplicativo a puxar o backlog da pulseira), não uma transmissão ao vivo do R22 (#494)."
+            "value": "1 fotograma de descarregamento histórico tipo 0x2F visto fora da nossa sincronização. Isto é histórico (por exemplo, outro aplicativo puxando o backlog da pulseira), não uma transmissão ao vivo do R22 (#494)."
           }
         },
         "pt-PT": {
@@ -47640,7 +47640,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "180 DIAS"
+            "value": "180 dias"
           }
         },
         "pt-PT": {
@@ -48210,7 +48210,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "30 DIAS"
+            "value": "30 dias"
           }
         },
         "pt-PT": {
@@ -48466,7 +48466,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "365 DIAS"
+            "value": "365 dias"
           }
         },
         "pt-PT": {
@@ -48914,7 +48914,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "7 DIAS"
+            "value": "7 dias"
           }
         },
         "pt-PT": {
@@ -49234,7 +49234,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "90 DIAS"
+            "value": "90 dias"
           }
         },
         "pt-PT": {
@@ -50422,7 +50422,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma hora calma ajuda-o agora a acordar bem descansado."
+            "value": "Uma hora calma ajuda você a acordar bem descansado."
           }
         },
         "pt-PT": {
@@ -51714,7 +51714,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As pulseiras WHOOP 5/MG entregam a um app nova apenas a frequência cardíaca ao vivo. O app oficial ativa os fluxos mais profundos (FC de alta frequência + movimento + histórico) escrevendo um conjunto de marcas de funcionalidade, uma sequência documentada por dois projetos independentes. Com isto ativado, o botão abaixo envia essa sequência exata para a sua pulseira. Ao contrário de tudo o resto aqui, escreve mesmo na pulseira — e é reversível: «Voltar a desativar os dados profundos» escreve o valor de desativação nessas mesmas marcas e depois relê cada uma, para que veja o que a pulseira guarda realmente e não apenas que confirmou. Experimental: pode não fazer nada no seu firmware. Apenas iPhone/Android. Um Mac não consegue escrever em uma 5/MG."
+            "value": "As pulseiras WHOOP 5/MG entregam a um app nova apenas a frequência cardíaca ao vivo. O app oficial ativa os fluxos mais profundos (FC de alta frequência + movimento + histórico) escrevendo um conjunto de marcas de funcionalidade, uma sequência documentada por dois projetos independentes. Com isto ativado, o botão abaixo envia essa sequência exata para a sua pulseira. Ao contrário de tudo o resto aqui, escreve mesmo na pulseira — e é reversível: «Desativar de novo os dados profundos» escreve o valor de desativação nessas mesmas marcas e depois relê cada uma, para que veja o que a pulseira guarda realmente e não apenas que confirmou. Experimental: pode não fazer nada no seu firmware. Apenas iPhone/Android. Um Mac não consegue escrever em uma 5/MG."
           }
         },
         "pt-PT": {
@@ -51906,7 +51906,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limpando as marcas R22 e a reler cada uma…"
+            "value": "Limpando as marcas R22 e relendo cada uma…"
           }
         },
         "pt-PT": {
@@ -51970,7 +51970,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voltar a desativar os dados profundos requer um iPhone ou Android. Um Mac não consegue formar a conexão criptografada que uma 5/MG exige."
+            "value": "Desativar de novo os dados profundos requer um iPhone ou Android. Um Mac não consegue formar a conexão criptografada que uma 5/MG exige."
           }
         },
         "pt-PT": {
@@ -52040,7 +52040,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Necessita da conexão encriptada completa: feche primeiro a app oficial da WHOOP e pareie a pulseira com o Tup (uma conexão apenas de FC ao vivo não consegue transportar a escrita)."
+            "value": "Necessita da conexão encriptada completa: feche primeiro o app oficial da WHOOP e pareie a pulseira com o Tup (uma conexão apenas de FC ao vivo não consegue transportar a escrita)."
           }
         },
         "pt-PT": {
@@ -53812,7 +53812,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "AVANÇADO"
+            "value": "Avançado"
           }
         },
         "pt-PT": {
@@ -53940,7 +53940,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "TODO O PERÍODO"
+            "value": "Todo o período"
           }
         },
         "pt-PT": {
@@ -54010,7 +54010,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "TODOS OS SEUS DADOS · NADA NA NUVEM"
+            "value": "Todos os seus dados · nada na nuvem"
           }
         },
         "pt-PT": {
@@ -54272,7 +54272,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "RELÓGIO DE MAÇÃ"
+            "value": "Apple Watch"
           }
         },
         "pt-PT": {
@@ -54400,7 +54400,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "FC MÉDIA"
+            "value": "FC média"
           }
         },
         "pt-PT": {
@@ -54464,7 +54464,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "MÉDIA/SESSÃO"
+            "value": "Média/sessão"
           }
         },
         "pt-PT": {
@@ -58784,7 +58784,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todas as sessões"
+            "value": "Todos os treinos"
           }
         },
         "pt-PT": {
@@ -64562,7 +64562,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "TRIMP DE BANISTER / ZONAS DE FC"
+            "value": "TRIMP de Banister / zonas de FC"
           }
         },
         "pt-PT": {
@@ -64626,7 +64626,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "BATIMENTO A BATIMENTO"
+            "value": "Batimento a batimento"
           }
         },
         "pt-PT": {
@@ -64690,7 +64690,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "DISPERSÃO DOS BATIMENTOS"
+            "value": "Dispersão dos batimentos"
           }
         },
         "pt-PT": {
@@ -64754,7 +64754,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "BATIMENTOS POR MINUTO"
+            "value": "Batimentos por minuto"
           }
         },
         "pt-PT": {
@@ -64818,7 +64818,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "BATIMENTOS LIDOS"
+            "value": "Batimentos lidos"
           }
         },
         "pt-PT": {
@@ -64882,7 +64882,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "BETA"
+            "value": "Beta"
           }
         },
         "pt-PT": {
@@ -73676,7 +73676,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "CADÊNCIA"
+            "value": "Cadência"
           }
         },
         "pt-PT": {
@@ -73740,7 +73740,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A CALIBRAR"
+            "value": "Calibrando"
           }
         },
         "pt-PT": {
@@ -73804,7 +73804,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "FORMATO DA NUVEM"
+            "value": "Formato da nuvem"
           }
         },
         "pt-PT": {
@@ -73868,7 +73868,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "COMPLETO"
+            "value": "Completo"
           }
         },
         "pt-PT": {
@@ -73932,7 +73932,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "CONECTADA"
+            "value": "Conectada"
           }
         },
         "pt-PT": {
@@ -73996,7 +73996,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "CONECTANDO"
+            "value": "Conectando"
           }
         },
         "pt-PT": {
@@ -74060,7 +74060,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "CENTRAL DE CONTROLE"
+            "value": "Central de controle"
           }
         },
         "pt-PT": {
@@ -89743,7 +89743,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "FONTES DE DADOS"
+            "value": "Fontes de dados"
           }
         },
         "pt-PT": {
@@ -89807,7 +89807,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "DATA"
+            "value": "Data"
           }
         },
         "pt-PT": {
@@ -89941,7 +89941,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ESTATÍSTICAS"
+            "value": "Estatísticas"
           }
         },
         "pt-PT": {
@@ -90005,7 +90005,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "FERRAMENTAS DE DIAGNÓSTICO"
+            "value": "Ferramentas de diagnóstico"
           }
         },
         "pt-PT": {
@@ -90069,7 +90069,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "DIST"
+            "value": "Dist"
           }
         },
         "pt-PT": {
@@ -90133,7 +90133,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "PRONTO"
+            "value": "Pronto"
           }
         },
         "pt-PT": {
@@ -90261,7 +90261,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "DURAÇÃO + EFICIÊNCIA + FASES"
+            "value": "Duração + eficiência + fases"
           }
         },
         "pt-PT": {
@@ -96759,7 +96759,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ANTES"
+            "value": "Antes"
           }
         },
         "pt-PT": {
@@ -96823,7 +96823,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SINAL INICIAL"
+            "value": "Sinal inicial"
           }
         },
         "pt-PT": {
@@ -97015,7 +97015,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ESFORÇO"
+            "value": "Esforço"
           }
         },
         "pt-PT": {
@@ -97079,7 +97079,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "CALCULANDO ESFORÇO"
+            "value": "Calculando esforço"
           }
         },
         "pt-PT": {
@@ -97207,7 +97207,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "CÁLCULOS EM TESTE"
+            "value": "Cálculos em teste"
           }
         },
         "pt-PT": {
@@ -97277,7 +97277,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "EXPLORATÓRIO"
+            "value": "Exploratório"
           }
         },
         "pt-PT": {
@@ -97341,7 +97341,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "EXPORTAR"
+            "value": "Exportar"
           }
         },
         "pt-PT": {
@@ -97405,7 +97405,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A MAIS / PULADOS"
+            "value": "A mais / pulados"
           }
         },
         "pt-PT": {
@@ -100544,7 +100544,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Husa."
+            "value": "HUSA."
           }
         },
         "pt-PT": {
@@ -105042,7 +105042,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "CONEXÃO COMPLETA"
+            "value": "Conexão completa"
           }
         },
         "pt-PT": {
@@ -110478,7 +110478,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "FREQUÊNCIA CARDÍACA"
+            "value": "Frequência cardíaca"
           }
         },
         "pt-PT": {
@@ -110606,7 +110606,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ALTO"
+            "value": "Alto"
           }
         },
         "pt-PT": {
@@ -110670,7 +110670,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "HORAS DE SONO"
+            "value": "Horas de sono"
           }
         },
         "pt-PT": {
@@ -110798,7 +110798,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ZONA DE FC"
+            "value": "Zona de FC"
           }
         },
         "pt-PT": {
@@ -116497,7 +116497,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Horas a dormir"
+            "value": "Horas dormindo"
           }
         },
         "pt-PT": {
@@ -119487,7 +119487,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compreendo que isto desconecta o anel de Oura e que o Tup não pode desfazer isto para mim. Para voltar à Oura, voltaria a redefinir o anel para os valores de fábrica e configurá-lo-ia no aplicativo Oura."
+            "value": "Compreendo que isto desconecta o anel de Oura e que o Tup não pode desfazer isto para mim. Para voltar à Oura, redefiniria de novo o anel para os valores de fábrica e configurá-lo-ia no aplicativo Oura."
           }
         },
         "pt-PT": {
@@ -119743,7 +119743,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "PARADA"
+            "value": "Parada"
           }
         },
         "pt-PT": {
@@ -119807,7 +119807,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "CAIXA DE ENTRADA"
+            "value": "Caixa de entrada"
           }
         },
         "pt-PT": {
@@ -122754,7 +122754,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inclui. Hélio. Frequência cardíaca ao vivo onde a pulseira a expõe. Ajude-nos a testar."
+            "value": "Inclui. Hélio. Frequência cardíaca ao vivo onde a pulseira a expõe. Ajude a gente a testar."
           }
         },
         "pt-PT": {
@@ -124782,7 +124782,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "MÉTRICAS PRINCIPAIS"
+            "value": "Métricas principais"
           }
         },
         "pt-PT": {
@@ -125614,7 +125614,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ÚLTIMA NOITE"
+            "value": "Última noite"
           }
         },
         "pt-PT": {
@@ -125678,7 +125678,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ÚLTIMOS TREINOS"
+            "value": "Últimos treinos"
           }
         },
         "pt-PT": {
@@ -125742,7 +125742,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SÓ BATIMENTO AO VIVO"
+            "value": "Só batimento ao vivo"
           }
         },
         "pt-PT": {
@@ -125806,7 +125806,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SINAIS AO VIVO"
+            "value": "Sinais ao vivo"
           }
         },
         "pt-PT": {
@@ -125870,7 +125870,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SESSÃO AO VIVO"
+            "value": "Sessão ao vivo"
           }
         },
         "pt-PT": {
@@ -125934,7 +125934,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SÓ NO CELULAR"
+            "value": "Só no celular"
           }
         },
         "pt-PT": {
@@ -125998,7 +125998,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "EIXO LONGO"
+            "value": "Eixo longo"
           }
         },
         "pt-PT": {
@@ -126062,7 +126062,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "BAIXO"
+            "value": "Baixo"
           }
         },
         "pt-PT": {
@@ -126126,7 +126126,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SINAL FRACO"
+            "value": "Sinal fraco"
           }
         },
         "pt-PT": {
@@ -128024,7 +128024,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Última sincronização há %lld minutos. Volte a ligar para obter o mais recente."
+            "value": "Última sincronização há %lld minutos. Ligue de novo para obter o mais recente."
           }
         },
         "pt-PT": {
@@ -131303,7 +131303,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frequência cardíaca ao vivo em pulseiras que não necessitam de pareamento. Ajude-nos a testar."
+            "value": "Frequência cardíaca ao vivo em pulseiras que não necessitam de pareamento. Ajude a gente a testar."
           }
         },
         "pt-PT": {
@@ -134855,7 +134855,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "MÉDIO"
+            "value": "Médio"
           }
         },
         "pt-PT": {
@@ -134919,7 +134919,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "MÉTODO"
+            "value": "Método"
           }
         },
         "pt-PT": {
@@ -141070,7 +141070,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "NES/HUNT VO2MAX"
+            "value": "NES/HUNT VO2max"
           }
         },
         "pt-PT": {
@@ -141134,7 +141134,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "NOVO"
+            "value": "Novo"
           }
         },
         "pt-PT": {
@@ -141204,7 +141204,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SEM DADOS"
+            "value": "Sem dados"
           }
         },
         "pt-PT": {
@@ -149117,7 +149117,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhuma noite nova na sua pulseira durante %lld dias. Verifique se está ligado e a salvar dados."
+            "value": "Nenhuma noite nova na sua pulseira durante %lld dias. Verifique se está ligado e salvando dados."
           }
         },
         "pt-PT": {
@@ -155052,7 +155052,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "DESCONECTADO"
+            "value": "Desconectado"
           }
         },
         "pt-PT": {
@@ -155186,7 +155186,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "LIGADO"
+            "value": "Ligado"
           }
         },
         "pt-PT": {
@@ -155250,7 +155250,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "IDEAL"
+            "value": "Ideal"
           }
         },
         "pt-PT": {
@@ -160621,7 +160621,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Substitua o ajuste automático pelo seu próprio valor de passos por movimento. Útil se o seu celular não tiver um histórico de passos a aprender ou se a estimativa for consistentemente alta ou baixa. Volte a colocá-lo em automático arrastando para a esquerda."
+            "value": "Substitua o ajuste automático pelo seu próprio valor de passos por movimento. Útil se o seu celular não tiver um histórico de passos para aprender ou se a estimativa for consistentemente alta ou baixa. Volte a colocá-lo em automático arrastando para a esquerda."
           }
         },
         "pt-PT": {
@@ -160813,7 +160813,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "PAREADA"
+            "value": "Pareada"
           }
         },
         "pt-PT": {
@@ -160877,7 +160877,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "PAUSADO"
+            "value": "Pausado"
           }
         },
         "pt-PT": {
@@ -160941,7 +160941,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "PICO"
+            "value": "Pico"
           }
         },
         "pt-PT": {
@@ -161005,7 +161005,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "POTÊNCIA"
+            "value": "Potência"
           }
         },
         "pt-PT": {
@@ -161069,7 +161069,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ORIGEM"
+            "value": "Origem"
           }
         },
         "pt-PT": {
@@ -165051,7 +165051,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alimenta a painel ao vivo + Esforço. Sem Recuperação, descanso ou sono"
+            "value": "Alimenta o painel ao vivo + Esforço. Sem Recuperação, descanso ou sono"
           }
         },
         "pt-PT": {
@@ -166797,7 +166797,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "AÇÕES RÁPIDAS"
+            "value": "Ações rápidas"
           }
         },
         "pt-PT": {
@@ -167462,7 +167462,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "GRAVANDO"
+            "value": "Gravando"
           }
         },
         "pt-PT": {
@@ -167526,7 +167526,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "GRAVANDO TREINO"
+            "value": "Gravando treino"
           }
         },
         "pt-PT": {
@@ -167590,7 +167590,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "RECOVERY"
+            "value": "Recuperação"
           }
         },
         "pt-PT": {
@@ -167648,7 +167648,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SINAIS DA RECUPERAÇÃO"
+            "value": "Sinais da recuperação"
           }
         },
         "pt-PT": {
@@ -167712,7 +167712,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "REL."
+            "value": "Conf."
           }
         },
         "pt-PT": {
@@ -167974,7 +167974,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "DESCANSO"
+            "value": "Descanso"
           }
         },
         "pt-PT": {
@@ -168038,7 +168038,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "FC EM REPOUSO + SONO + VFC"
+            "value": "FC em repouso + sono + VFC"
           }
         },
         "pt-PT": {
@@ -168102,7 +168102,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SONO REPARADOR"
+            "value": "Sono reparador"
           }
         },
         "pt-PT": {
@@ -168586,7 +168586,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "RODADA"
+            "value": "Rodada"
           }
         },
         "pt-PT": {
@@ -168650,7 +168650,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "RESPOSTA POR RITMO DE RESPIRAÇÃO"
+            "value": "Resposta por ritmo de respiração"
           }
         },
         "pt-PT": {
@@ -172453,7 +172453,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Volte a ligar para obter o mais recente."
+            "value": "Ligue de novo para obter o mais recente."
           }
         },
         "pt-PT": {
@@ -173041,7 +173041,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gravação. A sua pulseira está conectada e a salvar dados."
+            "value": "Gravação. A sua pulseira está conectada e salvando dados."
           }
         },
         "pt-PT": {
@@ -178172,7 +178172,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reiniciar %@? Desliga-se por cerca de 30 segundos enquanto reinicia e depois volta a conectar-se sozinho. Os seus dados registrados são mantidos."
+            "value": "Reiniciar %@? Desliga-se por cerca de 30 segundos enquanto reinicia e depois ele se conecta de novo sozinho. Os seus dados registrados são mantidos."
           }
         },
         "pt-PT": {
@@ -181560,7 +181560,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "NOTAS"
+            "value": "Notas"
           }
         },
         "pt-PT": {
@@ -181886,7 +181886,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SEGUNDOS"
+            "value": "Segundos"
           }
         },
         "pt-PT": {
@@ -181950,7 +181950,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SENSOR"
+            "value": "Sensor"
           }
         },
         "pt-PT": {
@@ -182020,7 +182020,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "TREINO CONCLUÍDO"
+            "value": "Treino concluído"
           }
         },
         "pt-PT": {
@@ -182084,7 +182084,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SESSÕES"
+            "value": "Sessões"
           }
         },
         "pt-PT": {
@@ -182148,7 +182148,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "EIXO CURTO"
+            "value": "Eixo curto"
           }
         },
         "pt-PT": {
@@ -182218,7 +182218,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SIGNIFICATIVO"
+            "value": "Significativo"
           }
         },
         "pt-PT": {
@@ -182282,7 +182282,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "GUARDIÃO SILENCIOSO"
+            "value": "Guardião silencioso"
           }
         },
         "pt-PT": {
@@ -182346,7 +182346,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SONO"
+            "value": "Sono"
           }
         },
         "pt-PT": {
@@ -182410,7 +182410,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "FONTE"
+            "value": "Fonte"
           }
         },
         "pt-PT": {
@@ -182474,7 +182474,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "VELOCIDADE"
+            "value": "Velocidade"
           }
         },
         "pt-PT": {
@@ -182538,7 +182538,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ESPORTE"
+            "value": "Esporte"
           }
         },
         "pt-PT": {
@@ -182602,7 +182602,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ESTIMATIVA DE PASSOS"
+            "value": "Estimativa de passos"
           }
         },
         "pt-PT": {
@@ -182672,7 +182672,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "REGISTRO DA PULSEIRA"
+            "value": "Registro da pulseira"
           }
         },
         "pt-PT": {
@@ -182736,7 +182736,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "AO VIVO"
+            "value": "Ao vivo"
           }
         },
         "pt-PT": {
@@ -182800,7 +182800,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SINAL FORTE"
+            "value": "Sinal forte"
           }
         },
         "pt-PT": {
@@ -182928,7 +182928,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SÍNTESE"
+            "value": "Síntese"
           }
         },
         "pt-PT": {
@@ -186912,7 +186912,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sessões"
+            "value": "Treinos"
           }
         },
         "pt-PT": {
@@ -188351,7 +188351,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar um cartão Hoje a lembrar você de registrar o seu diário"
+            "value": "Mostrar um cartão em Hoje que lembra você de registrar o seu diário"
           }
         },
         "pt-PT": {
@@ -197144,7 +197144,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ainda a aprender a sua média normal. Mais umas noites e isso é preenchido."
+            "value": "Ainda aprendendo a sua média normal. Mais umas noites e isso é preenchido."
           }
         },
         "pt-PT": {
@@ -203678,7 +203678,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "MODOS DE TESTE"
+            "value": "Modos de teste"
           }
         },
         "pt-PT": {
@@ -203742,7 +203742,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O BÁSICO"
+            "value": "O básico"
           }
         },
         "pt-PT": {
@@ -203806,7 +203806,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A ÚNICA REGRA"
+            "value": "A única regra"
           }
         },
         "pt-PT": {
@@ -203870,7 +203870,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "AS TRÊS NOTAS"
+            "value": "As três notas"
           }
         },
         "pt-PT": {
@@ -203934,7 +203934,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "TEMPO"
+            "value": "Tempo"
           }
         },
         "pt-PT": {
@@ -203998,7 +203998,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ESFORÇO TÍPICO"
+            "value": "Esforço típico"
           }
         },
         "pt-PT": {
@@ -210141,7 +210141,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este é diferente dos outros controles de ECG: é uma configuração escrita na pulseira e permanece lá depois de desconectar, até a voltares a alterar."
+            "value": "Este é diferente dos outros controles de ECG: é uma configuração escrita na pulseira e permanece lá depois de desconectar, até você mudar de novo."
           }
         },
         "pt-PT": {
@@ -210589,13 +210589,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta compilação transferida expirou há %lld dias. Assine-o novamente para o manter a funcionar."
+            "value": "Esta compilação transferida expirou há %lld dias. Assine de novo para manter o app funcionando."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta compilação transferida expirou há %lld dias. Assine-o novamente para o manter a funcionar."
+            "value": "Esta compilação transferida expirou há %lld dias. Assine de novo para manter o app a funcionar."
           }
         },
         "ru": {
@@ -210653,13 +210653,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta compilação transferida expirou há 1 dia. Assine-o novamente para o manter a funcionar."
+            "value": "Esta compilação transferida expirou há 1 dia. Assine de novo para manter o app funcionando."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta compilação transferida expirou há 1 dia. Assine-o novamente para o manter a funcionar."
+            "value": "Esta compilação transferida expirou há 1 dia. Assine de novo para manter o app a funcionar."
           }
         },
         "ru": {
@@ -210717,13 +210717,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta compilação transferida expira em %lld dias. Subscreva novamente para mantê-lo a funcionar."
+            "value": "Esta compilação transferida expira em %lld dias. Assine de novo para manter o app funcionando."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta compilação transferida expira em %lld dias. Subscreva novamente para mantê-lo a funcionar."
+            "value": "Esta compilação transferida expira em %lld dias. Assine de novo para manter o app a funcionar."
           }
         },
         "ru": {
@@ -210781,13 +210781,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta compilação transferida expira em 1 dia. Subscreva novamente para mantê-lo a funcionar."
+            "value": "Esta compilação transferida expira em 1 dia. Assine de novo para manter o app funcionando."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta compilação transferida expira em 1 dia. Subscreva novamente para mantê-lo a funcionar."
+            "value": "Esta compilação transferida expira em 1 dia. Assine de novo para manter o app a funcionar."
           }
         },
         "ru": {
@@ -218508,7 +218508,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "NO QUE É ÓTIMO"
+            "value": "No que é ótimo"
           }
         },
         "pt-PT": {
@@ -218572,7 +218572,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O QUE MEXE COM VOCÊ ›"
+            "value": "O que mexe com você ›"
           }
         },
         "pt-PT": {
@@ -218636,7 +218636,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O QUE O RELÓGIO FAZ"
+            "value": "O que o relógio faz"
           }
         },
         "pt-PT": {
@@ -218706,7 +218706,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O QUE ESPERAR"
+            "value": "O que esperar"
           }
         },
         "pt-PT": {
@@ -218770,7 +218770,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "NOVIDADES"
+            "value": "Novidades"
           }
         },
         "pt-PT": {
@@ -218834,7 +218834,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ONDE PERDE PARA UMA PULSEIRA"
+            "value": "Onde perde para uma pulseira"
           }
         },
         "pt-PT": {
@@ -220273,7 +220273,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "ESFORÇO"
+            "value": "Esforço"
           }
         },
         "pt-PT": {
@@ -220337,7 +220337,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "EXERCÍCIO EM CURSO"
+            "value": "Exercício em curso"
           }
         },
         "pt-PT": {
@@ -221385,7 +221385,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acorde a máquina. Comece a pedalar, a caminhar ou a remar para que ligue o Bluetooth."
+            "value": "Acorde a máquina. Comece a pedalar, caminhar ou remar para ligar o Bluetooth."
           }
         },
         "pt-PT": {
@@ -226085,7 +226085,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quando a sua pulseira está ligada, o Tup guarda os dados ao vivo. \"Última sincronização\" informa o quão recente é. Se aparecer \"Não está gravando\", volte a ligar."
+            "value": "Quando a sua pulseira está ligada, o Tup guarda os dados ao vivo. \"Última sincronização\" informa o quão recente é. Se aparecer \"Não está gravando\", ligue de novo."
           }
         },
         "pt-PT": {
@@ -228795,7 +228795,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SEUS CARTÕES"
+            "value": "Seus cartões"
           }
         },
         "pt-PT": {
@@ -228859,7 +228859,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SUAS NOTAS DO DIA"
+            "value": "Suas notas do dia"
           }
         },
         "pt-PT": {
@@ -228923,7 +228923,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SUA MEDIÇÃO"
+            "value": "Sua medição"
           }
         },
         "pt-PT": {
@@ -229849,13 +229849,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Está ligado. O Tup está agora a ler os dados do seu Apple Watch. A sua pontuação de Recuperação passa a primeira semana a calibrar e depois estabiliza."
+            "value": "Está ligado. O Tup está lendo agora os dados do seu Apple Watch. A sua pontuação de Recuperação passa a primeira semana calibrando e depois estabiliza."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Está ligado. O Tup está agora a ler os dados do teu Apple Watch. A tua pontuação de Carga passa a primeira semana a calibrar e depois estabiliza."
+            "value": "Está ligado. O Tup está lendo agora os dados do teu Apple Watch. A tua pontuação de Carga passa a primeira semana a calibrar e depois estabiliza."
           }
         },
         "ru": {
@@ -230169,7 +230169,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Está quase a dormir em %@. Os minutos dormidos são equilibrados com a sua necessidade."
+            "value": "Está quase dormindo em %@. Os minutos dormidos são equilibrados com a sua necessidade."
           }
         },
         "pt-PT": {
@@ -233258,7 +233258,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A sua pulseira está conectada e a salvar dados."
+            "value": "A sua pulseira está conectada e salvando dados."
           }
         },
         "pt-PT": {
@@ -251778,7 +251778,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "POR PULSEIRA"
+            "value": "Por pulseira"
           }
         },
         "pt-PT": {
@@ -251982,7 +251982,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O QUE O TUP LÊ"
+            "value": "O que o Tup lê"
           }
         },
         "pt-PT": {
@@ -252174,7 +252174,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "LEGENDA"
+            "value": "Legenda"
           }
         },
         "pt-PT": {
@@ -252564,7 +252564,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Isto escreve uma configuração que FICA NA SUA PULSEIRA até a redefinir — não é uma preferência do aplicativo e fechar o Tup não a desfaz. «Desativar bloqueio», abaixo, volta a escrever '0' com um só toque. Só esta chave é escrita; as outras seis que a sua pulseira listou nunca são tocadas."
+            "value": "Isto escreve uma configuração que FICA NA SUA PULSEIRA até a redefinir — não é uma preferência do aplicativo e fechar o Tup não a desfaz. «Desativar bloqueio», abaixo, escreve de novo '0' com um só toque. Só esta chave é escrita; as outras seis que a sua pulseira listou nunca são tocadas."
           }
         },
         "pt-PT": {
@@ -261684,13 +261684,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nunca pratiques na água nem a conduzir. Para se tiver tonturas. Não é aconselhamento médico."
+            "value": "Nunca pratique na água nem dirigindo. Pare se tiver tontura. Não é aconselhamento médico."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nunca pratiques na água nem a conduzir. Para se tiveres tonturas. Não é aconselhamento médico."
+            "value": "Nunca pratique na água nem a conduzir. Para se tiveres tonturas. Não é aconselhamento médico."
           }
         },
         "ru": {
@@ -261964,7 +261964,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para se tiver tonturas. Evita com hipertensão, gravidez ou cirurgia recente salvo OK clínico."
+            "value": "Pare se tiver tontura. Evita com hipertensão, gravidez ou cirurgia recente salvo OK clínico."
           }
         },
         "pt-PT": {
@@ -263988,7 +263988,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma leitura de treino, separada da sua pontuação de Charge."
+            "value": "Uma leitura de treino, separada da sua pontuação de Recuperação."
           }
         },
         "pt-PT": {
@@ -265110,7 +265110,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pontua o Esforço em uma curva de intensidade exponencial (TRIMP de Banister) em vez das zonas de frequência cardíaca predefinidas (Edwards). A padrão não conta nada abaixo de metade da sua reserva de frequência cardíaca, por isso uma hora de musculação — em que as séries duras se compensam com os descansos — pode pontuar quase zero. A curva exponencial não tem limiar e pondera muito mais os esforços curtos e intensos. Volta a pontuar o seu histórico e ambas as escalas atingem o mesmo máximo. Desativado por padrão."
+            "value": "Pontua o Esforço em uma curva de intensidade exponencial (TRIMP de Banister) em vez das zonas de frequência cardíaca predefinidas (Edwards). A padrão não conta nada abaixo de metade da sua reserva de frequência cardíaca, por isso uma hora de musculação — em que as séries duras se compensam com os descansos — pode pontuar quase zero. A curva exponencial não tem limiar e pondera muito mais os esforços curtos e intensos. Pontua de novo o seu histórico e ambas as escalas atingem o mesmo máximo. Desativado por padrão."
           }
         },
         "pt-PT": {
@@ -266479,7 +266479,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Última exportação: %@ · pode voltar a exportar"
+            "value": "Última exportação: %@ · pode exportar de novo"
           }
         },
         "pt-PT": {
@@ -266751,7 +266751,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "COLETA DE DADOS BRUTOS 5/MG"
+            "value": "Coleta de dados brutos 5/MG"
           }
         },
         "pt-PT": {
@@ -267076,7 +267076,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "DIAGNÓSTICO 5/MG"
+            "value": "Diagnóstico 5/MG"
           }
         },
         "pt-PT": {
@@ -272431,7 +272431,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Volta a derivar o °C absoluto das noites que a janela de 21 noites nunca alcança, com o mesmo funil da passagem de pontuação. Apenas preenche: nunca substitui um valor medido. Vê o resultado no registro da fita."
+            "value": "Calcula de novo o °C absoluto das noites que a janela de 21 noites nunca alcança, com o mesmo funil da passagem de pontuação. Apenas preenche: nunca substitui um valor medido. Vê o resultado no registro da fita."
           }
         },
         "pt-PT": {
@@ -273275,7 +273275,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "OURA"
+            "value": "Oura"
           }
         },
         "pt-PT": {
@@ -276151,7 +276151,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SUAS PULSEIRAS"
+            "value": "Suas pulseiras"
           }
         },
         "pt-PT": {
@@ -276215,7 +276215,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "REMOVIDO"
+            "value": "Removido"
           }
         },
         "pt-PT": {
@@ -279929,7 +279929,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "RECUPERAÇÃO"
+            "value": "Recuperação"
           }
         }
       }

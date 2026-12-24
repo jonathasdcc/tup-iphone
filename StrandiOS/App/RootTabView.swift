@@ -57,6 +57,8 @@ struct RootTabView: View {
     /// at its root — the other half of the iOS convention #197/#198 left unserved (an at-root re-tap was
     /// a no-op). Threaded into each tab's root via `\.scrollToTopSignal`; ScreenScaffold / LiquidTodayView
     /// scroll to their top anchor when their tab's token changes.
+    /// The tab to stand behind Training while it is open.
+    @State private var lastTab = TupTab.today.rawValue
     @State private var scrollTop: [Int] = Array(repeating: 0, count: TupTab.allCases.count)
 
     /// V8 liquid redesign is the default Today; the Settings toggle lets a user fall back to the classic
@@ -87,7 +89,7 @@ struct RootTabView: View {
                                          "gymmuscles": .train(.muscles), "gymdays": .train(.days), "gymplan": .train(.plan("")), "gymset": .train(.settings), "awards": .awards, "tools": .settings(.tools), "strap": .settings(.strap), "profile": .settings(.profile), "alarm": .settings(.alarm),
                                          "alerts": .settings(.alerts), "personal": .settings(.personal), "look": .settings(.look), "data": .settings(.data), "about": .settings(.about),
                                          "advanced": .settings(.advanced), "learn": .learn(nil), "learnrecovery": .learn(.recovery), "learnstages": .learn(.stages), "chart": .trends(.figure(.hrv)),
-                                         "forecast": .forecast, "whathelps": .helps, "diary": .diary, "saving": .saving, "questions": .insight(.questions), "mood": .insight(.mood),
+                                         "forecast": .forecast, "whathelps": .helps, "diary": .diary, "workouts": .workouts, "devices": .old(.devices), "tests": .old(.testCentre), "saving": .saving, "questions": .insight(.questions), "mood": .insight(.mood),
                                          "caffeine": .insight(.caffeine), "test": .insight(.test), "cost": .insight(.cost), "links": .insight(.links), "dose": .insight(.dose)]
         try? await Task.sleep(for: .seconds(6))
         if let page = value("--demo-push").flatMap({ pages[$0] }) { tabPaths[selectedTab].append(page) }
@@ -139,14 +141,20 @@ struct RootTabView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TabView(selection: $selectedTab) {
-                tab(todayTabRoot, .today)
-                tab(TupTrendsView(), .trends)
-                tab(SleepView(), .sleep)
-                tab(LiveView(), .live)
-                if training.on { tab(TrainHome(), .train) }
-                moreTab.tag(TupTab.settings.rawValue).toolbar(.hidden, for: .tabBar)
+            // Training sits in a tab view of its own: a sixth tab in one view goes under the system's
+            // "More" list, which draws a second back button and loses pages.
+            TabView(selection: Binding(get: { selectedTab == TupTab.train.rawValue }, set: { _ in })) {
+                TabView(selection: Binding(get: { selectedTab == TupTab.train.rawValue ? lastTab : selectedTab }, set: { selectedTab = $0 })) {
+                    tab(todayTabRoot, .today)
+                    tab(TupTrendsView(), .trends)
+                    tab(SleepView(), .sleep)
+                    tab(LiveView(), .live)
+                    moreTab.tag(TupTab.settings.rawValue).toolbar(.hidden, for: .tabBar)
+                }
+                .toolbar(.hidden, for: .tabBar).tag(false)
+                if training.on { tab(TrainHome(), .train).tag(true) }
             }
+            .onChange(of: selectedTab, initial: true) { _, tag in if tag != TupTab.train.rawValue { lastTab = tag } }
             .overlay(alignment: .bottom) { DayUndoStrip() }
             // The running gym session, reachable from any tab: a workout outlives whichever screen the person
             // wandered to, and swiping its sheet away minimises the session rather than ending it.
@@ -439,6 +447,15 @@ struct RootTabView: View {
     }
 }
 
+/// The app draws its own headers, and hiding the system's bar also turns off the swipe from the left edge.
+extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
+    override open func viewDidLoad() {
+        super.viewDidLoad()
+        interactivePopGestureRecognizer?.delegate = self
+    }
+    public func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool { viewControllers.count > 1 }
+}
+
 /// Every screen the More index links to, as a `Hashable` value the tab's `NavigationPath` can carry
 /// (#198): a closure-destination push would bypass the path and be un-poppable on tab re-tap. The
 /// per-screen chrome the old inline links applied lives at the single `navigationDestination(for:)`
@@ -512,7 +529,6 @@ private struct QuickActionSheet: View {
 
             Text("QUICK ACTIONS")
                 .font(StrandFont.overline)
-                .tracking(1.6)
                 .foregroundStyle(StrandPalette.textTertiary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)

@@ -150,11 +150,11 @@ jobs:
           shot effort2 20 --demo-push effort --demo-scroll 620
           for T in sleep trends live settings; do shot $T 14 --demo-tab $T; shot ${T}2 16 --demo-tab $T --demo-scroll 620; done
           for P in health stress; do shot $P 18 --demo-push $P; shot ${P}2 20 --demo-push $P --demo-scroll 620; done
-          for P in tools strap profile alarm alerts personal look data about advanced learn learnrecovery learnstages forecast whathelps diary saving questions mood caffeine test cost links dose; do shot set-$P 15 --demo-tab settings --demo-push $P; done
+          for P in tools strap profile alarm alerts personal look data about advanced learn learnrecovery learnstages forecast whathelps diary saving questions mood caffeine test cost links dose workouts devices tests; do shot set-$P 15 --demo-tab settings --demo-push $P; done
           shot night 14 -theme.appearance night
           shot night-settings 14 --demo-tab settings -theme.appearance night
           for S in workouts insights devices steps widgets widgets2 widgets3 whatsnew terms welcome before bonded you history alerts; do shot $S 9 --demo-screen $S; done
-          shot opening 1.5 --demo-screen opening
+          shot opening 3 --demo-screen opening
           shot connect 5 --demo-screen connect
           shot train 26 --demo-train --demo-tab train
           shot train2 30 --demo-train --demo-tab train --demo-scroll 620

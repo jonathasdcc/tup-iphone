@@ -581,23 +581,21 @@ private struct DevicesContent: View {
                         .font(StrandFont.caption)
                         .lineLimit(1)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 7)
-                        .background(isActive ? StrandPalette.accent.opacity(0.18) : Color.clear,
-                                    in: Capsule(style: .continuous))
-                        .overlay(Capsule(style: .continuous).strokeBorder(
-                            isActive ? StrandPalette.accent.opacity(0.45) : StrandPalette.hairline, lineWidth: 1))
-                        .foregroundStyle(isActive ? StrandPalette.accent : StrandPalette.textSecondary)
+                        .frame(height: 34)
+                        .background(isActive ? Color(light: "#FFFFFF", dark: "#3A3F4B") : Color.clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .foregroundStyle(isActive ? StrandPalette.textPrimary : StrandPalette.textSecondary)
                 }
                 .buttonStyle(.plain)
-                .disabled(isActive)
+                .allowsHitTesting(!isActive)
             }
         }
-        .padding(.horizontal, 2)
+        .padding(4)
+        .background(StrandPalette.surfaceInset, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
     }
 
     private func sectionHead(_ title: LocalizedStringKey, trailing: String) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(title).font(StrandFont.overline).tracking(1.6).foregroundStyle(StrandPalette.textTertiary)
+            Text(title).font(StrandFont.overline).foregroundStyle(StrandPalette.textTertiary)
             Spacer()
             Text(trailing).font(StrandFont.caption).foregroundStyle(StrandPalette.textTertiary)
         }
@@ -906,7 +904,7 @@ private struct DeviceCard: View {
                     if let hint = primaryActionHint {
                         Text("·").font(StrandFont.footnote).foregroundStyle(StrandPalette.textTertiary)
                         Text(hint)
-                            .font(StrandFont.overlineScaled(10)).tracking(1.0)
+                            .font(StrandFont.overlineScaled(10))
                             .foregroundStyle(StrandPalette.accent)
                         Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
                             .foregroundStyle(StrandPalette.accent)

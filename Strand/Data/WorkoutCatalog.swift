@@ -162,7 +162,7 @@ enum WorkoutCatalog {
     static func matching(_ query: String) -> [Sport] {
         let q = query.trimmingCharacters(in: .whitespaces)
         guard !q.isEmpty else { return all }
-        return all.filter { $0.name.range(of: q, options: .caseInsensitive) != nil }
+        return all.filter { SportWords.matches($0.name, q) }
     }
 
     /// Sports where a step count is meaningful , feet on the ground , so the workout summary can show

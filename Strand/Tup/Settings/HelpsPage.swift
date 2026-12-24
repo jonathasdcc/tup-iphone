@@ -248,7 +248,7 @@ struct CostPart: View {
             SetCard {
                 HStack(spacing: 10) {
                     TileIcon(tupSportIcon(c.sport), effectTint(points), 30)
-                    Text(NSLocalizedString(c.sport, comment: "")).nt(.headline).frame(maxWidth: .infinity, alignment: .leading)
+                    Text(SportWords.shown(c.sport)).nt(.headline).frame(maxWidth: .infinity, alignment: .leading)
                     Text(signed(points)).nt(.headline, effectTint(points))
                 }
                 HabitBar(label: T("tuup_aj_h_with"), value: c.meanNextMorning, top: 100, color: effectTint(points), text: "\(whole(c.meanNextMorning))%")

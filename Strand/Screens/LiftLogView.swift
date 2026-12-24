@@ -58,12 +58,13 @@ struct LiftLogView: View {
             LiftProgramEditorSheet(program: target.program) {
                 await load()
             }
+            .tupSheet()
         }
         .sheet(isPresented: $importing) {
             LiftProgramImportSheet { await load() }
         }
         .sheet(item: $viewing) { target in
-            LiftSessionDetailSheet(session: target.session) { await load() }
+            LiftSessionDetailSheet(session: target.session) { await load() }.tupSheet()
         }
     }
 
