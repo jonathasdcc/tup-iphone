@@ -82,9 +82,11 @@ jobs:
           test -d "$APP"
           VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
           rm -rf "$APP/Watch"
+          # Local names are of no use on the phone and weigh a third of the file.
+          find "$APP" -type f \( -name Tup -o -name NOOPWidgets \) -exec xcrun strip -x -S {} +
           Tools/prepare-ios-sideload-app.sh "$APP"
           mkdir Payload && cp -R "$APP" Payload/
-          zip -qry "Tup-iPhone-$VER.ipa" Payload
+          zip -9 -qry "Tup-iPhone-$VER.ipa" Payload
           gh release view ipa >/dev/null 2>&1 || gh release create ipa --prerelease --target "$GITHUB_SHA" --title "Tup iPhone" --notes "Test build"
           gh release upload ipa "Tup-iPhone-$VER.ipa" --clobber
 

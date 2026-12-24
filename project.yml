@@ -264,7 +264,9 @@ targets:
           - TupFigtree-Medium.ttf
           - TupFigtree-SemiBold.ttf
           - TupFigtree-Bold.ttf
-        UILaunchScreen: {}
+        # Black like the opening that follows it, whatever the phone's own theme.
+        UILaunchScreen:
+          UIColorName: LaunchBlack
         # Alternate app icons (v3 "Titanium & Gold"). The primary icon stays the asset-catalog
         # AppIcon (machined titanium); the alternate "AppIcon-Navy" (blued titanium) is declared
         # here so UIApplication.setAlternateIconName("AppIcon-Navy") can switch to it at runtime.
