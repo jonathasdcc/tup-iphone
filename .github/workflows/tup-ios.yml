@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [WhoopStore, StrandAnalytics]
+        package: [WhoopStore, StrandAnalytics, TupTrain]
     steps:
       - name: Tools
         run: apt-get update -qq && apt-get install -yqq curl unzip

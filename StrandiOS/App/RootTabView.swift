@@ -388,39 +388,39 @@ struct RootTabView: View {
             ScreenScaffold(title: "Settings",
                            onRefresh: { await repo.refresh() },
                            topBackground: liquidScaffoldSky()) {
-                NoopCard(padding: 0) { MoreRow("Settings", "gearshape.fill", .settings) }
+                NoopCard(padding: 0) { MenuRow("Settings", "gearshape.fill", .settings) }
                 moreSection("Insights") {
-                    if coachEnabled { MoreRow("Coach", "sparkles", .coach) }
-                    MoreRow("What Moves You", "wand.and.sparkles", .insightsHub)
-                    MoreRow("Intelligence", "brain.head.profile", .intelligence)
+                    if coachEnabled { MenuRow("Coach", "sparkles", .coach) }
+                    MenuRow("What Moves You", "wand.and.sparkles", .insightsHub)
+                    MenuRow("Intelligence", "brain.head.profile", .intelligence)
                     // K3: Coach promoted to a top-level tab — no longer listed under More.
-                    MoreRow("Insights", "lightbulb.fill", .insights)
-                    MoreRow("Explore", "square.grid.2x2.fill", .explore)
-                    MoreRow("Compare", "rectangle.split.2x1.fill", .compare)
-                    MoreRow("Weekly review", "calendar", .review)
+                    MenuRow("Insights", "lightbulb.fill", .insights)
+                    MenuRow("Explore", "square.grid.2x2.fill", .explore)
+                    MenuRow("Compare", "rectangle.split.2x1.fill", .compare)
+                    MenuRow("Weekly review", "calendar", .review)
                 }
                 moreSection("Body") {
-                    MoreRow("Workouts", "figure.run", .workouts)
-                    MoreRow("Lift Log", "dumbbell.fill", .liftLog)
-                    MoreRow("Health", "heart.text.square.fill", .health)
-                    MoreRow("Lab Book", "books.vertical.fill", .labBook)
-                    MoreRow("Stress", "bolt.heart.fill", .stress)
-                    MoreRow("Breathe", "wind", .breathe)
-                    MoreRow("Intervals", "timer", .intervals)
+                    MenuRow("Workouts", "figure.run", .workouts)
+                    MenuRow("Lift Log", "dumbbell.fill", .liftLog)
+                    MenuRow("Health", "heart.text.square.fill", .health)
+                    MenuRow("Lab Book", "books.vertical.fill", .labBook)
+                    MenuRow("Stress", "bolt.heart.fill", .stress)
+                    MenuRow("Breathe", "wind", .breathe)
+                    MenuRow("Intervals", "timer", .intervals)
                     // Experimental beat-to-beat regularity visualization — self-gates on its own consent.
-                    MoreRow("Rhythm", "waveform.path", .rhythm)
+                    MenuRow("Rhythm", "waveform.path", .rhythm)
                 }
                 moreSection("Data") {
-                    MoreRow("Your Data, Fused", "square.stack.3d.up.fill", .fusedRecord)
-                    MoreRow("Apple Health", "heart.fill", .appleHealth)
-                    MoreRow("Mi Band", "figure.walk.motion", .miBand)
-                    MoreRow("Data Sources", "externaldrive.fill", .dataSources)
-                    MoreRow("Backup & Sync", "externaldrive.fill.badge.icloud", .backupSync)
+                    MenuRow("Your Data, Fused", "square.stack.3d.up.fill", .fusedRecord)
+                    MenuRow("Apple Health", "heart.fill", .appleHealth)
+                    MenuRow("Mi Band", "figure.walk.motion", .miBand)
+                    MenuRow("Data Sources", "externaldrive.fill", .dataSources)
+                    MenuRow("Backup & Sync", "externaldrive.fill.badge.icloud", .backupSync)
                     // #155: HealthKit-free Apple Health path for sideloaded installs (Siri Shortcut
                     // reads the opt-in Documents/noop_sync.txt drop file).
-                    MoreRow("Shortcuts Export", "square.and.arrow.up.fill", .shortcutsExport)
+                    MenuRow("Shortcuts Export", "square.and.arrow.up.fill", .shortcutsExport)
                     // The plain 4.0 vs 5.0/MG capability grid — what NOOP reads live off each strap.
-                    MoreRow("NOOP Limitations", "list.bullet.rectangle", .noopLimitations)
+                    MenuRow("NOOP Limitations", "list.bullet.rectangle", .noopLimitations)
                 }
                 moreSection("App") {
                     // #805/#811: the v7.3.1 #766 alarm consolidation moved Smart Alarm under a single
@@ -433,15 +433,15 @@ struct RootTabView: View {
                     // and project.yml excludes Screens/NotificationSettingsView.swift from the iOS target),
                     // so it can't compile or apply on iPhone. iPhone's wrist-alert controls live on the
                     // Automations screen instead. Its absence from the iPhone More list is correct.
-                    MoreRow("Alarms", "alarm.fill", .alarms)
-                    MoreRow("Automations", "wand.and.stars", .automations)
+                    MenuRow("Alarms", "alarm.fill", .alarms)
+                    MenuRow("Automations", "wand.and.stars", .automations)
                     // The Test Centre (the diagnostics + bug-report hub) gets a first-class home here, not
                     // just buried in Settings, so the feedback loop is one tap from the More tab.
-                    MoreRow("Test Centre", "stethoscope", .testCentre)
-                    MoreRow("Siri & Shortcuts", "mic.fill", .siriShortcuts)
+                    MenuRow("Test Centre", "stethoscope", .testCentre)
+                    MenuRow("Siri & Shortcuts", "mic.fill", .siriShortcuts)
                     // #477 lives here rather than inside Settings: the strap-battery levers are the
                     // ones people reach for when a strap is running down, so they get their own row.
-                    MoreRow("Power saving", "battery.25", .powerSaving)
+                    MenuRow("Power saving", "battery.25", .powerSaving)
                 }
             }
             // The rows push MoreDestination VALUES so a re-tap of the More tab can pop them off the
@@ -468,7 +468,7 @@ struct RootTabView: View {
     /// tappable header with a disclosure chevron; tapping it expands/collapses the grouped rows card.
     /// Insights + Body default open, Data + App default collapsed (the `expandedMoreSections` seed) so the
     /// list is shorter at rest without dropping a single row. The grouped card is unchanged: a single
-    /// `NoopCard` holding a `VStack(spacing: 0)` whose `MoreRow`s draw their own hairlines, clipped to the
+    /// `NoopCard` holding a `VStack(spacing: 0)` whose `MenuRow`s draw their own hairlines, clipped to the
     /// card's rounded shape so the last divider is trimmed inside the corners. Same idiom Settings/Health use.
     @ViewBuilder
     private func moreSection<Rows: View>(_ title: String,
@@ -504,7 +504,7 @@ struct RootTabView: View {
             .accessibilityHint(Text(isOpen ? String(localized: "Double tap to collapse") : String(localized: "Double tap to expand")))
 
             if isOpen {
-                // Zero internal padding so each MoreRow owns its own comfortable insets + height; the rows
+                // Zero internal padding so each MenuRow owns its own comfortable insets + height; the rows
                 // supply their own hairline separators (drawn at the bottom of every row but the last via the
                 // divider overlay) so the group reads as one continuous grouped list, matching Settings/Health.
                 NoopCard(padding: 0) {
@@ -569,7 +569,7 @@ private enum MoreDestination: Hashable {
 /// the SF Symbol icon tinted `StrandPalette.accent`, the title in the body text colour, a `Spacer`, and a
 /// trailing `chevron.right` in `textTertiary`. ~44pt min height + the card's row insets keep the whole row a
 /// comfortable tap target.
-private struct MoreRow: View {
+private struct MenuRow: View {
     let title: LocalizedStringKey
     let icon: String
     let route: MoreDestination

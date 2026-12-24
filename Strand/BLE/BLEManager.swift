@@ -3288,6 +3288,46 @@ public final class BLEManager: NSObject, ObservableObject {
         reconcileRealtime()
     }
 
+    // MARK: The strength workout of the Training tab
+
+    /// Movement packets of the WHOOP 4.0 while a workout wants them. They are used in memory and thrown away.
+    var onMotionFrame: (([UInt8]) -> Void)?
+    private var workoutWantsHeart = false
+    private var workoutWantsMotion = false
+    private var motionAsks = 0
+    private var motionAskedAt = Date.distantPast
+    private var lastMotionFrameAt = Date.distantPast
+
+    /// A strength workout started or ended: its heart rate is wanted with the phone locked too.
+    func setWorkoutHeart(_ on: Bool) {
+        workoutWantsHeart = on
+        reconcileRealtime()
+    }
+
+    /// Movement for the workout that is running. Call it every few seconds while the workout lasts: it asks the
+    /// strap again after a reconnect, and gives up for this connection after a few asks that brought nothing.
+    /// The history download waits for the end of the workout, because the two share one slow radio link.
+    func keepWorkoutMotion() {
+        workoutWantsMotion = true
+        guard state.connected, state.bonded else { motionAsks = 0; motionAskedAt = .distantPast; return }
+        guard selectedModel.deviceFamily == .whoop4, !backfilling else { return }
+        let now = Date()
+        if now.timeIntervalSince(lastMotionFrameAt) < 6 { motionAsks = 0; return }
+        guard now.timeIntervalSince(motionAskedAt) >= 15, motionAsks < 4 else { return }
+        motionAsks += 1
+        motionAskedAt = now
+        send(.sendR10R11Realtime, payload: [0x01])
+    }
+
+    /// The workout is over, or it does not count repetitions: stop the movement and let the history flow again.
+    func stopWorkoutMotion() {
+        guard workoutWantsMotion else { return }
+        workoutWantsMotion = false
+        motionAsks = 0
+        motionAskedAt = .distantPast
+        if state.connected, selectedModel.deviceFamily == .whoop4, !screenWantsRealtime { send(.sendR10R11Realtime, payload: [0x00]) }
+    }
+
     /// The "Continuous HRV capture" preference flipped: hold the realtime stream open with no Live screen
     /// visible (true) or release it (false), then reconcile. Driven from the app model. Mirrors the
     /// Android `setKeepStreamForData`. #927: also called with the UNCHANGED preference when "overnight
@@ -3397,7 +3437,7 @@ public final class BLEManager: NSObject, ObservableObject {
     /// framing); otherwise the want is remembered and the post-bond branch arms it. Mirrors the Android
     /// `reconcileRealtime`.
     private func reconcileRealtime() {
-        let want = screenWantsRealtime || continuousCaptureWantsNow()
+        let want = screenWantsRealtime || workoutWantsHeart || continuousCaptureWantsNow()
         wantsRealtime = want   // keep-alive + post-bond arm-on-connect read this derived value
         guard want != realtimeArmed else { return }                      // no edge — nothing to send
         guard selectedModel.deviceFamily == .whoop4 || state.bonded else { return }   // can't reach the strap yet
@@ -4805,7 +4845,7 @@ public final class BLEManager: NSObject, ObservableObject {
         // the false→true edge. Ticks with no transition cost one predicate evaluation. This runs BEFORE
         // the WHOOP4-only guard below so a 5/MG stream also disarms/re-arms on the window edges (send()
         // routes the 5/MG toggle and drops the WHOOP4-framed R10/R11 stop for it).
-        let captureWantNow = screenWantsRealtime || continuousCaptureWantsNow()
+        let captureWantNow = screenWantsRealtime || workoutWantsHeart || continuousCaptureWantsNow()
         if wantsRealtime != captureWantNow, keepRealtimeForData, !screenWantsRealtime {
             if captureWantNow {
                 log("Continuous HRV: overnight window opened; arming the realtime stream (#927)")
@@ -4876,6 +4916,10 @@ public final class BLEManager: NSObject, ObservableObject {
     /// gate AND the BackfillPolicy rate-limiter for the trigger. On a go: records the attempt time
     /// (persisted) and starts the offload.
     func requestSync(_ trigger: BackfillTrigger) {
+        if workoutWantsMotion {
+            log("Backfill: skipped (\(trigger)) - a workout is reading movement")
+            return
+        }
         guard BLEManager.shouldRunPeriodicBackfill(
             connected: state.connected, bonded: state.bonded, backfilling: backfilling) else { return }
         let now = Date().timeIntervalSince1970
@@ -6848,7 +6892,7 @@ extension BLEManager: @preconcurrency CBPeripheralDelegate {
             // #927: RE-DERIVE the want at arm time, never the precomputed `wantsRealtime`: that value can
             // be up to a keep-alive tick (30 s) stale, and a reconnect just OUTSIDE the overnight window
             // would re-arm the flood from it and stay armed until the next tick.
-            let realtimeWantNow = screenWantsRealtime || continuousCaptureWantsNow()
+            let realtimeWantNow = screenWantsRealtime || workoutWantsHeart || continuousCaptureWantsNow()
             wantsRealtime = realtimeWantNow
             if realtimeWantNow && !whoop5RealtimeArmed {
                 whoop5RealtimeArmed = true
@@ -6967,7 +7011,7 @@ extension BLEManager: @preconcurrency CBPeripheralDelegate {
         // #927: RE-DERIVE the want at arm time (same reasoning as the 5/MG branch above): a reconnect
         // outside the overnight window must not arm the flood from a stale precomputed `wantsRealtime`
         // (up to a keep-alive tick stale); the keep-alive would then hold it armed for another 30 s.
-        let realtimeWantNow = screenWantsRealtime || continuousCaptureWantsNow()
+        let realtimeWantNow = screenWantsRealtime || workoutWantsHeart || continuousCaptureWantsNow()
         wantsRealtime = realtimeWantNow
         if realtimeWantNow {
             if standardHRFallback {
@@ -7317,6 +7361,10 @@ extension BLEManager: @preconcurrency CBPeripheralDelegate {
                 // collector.family / the no-family clock parse all resolve to .whoop4 here; a DEBUG assert in
                 // the router + collector re-checks the invariant).
                 let parsed = parseFrame(frame, family: .whoop4)
+                if frame.count > 4, frame[4] == 43 {
+                    lastMotionFrameAt = Date()
+                    if workoutWantsMotion, parsed.crcOK != false { onMotionFrame?(frame) }
+                }
                 router.handle(parsed: parsed, frame: frame)       // live/UI path
                 //
                 // WHAT IS AND IS NOT GATED BELOW (standing risk, recorded rather than fixed here).

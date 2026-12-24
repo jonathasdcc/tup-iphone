@@ -54,6 +54,9 @@ packages:
     path: Packages/StrandAnalytics
   StrandImport:
     path: Packages/StrandImport
+  # Plans, sessions and maths of the Training tab.
+  TupTrain:
+    path: Packages/TupTrain
   StrandDesign:
     path: Packages/StrandDesign
   # Clean-room local Oura ring BLE protocol (framing, auth, decoders, driver). Pure value types,
@@ -232,6 +235,10 @@ targets:
           - "Resources/Info.plist"
           - "Resources/NOOP.entitlements"
       - path: StrandiOSShared
+      # Exercises, their pictures and the body drawing: the same files the Android app reads.
+      - path: android/app/src/main/assets/train
+        type: folder
+        buildPhase: resources
     # Same tracked wrapper as the macOS target (Strand/Oura/ is shared, not per-platform).
     configFiles:
       Debug: Strand/Oura/OuraConfig.xcconfig
@@ -361,6 +368,7 @@ targets:
       - package: WhoopStore
       - package: StrandAnalytics
       - package: StrandImport
+      - package: TupTrain
       - package: StrandDesign
       - package: MarkdownUI
       - package: ZIPFoundation
