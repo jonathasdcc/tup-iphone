@@ -601,76 +601,98 @@ struct SleepFigureSheet: View {
 
 // MARK: - Naps, undo and deleted windows
 
-/// The day's other sleeps, each open to a correction.
+/// The day's sleep in one bar and the naps under it. A tap opens the nap's own sheet, which edits and removes it.
 struct NapsCard<Footer: View>: View {
     let mainMin: Double
     let naps: [CachedSleepSession]
-    let onEdit: (CachedSleepSession) -> Void
-    let onDelete: (CachedSleepSession) -> Void
+    let onOpen: (CachedSleepSession) -> Void
     @ViewBuilder let footer: () -> Footer
-    @State private var why: Int?
+    /// The naps beside the night: the same blue, quieter.
+    private let quiet = Palette.restColor.opacity(0.45)
 
-    private func minutes(_ n: CachedSleepSession) -> Double { napAsleepMinutes(n) }
     var body: some View {
-        let napMin = naps.reduce(0) { $0 + minutes($1) }
+        let napMin = naps.reduce(0) { $0 + napAsleepMinutes($1) }
         TCard {
-            CardHead(T("l10n_sleep_screen_naps_2f83e350"))
-            Column3(items: [(T("ios_sl_main"), spanText(mainMin)), (T("ios_sl_nap"), spanText(napMin)), (T("ios_sl_total"), spanText(mainMin + napMin))])
-                .padding(.vertical, 12)
-            ForEach(naps, id: \.startTs) { nap in
-                RowLine()
-                row(nap)
+            CardHead(T("tuup_naps_title")) {
+                HStack(spacing: 6) {
+                    Note(T("tuup_naps_total"))
+                    Text(spanText(mainMin + napMin)).nt(.number(17))
+                }
             }
-            RowLine()
-            footer().padding(.top, 12)
+            bar(napMin).padding(.top, 12).padding(.bottom, 8)
+            HStack(spacing: 8) {
+                share(Palette.restColor, T("tuup_naps_night"), mainMin)
+                Spacer(minLength: 0)
+                share(quiet, T("tuup_naps_title"), napMin)
+            }.padding(.bottom, 10)
+            RowLine().padding(.bottom, 5)
+            ForEach(naps, id: \.startTs) { nap in NapEventRow(nap: nap) { onOpen(nap) } }
+            RowLine().padding(.top, 5)
+            footer().padding(.bottom, 6 - TM.cardPadding)
         }
     }
-    private func row(_ nap: CachedSleepSession) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 0) {
-                TIcon("Bedtime", 18, Palette.restColor).padding(.trailing, 10)
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("\(Night.clockString(nap.effectiveStartTs)) \u{2013} \(Night.clockString(nap.endTs))").nt(.body).lineLimit(1)
-                    Note(spanText(minutes(nap)))
-                }.frame(maxWidth: .infinity, alignment: .leading)
-                tool("Info", "l10n_sleep_screen_why_this_is_logged_as_a_83ed7c06", Palette.restColor) { why = why == nap.startTs ? nil : nap.startTs }
-                tool("Edit", "ios_sl_edit_nap", Palette.restColor) { onEdit(nap) }
-                tool("DeleteOutline", "l10n_sleep_screen_delete_this_nap_1adf0a3f", Palette.textTertiary) { onDelete(nap) }
+
+    /// The day's sleep as one bar: the night, then the naps.
+    private func bar(_ napMin: Double) -> some View {
+        Reveal(ms: 900) { t in
+            Canvas { ctx, size in
+                let gap: CGFloat = 3
+                guard mainMin + napMin > 0 else { return }
+                let first = (size.width - gap) * CGFloat(mainMin / (mainMin + napMin))
+                ctx.fill(capsule(0, 0, first * t, size.height, size.height / 2), with: .color(Palette.restColor))
+                ctx.fill(capsule(first + gap, 0, (size.width - first - gap) * t, size.height, size.height / 2), with: .color(quiet))
             }
-            if why == nap.startTs {
-                Text(T("l10n_sleep_screen_logged_as_a_nap_wrong_tap_4285d23e")).nt(.footnote, Palette.textTertiary).padding(.bottom, 8)
-            }
-        }.frame(minHeight: 56)
+        }.frame(height: 8).accessibilityHidden(true)
     }
-    private func tool(_ icon: String, _ name: String, _ color: Color, _ act: @escaping () -> Void) -> some View {
-        Button(action: act) { TIcon(icon, 18, color).frame(width: 40, height: 44).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityLabel(T(name))
+
+    private func share(_ color: Color, _ name: String, _ minutes: Double) -> some View {
+        HStack(spacing: 0) {
+            Circle().fill(color).frame(width: 8, height: 8).padding(.trailing, 7)
+            Note(name)
+            Text(spanText(minutes)).nt(.bodyNumber).padding(.leading, 6)
+        }
     }
 }
 
-/// Where the main sleep came from, and why that one was picked.
+/// A quiet line that opens to say more.
+struct OpenLine<Below: View>: View {
+    let title: String
+    var dot: Color?
+    @ViewBuilder let below: () -> Below
+    @State private var open = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button { withAnimation(.easeInOut(duration: 0.2)) { open.toggle() } } label: {
+                HStack(spacing: 10) {
+                    if let dot { Circle().fill(dot).frame(width: 8, height: 8) }
+                    Note(title).frame(maxWidth: .infinity, alignment: .leading)
+                    TIcon("KeyboardArrowRight", 20, Palette.textTertiary).rotationEffect(.degrees(open ? -90 : 90))
+                }.frame(minHeight: 46).contentShape(Rectangle())
+            }.buttonStyle(.plain)
+            if open { VStack(alignment: .leading, spacing: 10, content: below).padding(.bottom, 10) }
+        }
+    }
+}
+
+/// Why this sleep was the night, what the others count as, and where it was read from.
 struct MainSleepFooter: View {
     let source: String
     let reason: String?
-    @State private var open = false
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text(source).nt(NT.caption.bold(), Palette.restColor).padding(.horizontal, 8).padding(.vertical, 3).background(Capsule().fill(Palette.restColor.opacity(0.14)))
-                Spacer(minLength: 8)
-                if reason != nil {
-                    Button { withAnimation(.easeInOut(duration: 0.2)) { open.toggle() } } label: {
-                        HStack(spacing: 5) {
-                            TIcon("Info", 16, Palette.restColor)
-                            Caption(T("l10n_sleep_screen_why_this_sleep_ab42b016"), Palette.restColor)
-                        }.frame(minHeight: 32).contentShape(Rectangle())
-                    }.buttonStyle(.plain)
-                }
-            }
-            if open, let reason {
-                Text(T("l10n_sleep_screen_about_your_main_sleep_1da8a640")).nt(.subhead)
-                Text(reason).nt(.footnote, Palette.textSecondary).fixedSize(horizontal: false, vertical: true)
-            }
+        OpenLine(title: T("tuup_naps_why")) {
+            if let reason { Text(reason).nt(.footnote, Palette.textSecondary).fixedSize(horizontal: false, vertical: true) }
+            Text(T("tuup_naps_wrong")).nt(.footnote, Palette.textSecondary).fixedSize(horizontal: false, vertical: true)
+            Text(source).nt(NT.caption.bold(), Palette.restColor).padding(.horizontal, 8).padding(.vertical, 3).background(Capsule().fill(Palette.restColor.opacity(0.14)))
         }
+    }
+}
+
+/// The night may be longer than what the strap could tell.
+struct ShortNightCard: View {
+    var body: some View {
+        OpenLine(title: T("tuup_night_short"), dot: Palette.statusWarning) {
+            Text(T("l10n_sleep_screen_little_motion_was_recorded_over_f061b7e4")).nt(.footnote, Palette.textSecondary).fixedSize(horizontal: false, vertical: true)
+        }.padding(.horizontal, TM.cardPadding).background(NoopPanelSurface(cornerRadius: TM.cardRadius))
     }
 }
 

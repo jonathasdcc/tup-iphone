@@ -22,7 +22,8 @@ enum AppChangelog {
             version: "0.3.0",
             title: T("ios_v030_title"),
             date: "12/2026",
-            items: [T("ios_v030_a"), T("ios_v030_b"), T("ios_v030_c"), T("ios_v030_d"), T("ios_v030_e"), T("ios_v030_f"), T("tuup_v43_a"), T("tuup_v43_b"), T("tuup_v44_f")]
+            items: [T("ios_v030_a"), T("ios_v030_b"), T("ios_v030_c"), T("tuup_v445_a"), T("tuup_v445_b"), T("tuup_v445_c"), T("tuup_v445_sono"),
+                    T("ios_v030_d"), T("ios_v030_g"), T("ios_v030_e"), T("ios_v030_f"), T("tuup_v43_a"), T("tuup_v43_b"), T("tuup_v44_f")]
         ),
         Release(
             version: "0.2.0",

@@ -137,6 +137,33 @@ struct CopyCard: View {
     }
 }
 
+/// On the first screen, only when the copy stopped working: swiped away, it stays quiet until tomorrow.
+struct CopyNotice: View {
+    let open: () -> Void
+    @ObservedObject private var copy = SafeCopy.shared
+    @AppStorage("noop.copyNotice.hushedDay") private var hushed = ""
+    var body: some View {
+        let now = copy.now
+        let day = Repository.localDayKey(Date())
+        ZStack {
+            if !copy.running, hushed != day, now.look == .failed || (now.look == .late && now.last > 0) {
+                SwipeAway(label: T("tuup_swipe_away"), onGone: { hushed = day }) {
+                    TapCard(open) {
+                        HStack(spacing: 14) {
+                            CopyMark(size: 36)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(now.title).nt(.headline)
+                                Text(now.detail).nt(.footnote, Palette.textSecondary)
+                            }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
+                            Chevron()
+                        }
+                    }.padding(.top, TM.gap)
+                }.id(day)
+            }
+        }.onAppear { copy.refresh() }
+    }
+}
+
 extension AppModel {
     /// Closes what is open in the file before it is copied.
     var copyCheckpoint: () async -> Bool {

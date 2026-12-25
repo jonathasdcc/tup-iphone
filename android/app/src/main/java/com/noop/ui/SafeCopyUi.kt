@@ -3,6 +3,7 @@ package com.noop.ui
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.DocumentsContract
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
@@ -77,6 +78,8 @@ import kotlinx.coroutines.withContext
 
 // The safety copy on screen: the card on top of Settings, its page, and its step in the introduction.
 
+private fun inDrive(uri: Uri) = uri.authority?.startsWith("com.google.android.apps.docs") == true
+
 /** What is remembered about the copy, read again each time it changes. */
 internal class CopyNow(context: Context) {
     val place = BackupSyncPrefs.place(context)
@@ -87,9 +90,14 @@ internal class CopyNow(context: Context) {
     val wifiOnly = BackupSyncPrefs.wifiOnly(context)
     val email = BackupSyncPrefs.email(context)
     val folder = BackupSyncPrefs.treeUri(context)
+    /** The file chosen on Android's own screen is in Google Drive: no sign-in, and no word back about the arrival. */
+    val driveFile = place == CopyPlace.FILE && BackupSyncPrefs.fileUri(context)?.let(::inDrive) == true
     val minute = BackupSyncPrefs.backupMinute(context)
     val keep = BackupSyncPrefs.keepCount(context)
     val look = SafeCopy.look(place, auto, last, everyDays, problem, System.currentTimeMillis())
+
+    /** It worked or was asked for, and now the person has to know it does not. Waiting for the first one is not that. */
+    val stopped = look == CopyLook.FAILED || look == CopyLook.LATE && last > 0
 }
 
 @Composable
@@ -104,7 +112,7 @@ internal fun momentWords(ms: Long): String = Instant.ofEpochMilli(ms).atZone(Zon
 
 private fun placeName(now: CopyNow): String = when (now.place) {
     CopyPlace.DRIVE -> "Google Drive"
-    CopyPlace.FILE -> uiString(R.string.tuup_cp_other)
+    CopyPlace.FILE -> if (now.driveFile) "Google Drive" else uiString(R.string.tuup_cp_other)
     CopyPlace.FOLDER -> now.folder?.let(::folderName) ?: uiString(R.string.tuup_aj_d_folder)
     CopyPlace.NONE -> uiString(R.string.tuup_aj_p_photo_pick)
 }
@@ -118,7 +126,7 @@ private fun title(now: CopyNow): String = uiString(
         CopyLook.OFF -> R.string.tuup_cp_t_off
         CopyLook.SAVED -> when (now.place) {
             CopyPlace.DRIVE -> R.string.tuup_cp_t_saved
-            CopyPlace.FILE -> R.string.tuup_cp_t_handed
+            CopyPlace.FILE -> if (now.driveFile) R.string.tuup_cp_t_drive else R.string.tuup_cp_t_handed
             else -> R.string.tuup_cp_t_folder
         }
     },
@@ -145,7 +153,7 @@ private fun detail(now: CopyNow): String {
         CopyLook.FAILED -> listOfNotNull(uiString(problemWords(now.problem!!)), lastOne).joinToString(" ")
         CopyLook.LATE -> listOfNotNull(uiString(if (now.place != CopyPlace.FOLDER && now.wifiOnly) R.string.tuup_cp_wait_wifi else if (now.place != CopyPlace.FOLDER) R.string.tuup_cp_wait_net else R.string.tuup_cp_wait), lastOne).joinToString(" ")
         CopyLook.OFF -> lastOne.orEmpty()
-        CopyLook.SAVED -> "${placeName(now)} · ${momentWords(now.last)}"
+        CopyLook.SAVED -> if (now.driveFile) momentWords(now.last) else "${placeName(now)} · ${momentWords(now.last)}"
     }
 }
 
@@ -189,16 +197,50 @@ internal fun CopyCard(open: () -> Unit) {
     }
 }
 
+/** On the first screen, only when the copy stopped working: swiped away, it stays quiet until tomorrow. */
+@Composable
+internal fun CopyNotice(open: () -> Unit) {
+    val context = LocalContext.current
+    val now = rememberCopyNow()
+    val running by SafeCopy.running.collectAsStateWithLifecycle()
+    val day = LocalDate.now().toString()
+    var hushed by remember { mutableStateOf(BackupSyncPrefs.hushedDay(context)) }
+    if (running || hushed == day || !now.stopped) return
+    SwipeAway(key = day, label = uiString(R.string.tuup_swipe_away), onGone = { BackupSyncPrefs.setHushedDay(context, day); hushed = day }) {
+        Box(Modifier.padding(top = 12.dp)) {
+            TapCard(open) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    CopyMark(now, false, 36.dp)
+                    Column(Modifier.weight(1f)) {
+                        Text(title(now), style = NoopType.headline, color = Palette.textPrimary)
+                        Text(detail(now), style = NoopType.footnote, color = Palette.textSecondary)
+                    }
+                    Chevron()
+                }
+            }
+        }
+    }
+}
+
 /** Trying again may be enough, with nothing to choose or sign. */
 private val CopyProblem.passes get() = this == CopyProblem.FULL || this == CopyProblem.NOT_READY || this == CopyProblem.LOCAL || this == CopyProblem.SERVER || this == CopyProblem.OFFLINE
 
 // MARK: - Choosing the place
 
 /** The ways to choose where the copy goes, with the screens of Google and Android they need. */
-internal class CopyChooser(there: DriveCopy?, val drive: () -> Unit, val file: () -> Unit, val folder: () -> Unit) {
+internal class CopyChooser(there: DriveCopy?, val drive: () -> Unit, val file: (forDrive: Boolean) -> Unit, val folder: () -> Unit) {
     var busy by mutableStateOf(false)
     var problem by mutableStateOf<CopyProblem?>(null)
     var found by mutableStateOf(there)
+
+    /** Showing how to reach Drive on Android's screen. */
+    var guiding by mutableStateOf(false)
+    /** The person asked for Drive and saved somewhere else; say it, or they would think it is safe there. */
+    var missed by mutableStateOf(false)
+    fun google() {
+        missed = false
+         if (DriveAuth.OPEN) drive() else guiding = true
+    }
 }
 
 @Composable
@@ -228,8 +270,13 @@ internal fun rememberCopyChooser(there: DriveCopy? = null): CopyChooser {
         val token = try { DriveAuth.fromScreen(context, r.data) } catch (e: CopyStop) { chooser.problem = e.problem; null }
         if (token != null) drive { SafeCopy.connect(context, token) }
     }
+    // Kept across the other screen, where Android may close this one.
+    var forDrive by rememberSaveable { mutableStateOf(false) }
     val newFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(BackupSync.MIME)) { uri ->
-        if (uri != null) {
+        if (uri != null && forDrive && !inDrive(uri)) {
+            runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
+            chooser.missed = true; chooser.guiding = true
+        } else if (uri != null) {
             runCatching { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
             // Some cloud apps lend the file once only; the copy could never run by itself there.
             if (context.contentResolver.persistedUriPermissions.any { it.uri == uri && it.isWritePermission }) {
@@ -261,7 +308,7 @@ internal fun rememberCopyChooser(there: DriveCopy? = null): CopyChooser {
                     }
                 }
             },
-            file = { newFile.launch(DriveApi.NAME) },
+            file = { forDrive = it; newFile.launch(DriveApi.NAME) },
             folder = { pickFolder.launch(null) },
         )
     }
@@ -273,13 +320,38 @@ private fun PlaceRows(chooser: CopyChooser) = SetGroup(
     null,
     {
         SetRow(
-            "Google Drive", uiString(R.string.tuup_cp_drive_n), value = uiString(R.string.tuup_cp_best), valueColor = Palette.chargeColor,
-            leading = { DriveTile() }, onClick = chooser.drive,
+            "Google Drive", driveWords(), value = uiString(R.string.tuup_cp_best), valueColor = Palette.chargeColor,
+            leading = { DriveTile() }, onClick = chooser::google,
         )
     },
-    { SetRow(uiString(R.string.tuup_cp_other), uiString(R.string.tuup_cp_other_n), icon = Icons.Outlined.CloudUpload, tint = Palette.metricCyan, onClick = chooser.file) },
+    { SetRow(uiString(R.string.tuup_cp_other), uiString(R.string.tuup_cp_other_n), icon = Icons.Outlined.CloudUpload, tint = Palette.metricCyan, onClick = { chooser.file(false) }) },
     { SetRow(uiString(R.string.tuup_cp_phone), uiString(R.string.tuup_cp_phone_n), icon = Icons.Outlined.PhoneIphone, onClick = chooser.folder) },
 )
+
+private fun driveWords() = uiString(if (DriveAuth.OPEN) R.string.tuup_cp_drive_n else R.string.tuup_cp_drive_own)
+
+/** Android's screen does not open on Drive by itself, so the way there is shown first. */
+@Composable
+private fun DriveGuide(chooser: CopyChooser) {
+    if (!chooser.guiding) return
+    AlertDialog(
+        onDismissRequest = { chooser.guiding = false }, containerColor = Palette.surfaceOverlay,
+        title = { Text(uiString(R.string.tuup_cp_g_title), style = NoopType.title2, color = Palette.textPrimary) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                if (chooser.missed) Text(uiString(R.string.tuup_cp_g_missed), style = NoopType.subhead, color = Palette.statusWarning)
+                listOf(R.string.tuup_cp_g_1, R.string.tuup_cp_g_2, R.string.tuup_cp_g_3).forEachIndexed { i, step ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(28.dp).clip(CircleShape).background(Palette.surfaceInset), contentAlignment = Alignment.Center) { Text("${i + 1}", style = NoopType.subhead, color = Palette.textPrimary) }
+                        Text(uiString(step), style = NoopType.body, color = Palette.textPrimary, modifier = Modifier.weight(1f))
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton({ chooser.guiding = false; chooser.file(true) }) { Text(uiString(R.string.onboarding_cta_continue), style = NoopType.body, color = Palette.accent) } },
+        dismissButton = { TextButton({ chooser.guiding = false }) { Text(uiString(R.string.tuup_aj_cancel), style = NoopType.body, color = Palette.textSecondary) } },
+    )
+}
 
 @Composable
 private fun DriveTile() = Box(Modifier.size(34.dp).clip(RoundedCornerShape(9.5.dp)).background(Palette.surfaceInset), contentAlignment = Alignment.Center) {
@@ -315,7 +387,7 @@ internal class Restorer(private val context: Context, private val scope: Corouti
     var failed by mutableStateOf<String?>(null)
     var tooBig by mutableStateOf<(() -> Unit)?>(null)
 
-    fun from(uri: Uri) = bring { DataBackup.importFrom(context, uri, allowOversize = it) }
+    fun from(uri: Uri, before: () -> Unit = {}) = bring(before) { DataBackup.importFrom(context, uri, allowOversize = it) }
     fun from(copy: DriveCopy, before: () -> Unit = {}) = bring(before) { SafeCopy.bringBack(context, copy, it) }
 
     private fun bring(before: () -> Unit = {}, oversize: Boolean = false, work: (Boolean) -> DataBackup.ImportResult) {
@@ -426,7 +498,7 @@ internal fun CopyPage() {
                 when {
                     running -> placeName(now)
                     now.look == CopyLook.SAVED && now.place == CopyPlace.DRIVE -> uiString(R.string.tuup_cp_sure, momentWords(now.last))
-                    now.look == CopyLook.SAVED && now.place == CopyPlace.FILE -> "${momentWords(now.last)}. ${uiString(R.string.tuup_cp_handed_n)}"
+                    now.look == CopyLook.SAVED && now.place == CopyPlace.FILE -> "${momentWords(now.last)}. ${uiString(if (now.driveFile) R.string.tuup_cp_g_check else R.string.tuup_cp_handed_n)}"
                     else -> detail(now)
                 },
                 style = NoopType.subhead, color = Palette.textSecondary, textAlign = TextAlign.Center,
@@ -469,7 +541,7 @@ internal fun CopyPage() {
             null,
             {
                 val sub = when (now.place) { CopyPlace.DRIVE -> now.email; CopyPlace.FILE -> uiString(R.string.tuup_cp_other_sub); else -> uiString(R.string.tuup_cp_phone_n) }
-                if (now.place == CopyPlace.DRIVE) SetRow(uiString(R.string.tuup_cp_where), sub, value = placeName(now), leading = { DriveTile() }) { choosing = true }
+                if (now.place == CopyPlace.DRIVE || now.driveFile) SetRow(uiString(R.string.tuup_cp_where), sub, value = placeName(now), leading = { DriveTile() }) { choosing = true }
                 else SetRow(uiString(R.string.tuup_cp_where), sub, value = placeName(now), icon = if (now.place == CopyPlace.FILE) Icons.Outlined.CloudUpload else Icons.Outlined.PhoneIphone, tint = if (now.place == CopyPlace.FILE) Palette.metricCyan else Palette.textSecondary) { choosing = true }
             },
             { EveryChoice(now, off = true) },
@@ -497,8 +569,8 @@ internal fun CopyPage() {
         title = { Text(uiString(R.string.tuup_cp_where), style = NoopType.title2, color = Palette.textPrimary) },
         text = {
             Column {
-                SetRow("Google Drive", uiString(R.string.tuup_cp_drive_n), leading = { DriveTile() }) { choosing = false; chooser.drive() }
-                SetRow(uiString(R.string.tuup_cp_other), uiString(R.string.tuup_cp_other_n), icon = Icons.Outlined.CloudUpload, tint = Palette.metricCyan) { choosing = false; chooser.file() }
+                SetRow("Google Drive", driveWords(), leading = { DriveTile() }) { choosing = false; chooser.google() }
+                SetRow(uiString(R.string.tuup_cp_other), uiString(R.string.tuup_cp_other_n), icon = Icons.Outlined.CloudUpload, tint = Palette.metricCyan) { choosing = false; chooser.file(false) }
                 SetRow(uiString(R.string.tuup_cp_phone), uiString(R.string.tuup_cp_phone_n), icon = Icons.Outlined.PhoneIphone) { choosing = false; chooser.folder() }
             }
         },
@@ -519,6 +591,7 @@ internal fun CopyPage() {
         confirmButton = { TextButton({ listed = emptyList() }) { Text(uiString(R.string.tuup_aj_cancel), style = NoopType.body, color = Palette.textSecondary) } },
     )
     SureDialog(sure) { sure = null }
+    DriveGuide(chooser)
 }
 
 @Composable
@@ -558,6 +631,7 @@ internal fun ColumnScope.CopyStep(onRestored: () -> Unit, there: DriveCopy? = nu
     val chooser = rememberCopyChooser(there)
     val restorer = rememberRestorer()
     val busy = running || chooser.busy || restorer.busy
+    val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) restorer.from(uri, before = onRestored) }
     val found = chooser.found
     val set = now.place != CopyPlace.NONE && found == null
     Column(
@@ -574,7 +648,7 @@ internal fun ColumnScope.CopyStep(onRestored: () -> Unit, there: DriveCopy? = nu
             style = NoopType.title1, color = Palette.textPrimary, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp),
         )
         Text(
-            when { found != null -> uiString(R.string.tuup_cp_found_n); set && running -> placeName(now); set -> detail(now); else -> uiString(R.string.tuup_cp_intro_n) },
+            when { found != null -> uiString(R.string.tuup_cp_found_n); set && running -> placeName(now); set -> detail(now); else -> uiString(if (DriveAuth.OPEN) R.string.tuup_cp_intro_n else R.string.tuup_cp_g_intro) },
             style = NoopType.body, color = Palette.textSecondary, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(2.dp))
@@ -582,10 +656,12 @@ internal fun ColumnScope.CopyStep(onRestored: () -> Unit, there: DriveCopy? = nu
         else {
             if (!set) PlaceRows(chooser)
             SetGroup(null, { EveryChoice(now, off = false) })
+            if (!set) SetGroup(null, { SetRow(uiString(R.string.tuup_cp_have), uiString(R.string.tuup_cp_have_n)) { if (!busy) pickFile.launch(RESTORE_TYPES) } })
         }
         ProblemNote(chooser.problem)
         if (chooser.busy || restorer.busy) NoopBusyRow()
     }
+    DriveGuide(chooser)
     when {
         found != null -> {
             PrimaryPill(uiString(R.string.tuup_cp_back), { restorer.from(found, before = onRestored) }, enabled = !busy)
@@ -598,7 +674,7 @@ internal fun ColumnScope.CopyStep(onRestored: () -> Unit, there: DriveCopy? = nu
             if (again) Quiet(uiString(R.string.onboarding_cta_continue), true, onNext)
         }
         else -> {
-            PrimaryPill(uiString(R.string.tuup_cp_connect), chooser.drive, enabled = !busy)
+            PrimaryPill(uiString(if (DriveAuth.OPEN) R.string.tuup_cp_connect else R.string.tuup_cp_g_save), chooser::google, enabled = !busy)
             Quiet(uiString(R.string.tuup_cp_later), !busy, onNext)
         }
     }

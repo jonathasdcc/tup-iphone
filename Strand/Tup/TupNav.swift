@@ -36,14 +36,15 @@ extension EnvironmentValues {
 enum TupTab: Int, CaseIterable {
     case today = 0, trends = 1, sleep = 2, live = 3, settings = 4, train = 5
     static func bar(training: Bool) -> [TupTab] { [.today, .sleep] + (training ? [.train] : []) + [.trends, .live, .settings] }
-    var icon: String {
+    /// Apple's own symbols: outlined, and filled for the open tab where there is a filled one.
+    func icon(on: Bool) -> String {
         switch self {
-        case .today: return "HomeOutline"
-        case .sleep: return "BedtimeOutline"
-        case .trends: return "TrendingUp"
-        case .live: return "FavoriteBorder"
-        case .settings: return "SettingsOutline"
-        case .train: return "TrainDumbbell"
+        case .today: return on ? "house.fill" : "house"
+        case .sleep: return on ? "moon.fill" : "moon"
+        case .trends: return "chart.line.uptrend.xyaxis"
+        case .live: return on ? "heart.fill" : "heart"
+        case .settings: return on ? "gearshape.fill" : "gearshape"
+        case .train: return on ? "dumbbell.fill" : "dumbbell"
         }
     }
     var label: String {
@@ -71,7 +72,8 @@ struct TupBar: View {
                     VStack(spacing: 0) {
                         UnevenRoundedRectangle(bottomLeadingRadius: 3, bottomTrailingRadius: 3).fill(Palette.accent)
                             .frame(width: 24, height: 3).scaleEffect(x: on ? 1 : 0.001).padding(.bottom, 8)
-                        TIcon(tab.icon, 21, on ? Palette.textPrimary : Palette.textSecondary)
+                        Image(systemName: tab.icon(on: on)).font(.system(size: 19, weight: on ? .semibold : .regular)).foregroundStyle(on ? Palette.textPrimary : Palette.textSecondary)
+                            .frame(height: 22).accessibilityHidden(true)
                         Text(tab.label).nt(NT(size: 11, weight: on ? .semibold : .medium), on ? Palette.textPrimary : Palette.textSecondary).lineLimit(1)
                             .padding(.top, 4).padding(.bottom, 8)
                     }

@@ -16,6 +16,8 @@ struct TrendsDetailPage: View {
             switch route {
             case .figure(let f): FigurePage(f: f, all: data?.of(f) ?? [:], today: today, loading: data == nil)
             case .strong: StrongPage(m: m)
+            case .zones: ZonesPage(m: m)
+            case .load: LoadPage(b: data?.body)
             case .still: StillPage(m: m, today: today)
             case .energy: EnergyPage(m: m, today: today)
             case .bodyAge: BodyAgePage(m: m, today: today)
@@ -149,6 +151,128 @@ private struct FigurePage: View {
         for p in off { ctx.fill(dot(CGPoint(x: x(p.i), y: y(p.v)), 4), with: .color(Palette.statusWarning)) }
         ctx.fill(dot(last, 5 * (1 + 1.2 * pulse)), with: .color(Palette.textPrimary.opacity(0.35 * (1 - pulse))))
         ctx.fill(dot(last, 5), with: .color(Palette.textPrimary))
+    }
+}
+
+// MARK: - Heart zones
+
+private struct ZonesPage: View {
+    let m: TrendsMinutes?
+    private static let uses = ["tuup_le_z1_for", "tuup_le_z2_for", "tuup_le_z3_for", "tuup_le_z4_for", "tuup_le_z5_for"]
+    private static let feels = ["tuup_le_z1_feel", "tuup_le_z2_feel", "tuup_le_z3_feel", "tuup_le_z4_feel", "tuup_le_z5_feel"]
+
+    /// Minutes that count as effort: zones 2 to 5.
+    private func effort(_ z: [Int]?) -> Int? { z.map { $0.dropFirst().reduce(0, +) } }
+
+    var body: some View {
+        Page(T("tuup_tr_zones"), T("tuup_tr_7_days")) {
+            if let m, let sum = m.zoneSum(7) { full(m, sum) } else { PageEmpty("Favorite", Palette.metricRose, loading: m == nil, T("tuup_tr_need_heart")) }
+        }
+    }
+
+    @ViewBuilder private func full(_ m: TrendsMinutes, _ sum: [Int]) -> some View {
+        TCard { ZoneRows(minutes: sum, before: m.zonesBefore, zones: m.zoneSet) }
+        TCard {
+            CardHead(T("tuup_tr_per_day")) { Note(T("tuup_tr_zones_2_up")) }.padding(.bottom, 12)
+            let days = Array(m.zones.suffix(7))
+            let top = CGFloat(max(30, days.compactMap { effort($0.value) }.max() ?? 0))
+            Reveal(ms: 800) { t in
+                HStack(spacing: 0) {
+                    ForEach(Array(days.enumerated()), id: \.offset) { i, d in column(d.day, d.value, now: i == days.count - 1, top, t) }
+                }
+            }
+        }
+        TCard {
+            CardHead(T("tuup_tr_last_weeks")) { Note(T("tuup_tr_zones_2_up")) }.padding(.bottom, 6)
+            let weeks = (0...3).map { m.zoneSum(7, back: 7 * $0) }
+            let top = CGFloat(max(1, weeks.compactMap(effort).max() ?? 0))
+            ForEach(0..<4, id: \.self) { i in
+                HStack(spacing: 0) {
+                    Text(i == 0 ? T("tuup_tr_this_week") : i == 1 ? T("tuup_tr_last_week") : T("tuup_tr_weeks_ago", i)).nt(.subhead, i == 0 ? Palette.textPrimary : Palette.textSecondary)
+                        .lineLimit(1).minimumScaleFactor(0.8).frame(width: 104, alignment: .leading)
+                    stack(weeks[i], top)
+                    Text(effort(weeks[i]).map { spanShort($0) } ?? "\u{2013}").nt(.bodyNumber).lineLimit(1).minimumScaleFactor(0.8).frame(width: 66, alignment: .trailing)
+                }.frame(height: 38)
+            }
+        }
+        TCard {
+            CardHead(T("tuup_tr_zones_for")).padding(.bottom, 4)
+            ForEach(Array((1...5).reversed()), id: \.self) { z in
+                if z < 5 { RowLine() }
+                HStack(spacing: 12) {
+                    ZoneMark(zone: z, size: 24)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(T(Self.uses[z - 1])).nt(NT.subhead.bold()).fixedSize(horizontal: false, vertical: true)
+                        Text(T(Self.feels[z - 1])).nt(.caption, Palette.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                }.padding(.vertical, 6).frame(minHeight: 52)
+            }
+        }
+    }
+
+    private func column(_ day: String, _ z: [Int]?, now: Bool, _ top: CGFloat, _ t: CGFloat) -> some View {
+        let total = effort(z)
+        return VStack(spacing: 7) {
+            Caption(total.map(String.init) ?? "\u{2013}", now ? Palette.textPrimary : Palette.textSecondary, bold: true)
+            VStack(spacing: 2) {
+                if let z, (total ?? 0) > 0 {
+                    ForEach(Array((1...4).reversed()), id: \.self) { i in
+                        if z[i] > 0 { RoundedRectangle(cornerRadius: 4).fill(Palette.hrZoneColor(i + 1)).frame(width: 26, height: max(3, 92 * CGFloat(z[i]) / top * t)) }
+                    }
+                } else { RoundedRectangle(cornerRadius: 2).fill(Palette.surfaceInset).frame(width: 26, height: 4) }
+            }.frame(height: 100, alignment: .bottom)
+            Caption(dayLetter(dayDate(day)), now ? Palette.textPrimary : Palette.textSecondary, bold: now)
+        }.frame(maxWidth: .infinity)
+    }
+
+    /// A week as one bar, a colour for each zone, on the scale of the fullest week.
+    private func stack(_ z: [Int]?, _ top: CGFloat) -> some View {
+        GeometryReader { g in
+            HStack(spacing: 2) {
+                if let z {
+                    ForEach(1...4, id: \.self) { i in
+                        if z[i] > 0 { RoundedRectangle(cornerRadius: 4).fill(Palette.hrZoneColor(i + 1)).frame(width: max(2, (g.size.width - 8) * CGFloat(z[i]) / top)) }
+                    }
+                }
+            }.frame(height: 10)
+        }.frame(height: 10).accessibilityHidden(true)
+    }
+}
+
+// MARK: - Training load
+
+private struct LoadPage: View {
+    let b: BodyNumbers?
+    @AppStorage(UnitPrefs.effortScaleKey) private var scaleRaw = EffortScale.whoop.rawValue
+
+    private func text(_ v: Double) -> String { UnitFormatter.effortDisplay(v, scale: UnitPrefs.resolveEffortScale(scaleRaw)) }
+
+    var body: some View {
+        Page(T("tuup_tr_load"), T("tuup_tr_7_days")) {
+            if let b, let l = b.load { full(b, l) } else { PageEmpty("TupBolt", Palette.effortColor, loading: b == nil, T("tuup_tr_load_wait")) }
+        }
+    }
+
+    @ViewBuilder private func full(_ b: BodyNumbers, _ l: DayMetrics.Load) -> some View {
+        let week = b.effort.suffix(7)
+        TCard {
+            HStack(alignment: .bottom) {
+                Labelled(T("tuup_tr_load_vs"), "\(l.pct)%", size: 44)
+                Spacer(minLength: 8)
+                Text(loadWord(l)).nt(.headline, loadTint(l))
+            }
+            LoadBar(load: l).padding(.top, 16).padding(.bottom, 8)
+            Caption(T("tuup_tr_load_range", DayMetrics.Load.easing, DayMetrics.Load.heavy))
+        }
+        ThreeFacts([
+            Fact(name: T("tuup_tr_7_days"), value: text(l.week)), Fact(name: T("tuup_tr_28_days"), value: text(l.month)),
+            Fact(name: T("tuup_tr_highest"), value: text(week.compactMap(\.value).max() ?? 0)),
+        ])
+        TCard {
+            CardHead(T("tuup_tr_load_days")).padding(.bottom, 14)
+            WeekColumns(bars: week.map { WeekBar(label: dayLetter(dayDate($0.day)), value: $0.value, text: $0.value.map(text), color: Palette.effortColor, today: false) })
+        }
+        TCard { Text(T("tuup_tr_load_say")).nt(.subhead).fixedSize(horizontal: false, vertical: true) }
     }
 }
 
@@ -500,21 +624,22 @@ private struct BodyAgePage: View {
     @ViewBuilder private func full(_ b: BodyAgeRead) -> some View {
         let body = whole(b.result.body)
         let real = whole(b.result.real)
+        let settling = b.settling
         ZStack {
-            TreeRings(age: body, real: real)
+            if let settling { SettlingRing(nights: settling, size: 200) } else { TreeRings(age: body, real: real) }
             VStack(spacing: 0) {
-                CountUp(Double(body), .number(44))
-                Text(T("tuup_tr_years")).nt(NT.subhead.bold(), purple)
+                CountUp(Double(settling ?? body), .number(44))
+                Text(settling != nil ? T("tuup_tr_of_nights", TrendsMath.bodyAgeNights) : T("tuup_tr_years")).nt(NT.subhead.bold(), purple)
             }
         }.frame(maxWidth: .infinity).frame(height: 268)
-        if let n = b.settling { LearningCard(nights: n, need: TrendsMath.bodyAgeNights, note: T("tuup_cal_age")) }
+        if let n = settling { LearningCard(nights: n, need: TrendsMath.bodyAgeNights, note: T("tuup_cal_age")) }
         let gap = body - real
         let moved = b.history.count < 2 ? nil : ((b.result.body - b.history[b.history.count - 2].age) * 10).rounded() / 10
-        ThreeFacts([
+        if settling == nil { ThreeFacts([
             Fact(name: T("tuup_tr_real_age"), value: "\(real)"),
             Fact(name: T("tuup_tr_difference"), value: gap == 0 ? "0" : signed(Double(gap)), unit: T(abs(gap) == 1 ? "tuup_tr_year" : "tuup_tr_years"), color: tint(Double(gap))),
             Fact(name: T("tuup_tr_this_month"), value: moved.map { $0 == 0 ? "0" : signed($0, oneDecimal) } ?? "\u{2013}", color: moved.flatMap(tint)),
-        ])
+        ]) }
         if profile.age == 30 && profile.weightKg == 75 && profile.heightCm == 178 {
             TCard { DotLine(color: Palette.statusWarning, text: T("tuup_tr_check_profile")) }
         }
@@ -527,7 +652,7 @@ private struct BodyAgePage: View {
                 FactorRow(f: f, value: value(f.key, b), share: f.years / top)
             }
         }
-        if b.history.count >= 2 {
+        if settling == nil && b.history.count >= 2 {
             TCard {
                 CardHead(T("tuup_tr_n_months", b.history.count)) { Note(T("tuup_tr_age_note")) }.padding(.bottom, 14)
                 let word = T("tuup_tr_real_age_n", real)

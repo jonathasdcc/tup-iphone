@@ -47,6 +47,7 @@ object SafeCopy {
 
     internal var tokens: (Context) -> String = { DriveAuth.silently(it, BackupSyncPrefs.email(it)) }
     internal var forget: (Context, String) -> Unit = DriveAuth::forget
+    internal var readAgainMs = 2_000L
     internal var base = "https://www.googleapis.com"
 
     fun look(place: CopyPlace, auto: Boolean, lastOk: Long, everyDays: Int, problem: CopyProblem?, now: Long): CopyLook = when {
@@ -128,8 +129,13 @@ object SafeCopy {
                 val out = listOf("rwt", "wt").firstNotNullOfOrNull { mode -> runCatching { resolver.openOutputStream(uri, mode) }.getOrNull() }
                     ?: throw CopyStop(CopyProblem.GONE)
                 out.use { o -> file.inputStream().use { it.copyTo(o) } }
-                val back = resolver.openInputStream(uri) ?: throw CopyStop(CopyProblem.GONE)
-                if (fingerprint(back) != fingerprint(file.inputStream())) throw CopyStop(CopyProblem.SERVER, "written different")
+                val sent = fingerprint(file.inputStream())
+                // A cloud app takes the file in a moment after it is closed, so an older answer is asked again.
+                val same = (0..5).any { n ->
+                    if (n > 0) Thread.sleep(readAgainMs)
+                    fingerprint(resolver.openInputStream(uri) ?: throw CopyStop(CopyProblem.GONE)) == sent
+                }
+                if (!same) throw CopyStop(CopyProblem.SERVER, "written different")
             } catch (_: SecurityException) { throw CopyStop(CopyProblem.GONE) } catch (_: FileNotFoundException) { throw CopyStop(CopyProblem.GONE) }
         }
     }

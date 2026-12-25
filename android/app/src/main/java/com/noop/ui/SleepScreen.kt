@@ -37,6 +37,8 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -252,7 +254,14 @@ fun SleepScreen(
     // `sleeps` in place WITHOUT touching `days`, so it must not reset the browse — keeping the
     // user on the night they just edited. (#160)
     var nightOffset by remember { mutableIntStateOf(0) }
-    LaunchedEffect(days, vm.activeStrapId) {
+    // A nap opens the sheet that My day opens, which edits and removes it; this screen then reads the day again.
+    var openNap by remember { mutableStateOf<SleepSession?>(null) }
+    openNap?.let { NapSheet(vm, it) { openNap = null } }
+    val dayEdits by vm.dayEdits.collectAsStateWithLifecycle()
+    var editsRead by remember { mutableIntStateOf(dayEdits) }
+    LaunchedEffect(days, vm.activeStrapId, dayEdits) {
+        val stay = dayEdits != editsRead
+        editsRead = dayEdits
         loadedSleepDays = null
         val strap = vm.activeStrapId
         val loaded = runCatching {
@@ -281,7 +290,7 @@ fun SleepScreen(
         }.getOrDefault(emptyList())
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         sleeps = loaded
-        nightOffset = 0
+        if (!stay) nightOffset = 0
         loadedSleepDays = days
         loadedSleepStrap = strap
     }
@@ -577,7 +586,7 @@ fun SleepScreen(
                         key in gone -> null
                         else -> edited[key] ?: row
                     }
-                }
+                }.let(com.noop.analytics.SleepSessionDedup::withoutInner)
                 if (plan.dropped.isNotEmpty()) {
                     sleepUndo = SleepUndoState(plan.dropped, fromEdit = true)
                 }
@@ -823,6 +832,7 @@ fun SleepScreen(
                 onUpdateTimes = onUpdateTimes,
                 onDeleteSession = onDeleteSession,
                 napBlocks = night?.napBlocks ?: emptyList(),
+                onOpenNap = { openNap = it },
                 habitualMidsleepSec = habitualMidsleep,
                 motionEpochs = night?.groupMotion ?: emptyList(),
                 groupStages = night?.groupStages,
@@ -1276,6 +1286,7 @@ private fun Hero(
     onUpdateTimes: (SleepSession, Long, Long) -> Unit = { _, _, _ -> },
     onDeleteSession: (SleepSession) -> Unit = {},
     napBlocks: List<SleepSession> = emptyList(),
+    onOpenNap: (SleepSession) -> Unit = {},
     // The LEARNED habitual midsleep the engine threaded into the daily total, passed to the main-night
     // selector so the "why this is your main sleep" reason matches the block the hero shows — for a
     // shift/late sleeper too. null = cold-start band. Mirrors iOS SleepView.habitualMidsleepSec. (C1)
@@ -1452,7 +1463,8 @@ private fun Hero(
             // the stagingSparse flag alone fires on one long motion dropout at any night length. The rule
             // and its reasoning live in [stageSparseNoteApplies]. A nil flag (imported / pre-migration
             // block) is never itself a flag. Mirrors iOS SleepView.stageShowsIncompleteNote.
-            if (stageSparseNoteApplies(anyBlockStagingSparse(dayBlocks), s.asleep)) {
+            // Tup: times the person set are not a night read short, so it is not doubted.
+            if (!dayBlocks.all { it.userEdited } && stageSparseNoteApplies(anyBlockStagingSparse(dayBlocks), s.asleep)) {
                 SleepIncompleteNote()
             }
             // #1716 — a device-provided hypnogram assembled from records that never all arrived leaves a
@@ -1489,8 +1501,7 @@ private fun Hero(
                 main = session,
                 mainMin = mainMin,
                 naps = napBlocks,
-                onEditNapTimes = onUpdateTimes,
-                onDeleteNap = onDeleteSession,
+                onOpenNap = onOpenNap,
                 habitualMidsleepSec = habitualMidsleepSec,
                 activeIsOura = activeIsOura,
             )
@@ -1509,13 +1520,10 @@ private fun Hero(
 @Composable
 private fun NapsCard(
     main: SleepSession,
-    // The day's MAIN-sleep minutes = the whole main-night's summed DECODED stage minutes (iOS
-    // `night.stages.total`): the bridged group's `sumGroupStages` or the single block's own decoded
-    // stages. Computed by the caller. NOT `main`'s own window — that undercounts a bridged night.
+    // The night's minutes asleep, of the whole bridged night, as on the card above.
     mainMin: Double,
     naps: List<SleepSession>,
-    onEditNapTimes: (SleepSession, Long, Long) -> Unit,
-    onDeleteNap: (SleepSession) -> Unit,
+    onOpenNap: (SleepSession) -> Unit,
     // The LEARNED habitual midsleep, fed to the main-night selector so the "why this is your main sleep"
     // reason matches the block the hero shows. null = cold-start band. Mirrors iOS SleepView. (C1)
     habitualMidsleepSec: Long? = null,
@@ -1523,39 +1531,54 @@ private fun NapsCard(
     activeIsOura: Boolean = false,
 ) {
     val napMin = naps.sumOf(::napAsleepMinutes)
-    NoopCard(padding = Metrics.space14, tint = Palette.restColor) {
-        Column(verticalArrangement = Arrangement.spacedBy(Metrics.space12)) {
-            Text(uiString(R.string.l10n_sleep_screen_daytime_sleep_871c03ca), style = NoopType.overline, color = Palette.textTertiary)
-            Text(uiString(R.string.l10n_sleep_screen_naps_2f83e350), style = NoopType.subhead, color = Palette.textPrimary)
-            if (naps.isNotEmpty()) {
-                // Main / Nap(s) / Total split — only meaningful once a nap exists. Total = main + naps.
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    NapSummaryCell("Main sleep", durationText(mainMin), Modifier.weight(1f))
-                    NapSummaryCell("Nap(s)", durationText(napMin), Modifier.weight(1f))
-                    NapSummaryCell("Total", durationText(mainMin + napMin), Modifier.weight(1f))
-                }
+    NoopCard(padding = 0.dp, tint = Palette.restColor) {
+        Column(Modifier.padding(start = Metrics.cardPadding, end = Metrics.cardPadding, top = Metrics.cardPadding, bottom = 6.dp)) {
+            CardHead(uiString(R.string.tuup_naps_title)) {
+                Note(uiString(R.string.tuup_naps_total))
+                Spacer(Modifier.width(6.dp))
+                Text(spanText(mainMin + napMin), style = NoopType.number(17f), color = Palette.textPrimary)
             }
-            if (naps.isEmpty()) {
-                Text(
-                    uiString(R.string.l10n_sleep_screen_no_naps_recorded_for_this_day_b17c148f),
-                    style = NoopType.caption,
-                    color = Palette.textTertiary,
-                )
-            } else {
-                naps.forEachIndexed { i, nap ->
-                    NapRow(nap, onEditNapTimes, onDeleteNap)
-                    if (i < naps.lastIndex) {
-                        Box(Modifier.fillMaxWidth().height(Metrics.divider).background(Palette.hairline))
-                    }
-                }
+            Spacer(Modifier.height(12.dp))
+            SharedBar(mainMin, napMin)
+            Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 10.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                BarShare(Palette.restColor, uiString(R.string.tuup_naps_night), mainMin)
+                BarShare(Palette.restColor.copy(alpha = NAP_ALPHA), uiString(R.string.tuup_naps_title), napMin)
             }
-            // Provenance (C4) + the "why this is your main sleep" explainer (C1). The badge names the REAL
-            // per-day merge winner; the info affordance reveals the foundation reason for the pick. Mirrors
-            // iOS SleepView.mainSleepFooter. (spec 2026-06-20 C1/C4)
-            Box(Modifier.fillMaxWidth().height(Metrics.divider).background(Palette.hairline))
+            RowLine()
+            Spacer(Modifier.height(5.dp))
+            naps.forEach { nap -> NapEventRow(nap) { onOpenNap(nap) } }
+            Spacer(Modifier.height(5.dp))
+            RowLine()
             MainSleepFooter(main = main, naps = naps, habitualMidsleepSec = habitualMidsleepSec, activeIsOura = activeIsOura)
         }
     }
+}
+
+/** The naps beside the night: the same blue, quieter. */
+private const val NAP_ALPHA = 0.45f
+
+/** The day's sleep as one bar: the night, then the naps. */
+@Composable
+private fun SharedBar(night: Double, naps: Double) {
+    val shown = rememberReveal(900)
+    val blue = Palette.restColor
+    Canvas(Modifier.fillMaxWidth().height(8.dp).clearAndSetSemantics {}) {
+        val gap = 3.dp.toPx()
+        val r = androidx.compose.ui.geometry.CornerRadius(size.height / 2)
+        val whole = (night + naps).takeIf { it > 0 } ?: return@Canvas
+        val first = (size.width - gap) * (night / whole).toFloat()
+        drawRoundRect(blue, size = androidx.compose.ui.geometry.Size(first * shown, size.height), cornerRadius = r)
+        drawRoundRect(blue.copy(alpha = NAP_ALPHA), Offset(first + gap, 0f), androidx.compose.ui.geometry.Size((size.width - first - gap) * shown, size.height), r)
+    }
+}
+
+@Composable
+private fun BarShare(color: Color, name: String, minutes: Double) = Row(verticalAlignment = Alignment.CenterVertically) {
+    Box(Modifier.size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(color))
+    Spacer(Modifier.width(7.dp))
+    Note(name)
+    Spacer(Modifier.width(6.dp))
+    Text(spanText(minutes), style = NoopType.bodyNumber, color = Palette.textPrimary)
 }
 
 /**
@@ -1708,16 +1731,20 @@ internal fun stageSparseNoteApplies(
  *  ("slept 8h, shows 1h"). Honest + actionable. Mirrors iOS SleepView.stageIncompleteNote. */
 @Composable
 private fun SleepIncompleteNote() {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.Top,
-        modifier = Modifier.padding(horizontal = 2.dp),
+    var open by remember { mutableStateOf(false) }
+    Column(
+        Modifier.fillMaxWidth().clip(CardShape(Metrics.cardRadius)).background(Palette.surfaceRaised)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button) { open = !open }.padding(horizontal = Metrics.cardPadding, vertical = 12.dp),
     ) {
-        SourceBadge(text = uiString(R.string.l10n_sleep_screen_may_be_incomplete_7230dc27), tint = Palette.statusWarning)
-        Text(
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Palette.statusWarning))
+            Spacer(Modifier.width(10.dp))
+            Note(uiString(R.string.tuup_night_short), Modifier.weight(1f))
+            Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null, tint = Palette.textTertiary, modifier = Modifier.size(20.dp))
+        }
+        if (open) Text(
             uiString(R.string.l10n_sleep_screen_little_motion_was_recorded_over_f061b7e4),
-            style = NoopType.caption,
-            color = Palette.textTertiary,
+            Modifier.padding(top = 8.dp), style = NoopType.footnote, color = Palette.textSecondary,
         )
     }
 }
@@ -1777,32 +1804,19 @@ private fun MainSleepFooter(
     val (sourceText, sourceTint) =
         if (base.first == "On-device" && activeIsOura) "Oura" to Palette.restColor else base
     var showWhy by remember(main.startTs) { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(Metrics.space10)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SourceBadge(text = sourceText, tint = sourceTint)
-            Spacer(Modifier.weight(1f))
-            if (reason != null) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    modifier = Modifier
-                        .clickable { showWhy = !showWhy }
-                        .semantics { contentDescription = uiString(R.string.l10n_sleep_screen_why_this_is_your_main_sleep_71efd756) },
-                ) {
-                    Icon(
-                        Icons.Filled.Info,
-                        contentDescription = null,
-                        tint = Palette.restColor,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Text(uiString(R.string.l10n_sleep_screen_why_this_sleep_ab42b016), style = NoopType.footnote, color = Palette.restColor)
-                }
-            }
-        }
-        if (showWhy && reason != null) {
-            Text(uiString(R.string.l10n_sleep_screen_about_your_main_sleep_1da8a640), style = NoopType.subhead, color = Palette.textPrimary)
-            Text(reason, style = NoopType.footnote, color = Palette.textSecondary)
-        }
+    val label = uiString(R.string.l10n_sleep_screen_why_this_is_your_main_sleep_71efd756)
+    Row(
+        Modifier.fillMaxWidth().clickable(role = androidx.compose.ui.semantics.Role.Button) { showWhy = !showWhy }.heightIn(min = 46.dp)
+            .semantics(mergeDescendants = true) { contentDescription = label },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Note(uiString(R.string.tuup_naps_why), Modifier.weight(1f))
+        Icon(if (showWhy) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null, tint = Palette.textTertiary, modifier = Modifier.size(20.dp))
+    }
+    if (showWhy) Column(Modifier.padding(bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(Metrics.space10)) {
+        if (reason != null) Text(reason, style = NoopType.footnote, color = Palette.textSecondary)
+        Text(uiString(R.string.tuup_naps_wrong), style = NoopType.footnote, color = Palette.textSecondary)
+        SourceBadge(text = sourceText, tint = sourceTint)
     }
 }
 
@@ -1834,159 +1848,9 @@ internal fun mainSleepReasonText(blocks: List<SleepSession>, habitualMidsleepSec
     }
 }
 
-/** One Main / Nap(s) / Total cell: an overline label over a duration number. (#518) */
 /** Time really asleep in a nap, the figure that counts toward the sleep debt; its span where nothing was staged. */
 internal fun napAsleepMinutes(nap: SleepSession): Double =
     decodedAsleepMinutes(nap.stagesJSON, nap.effectiveStartTs).takeIf { it > 0 } ?: ((nap.endTs - nap.effectiveStartTs) / 60.0)
-
-@Composable
-private fun NapSummaryCell(label: String, value: String, modifier: Modifier = Modifier) {
-    Column(modifier = modifier) {
-        Text(label, style = NoopType.overline, color = Palette.textTertiary)
-        Text(value, style = NoopType.captionNumber, color = Palette.textPrimary)
-    }
-}
-
-/** One nap row: its clock window + duration, with the SAME edit (re-pick start then end) and delete
- *  affordances main sleep uses, keyed on the nap's own immutable (deviceId, startTs). The edit reuses
- *  the night-edit picker pattern (bed time-of-day on the nap's own day, then a wake time-only derived
- *  to the first instant after that start) so a nap can't be re-bucketed onto the wrong day. (#508/#518) */
-@Composable
-private fun NapRow(
-    nap: SleepSession,
-    onEditNapTimes: (SleepSession, Long, Long) -> Unit,
-    onDeleteNap: (SleepSession) -> Unit,
-) {
-    val context = LocalContext.current
-    var editingStart by remember(nap.startTs) { mutableStateOf(false) }
-    var editingEnd by remember(nap.startTs) { mutableStateOf(false) }
-    var pendingStart by remember(nap.startTs) { mutableStateOf(0L) }
-    // C1 — "why this is a nap" explainer: everything other than the chosen main block is logged as a nap,
-    // with the Edit next-step. Inline disclosure (Compose has no anchored popover here); the COPY matches
-    // iOS SleepView.whyPopover(napSuffix:) exactly. (spec 2026-06-20)
-    var showWhy by remember(nap.startTs) { mutableStateOf(false) }
-    val napIs24h = ClockPrefs.uses24Hour(LocalContext.current)   // #1821
-    val window = "${clockTimeLabel(nap.effectiveStartTs, napIs24h)} - ${clockTimeLabel(nap.endTs, napIs24h)}"
-    val durMin = napAsleepMinutes(nap)
-    Column(verticalArrangement = Arrangement.spacedBy(Metrics.space10)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // A11Y: the row's readable label lives on the NON-actionable leading content (decorative
-            // icon + window/duration text) as a single merged node, so the three action IconButtons
-            // below stay individually focusable with their own contentDescriptions (TalkBack-reachable).
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .semantics(mergeDescendants = true) {
-                        contentDescription = uiString(R.string.l10n_sleep_screen_nap_window_durationtext_durmin_bbc35167, window, durationText(durMin))
-                    },
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Icons.Filled.Bedtime, contentDescription = null, tint = Palette.restColor, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(Metrics.space10))
-                Column {
-                    Text(window, style = NoopType.body, color = Palette.textPrimary)
-                    Text(durationText(durMin), style = NoopType.overline, color = Palette.textTertiary)
-                }
-            }
-            // Each action gets a 48dp IconButton touch target and keeps its own contentDescription.
-            IconButton(onClick = { showWhy = !showWhy }) {
-                Icon(
-                    Icons.Filled.Info,
-                    contentDescription = uiString(R.string.l10n_sleep_screen_why_this_is_logged_as_a_83ed7c06),
-                    tint = Palette.restColor,
-                    modifier = Modifier.size(18.dp),
-                )
-            }
-            IconButton(onClick = { editingStart = true }) {
-                Icon(
-                    Icons.Filled.Edit,
-                    contentDescription = if (nap.userEdited) "Edit nap times (edited)" else "Edit nap times",
-                    tint = Palette.restColor,
-                    modifier = Modifier.size(18.dp),
-                )
-            }
-            IconButton(onClick = { onDeleteNap(nap) }) {
-                Icon(
-                    Icons.Filled.DeleteOutline,
-                    contentDescription = uiString(R.string.l10n_sleep_screen_delete_this_nap_1adf0a3f),
-                    tint = Palette.textTertiary,
-                    modifier = Modifier.size(18.dp),
-                )
-            }
-        }
-        if (showWhy) {
-            Text(uiString(R.string.l10n_sleep_screen_about_this_nap_e2719b9b), style = NoopType.subhead, color = Palette.textPrimary)
-            Text(
-                uiString(R.string.l10n_sleep_screen_logged_as_a_nap_wrong_tap_4285d23e),
-                style = NoopType.footnote,
-                color = Palette.textTertiary,
-            )
-        }
-    }
-
-    // Edit step 1 — nap START time-of-day, kept on the nap's own calendar day (only the hour/minute move).
-    if (editingStart) {
-        val startCal = Calendar.getInstance().apply { timeInMillis = nap.effectiveStartTs * 1000L }
-        DisposableEffect(Unit) {
-            val dialog = TimePickerDialog(
-                context,
-                { _, h, m ->
-                    val cal = Calendar.getInstance().apply {
-                        timeInMillis = nap.effectiveStartTs * 1000L
-                        set(Calendar.HOUR_OF_DAY, h); set(Calendar.MINUTE, m)
-                        set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-                    }
-                    // #940 guard 1: the time-only picker keeps the nap's own calendar day, so rolling the
-                    // start EARLIER across midnight (00:20 -> 23:50) lands it in the future. Snap the date
-                    // back a day for the previous evening, exactly like the Add-nap path (no wake rule:
-                    // a nap start after the night's wake is normal). Without this the future window was
-                    // clamped to null downstream and the whole edit was silently dropped.
-                    pendingStart = SleepEditGuard.autoCorrectedBed(
-                        previousBedTs = nap.effectiveStartTs,
-                        candidateBedTs = cal.timeInMillis / 1000L,
-                        originalWakeTs = null,
-                        nowTs = System.currentTimeMillis() / 1000L,
-                    )
-                    editingStart = false
-                    editingEnd = true
-                },
-                startCal.get(Calendar.HOUR_OF_DAY), startCal.get(Calendar.MINUTE), true,
-            ).apply { setTitle("Nap started") }
-            dialog.setOnDismissListener { editingStart = false }
-            dialog.show()
-            onDispose { runCatching { dialog.dismiss() } }
-        }
-    }
-
-    // Edit step 2 — nap END time-only; its day DERIVED as the first instant strictly after the chosen
-    // start (within 24h), mirroring the wake-edit cross-day constraint so a nap stays on the right day.
-    if (editingEnd && pendingStart > 0L) {
-        val endCal = Calendar.getInstance().apply { timeInMillis = nap.endTs * 1000L }
-        DisposableEffect(Unit) {
-            val dialog = TimePickerDialog(
-                context,
-                { _, h, m ->
-                    val cal = Calendar.getInstance().apply {
-                        timeInMillis = pendingStart * 1000L
-                        set(Calendar.HOUR_OF_DAY, h); set(Calendar.MINUTE, m)
-                        set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-                        if (timeInMillis / 1000L <= pendingStart) add(Calendar.DAY_OF_MONTH, 1)
-                    }
-                    onEditNapTimes(nap, pendingStart, cal.timeInMillis / 1000L)
-                    editingEnd = false
-                    pendingStart = 0L
-                },
-                endCal.get(Calendar.HOUR_OF_DAY), endCal.get(Calendar.MINUTE), true,
-            ).apply { setTitle("Nap ended") }
-            dialog.setOnDismissListener { editingEnd = false }
-            dialog.show()
-            onDispose { runCatching { dialog.dismiss() } }
-        }
-    }
-}
 
 /** 90 s display floor for the stage rows — rows tolerate fine texture, so 90 s, not the staircase's 300 s. */
 private const val STAGE_ROW_SMOOTH_SEC = 90.0

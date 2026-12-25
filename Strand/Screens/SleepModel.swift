@@ -451,7 +451,14 @@ extension SleepModel {
             if m < 12 * 60 { m += 24 * 60 }   // wrap evening onsets into one continuous scale
             return m
         }
-        let mins = sleeps.map(bedMinutes)
+        // Tup: one bedtime per night. Naps counted as bedtimes, and one afternoon asleep took the score to 0.
+        // A day whose longest sleep is shorter than three hours had a nap, not a night.
+        func length(_ s: CachedSleepSession) -> Int { s.endTs - s.effectiveStartTs }
+        let mins = Dictionary(grouping: sleeps) { cal.startOfDay(for: Date(timeIntervalSince1970: TimeInterval($0.endTs))) }
+            .sorted { $0.key < $1.key }
+            .compactMap { _, day in day.max { length($0) < length($1) } }
+            .filter { length($0) >= 3 * 3_600 }
+            .map(bedMinutes)
         guard mins.count >= 3 else { return (nil, nil, nil, []) }
         var scores: [Double] = []
         for i in mins.indices {

@@ -3195,7 +3195,7 @@ class WhoopRepository(
                 }
             }
             for ((day, comp) in computedByDay) if (day !in importedByDay) out.addAll(comp)
-            return out
+            return com.noop.analytics.SleepSessionDedup.withoutInner(out)
         }
 
         /** How much of a night this session's stages actually describe: 2 = covers its span, 1 = present

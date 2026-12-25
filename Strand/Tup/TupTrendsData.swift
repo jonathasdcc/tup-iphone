@@ -75,6 +75,9 @@ struct BodyAgeRead {
 struct TrendsMinutes {
     /// The last 28 days, oldest first; nil where the strap has no heart rate.
     let strong: [(day: String, value: DayMetrics.Strong?)]
+    /// Minutes in heart zones 1 to 5 over the same days.
+    let zones: [(day: String, value: [Int]?)]
+    let zoneSet: HRZoneSet
     let still: DayMetrics.Still?
     let stillWeek: [(day: String, value: Int?)]
     let night: DayMetrics.Night?
@@ -84,6 +87,25 @@ struct TrendsMinutes {
 
     func strongWeek(_ back: Int) -> [DayMetrics.Strong?] { strong.dropLast(7 * back).suffix(7).map(\.value) }
     var energyToday: DayEnergy.Day? { energy.last?.value }
+
+    /// Zone minutes added up over `count` days ending `back` days ago; nil without any heart rate.
+    func zoneSum(_ count: Int, back: Int = 0) -> [Int]? {
+        let days = zones.dropLast(back).suffix(count).compactMap(\.value)
+        return days.isEmpty ? nil : (0..<5).map { z in days.reduce(0) { $0 + $1[z] } }
+    }
+
+    /// The seven days before these, once enough of them are known to compare with.
+    var zonesBefore: [Int]? { zones.dropLast(7).suffix(7).filter { $0.value != nil }.count >= 4 ? zoneSum(7, back: 7) : nil }
+}
+
+/// Figures the app already kept, but only deep in Settings.
+struct BodyNumbers {
+    /// Effort of the last 28 finished days, oldest first.
+    let effort: [(day: String, value: Double?)]
+    let load: DayMetrics.Load?
+    let calories: [String: Double]
+    let vo2: [Double]
+    let signs: [HealthSigns.Reading]
 }
 
 struct TrendsData {
@@ -94,6 +116,7 @@ struct TrendsData {
     let helpDays: Int
     let helpers: [Helper]
     let habits: [MorningCheck.Habit]
+    let body: BodyNumbers
     var minutes: TrendsMinutes?
     var isEmpty: Bool { figures.values.allSatisfy(\.isEmpty) && effort.isEmpty }
     func of(_ f: Figure) -> [String: Double] { figures[f] ?? [:] }
@@ -319,6 +342,9 @@ enum TrendsMath {
         let rest = await series("sleep_performance")
         let sessions = await repo.allSleepSessions()
         let journal = await repo.journalEntries()
+        let calories = await repo.exploreSeries(key: "energy_kcal", source: "my-whoop")
+        let vo2 = await repo.exploreSeries(key: "vo2max_est", source: "my-whoop").map(\.value)
+        let own = Set(repo.vitalRows.filter { $0.source == .noopComputed }.map(\.metric.day))
         let data = await Task.detached(priority: .utility) { () -> TrendsData in
             func pick(_ f: (DailyMetric) -> Double?) -> [String: Double] {
                 var out: [String: Double] = [:]
@@ -346,7 +372,11 @@ enum TrendsMath {
             let habits = MorningCheck.habits(journal, outcome: recovery, today: today)
             let helpers = TrendsMath.helpers(recovery: recovery, sleep: figures[.sleep] ?? [:], bedtime: bed, steps: steps.filter { $0.key != today },
                                              effort: effort.filter { $0.key != today }, habits: habits)
-            return TrendsData(today: today, figures: figures, effort: effort, records: records, helpDays: recovery.count, helpers: helpers, habits: habits)
+            let span = (1...28).reversed().map { DayKey.shift(today, -$0) }.map { (day: $0, value: effort[$0]) }
+            let body = BodyNumbers(effort: span, load: DayMetrics.load(span.map(\.value)),
+                                   calories: Dictionary(calories.filter { $0.day <= today && $0.value > 0 }.map { ($0.day, $0.value) }, uniquingKeysWith: { _, b in b }),
+                                   vo2: vo2, signs: HealthSigns.latest(days: days, today: today, own: own))
+            return TrendsData(today: today, figures: figures, effort: effort, records: records, helpDays: recovery.count, helpers: helpers, habits: habits, body: body)
         }.value
         return Base(data: data, days: days, rest: rest, sessions: sessions)
     }
@@ -370,19 +400,21 @@ enum TrendsMath {
         // The strap can hold days from before the app; they are not this person's record here.
         let first = await BeforeTheApp.start(repo)
         func hidden(_ d: String) -> Bool { first?.hides(d) == true }
-        var strong: [(day: String, value: DayMetrics.Strong?)] = []
+        var byZone: [(day: String, value: [Int]?)] = []
         for back in (0...27).reversed() {
             let d = DayKey.shift(today, -back)
             if hidden(d) {
-                strong.append((d, nil))
+                byZone.append((d, nil))
             } else if back < 7 {
                 let h = heartOf(d)
-                strong.append((d, h.isEmpty ? nil : DayMetrics.strong(h, zones: zones)))
+                byZone.append((d, h.isEmpty ? nil : DayMetrics.zoneMinutes(h, zones: zones)))
             } else {
-                let past = await pastStrong(repo, d, dayStartSec(d), endOf(d), zones)
-                strong.append((d, past))
+                let past = await pastZones(repo, d, dayStartSec(d), endOf(d), zones)
+                byZone.append((d, past))
             }
         }
+        let zoneDays = byZone
+        let strong = zoneDays.map { (day: $0.day, value: $0.value.map { DayMetrics.strong(byZone: $0) }) }
 
         let (start, end) = (dayStartSec(today), endOf(today))
         let moved = await repo.gravitySamplesUnion(from: start, to: end)
@@ -419,7 +451,7 @@ enum TrendsMath {
                 strong: strongDays.count < 14 ? nil : Double(strongDays.reduce(0) { $0 + $1.points }) * 7 / Double(strongDays.count),
                 strength: recent.contains { DayMetrics.isStrength($0.sport) } ? DayMetrics.strengthPerWeek(recent, from: dayStartSec(DayKey.shift(today, -27)), days: 28) : nil)
             return TrendsMinutes(
-                strong: strongDone, still: still, stillWeek: stillDone, night: nights.last?.value,
+                strong: strongDone, zones: zoneDays, zoneSet: zones, still: still, stillWeek: stillDone, night: nights.last?.value,
                 nights: nights.map { n in (n.day, n.value.map { NightPoint(day: n.day, dropPct: $0.dropPct, lowMinute: minuteOf($0.lowSec)) }) },
                 energy: TrendsMath.energyWeek(today: today, now: now, days: days, rest: rest, sessions: sessions, heart: heart, maxHr: zones.maxHR)
                     .map { ($0.day, first?.hides($0.day) == true ? nil : $0.value) },
@@ -437,19 +469,27 @@ enum TrendsMath {
         _ = try? await repo.storeHandle()?.upsertMetricSeries(rows.map { MetricPoint(day: day, key: $0.0, value: $0.1) }, deviceId: Self.source)
     }
 
-    /// A past day is kept until the strap brings more of it or the zones change.
     func pastStrong(_ repo: Repository, _ day: String, _ start: Int, _ end: Int, _ zones: HRZoneSet) async -> DayMetrics.Strong? {
+        await pastZones(repo, day, start, end, zones).map { DayMetrics.strong(byZone: $0) }
+    }
+
+    /// A past day is kept until the strap brings more of it or the zones change.
+    private func pastZones(_ repo: Repository, _ day: String, _ start: Int, _ end: Int, _ zones: HRZoneSet) async -> [Int]? {
         let print = await repo.hrFingerprintUnion(from: start, to: end - 1)
-        let mark = TrendsMath.mark("1|\(print)|\(zones.zones.map(\.lower))")
+        let mark = TrendsMath.mark("2|\(print)|\(zones.zones.map(\.lower))")
         if await saved(repo, day, "strong_mark") == mark {
-            let m = await saved(repo, day, "strong_moderate") ?? -1
-            let v = await saved(repo, day, "strong_vigorous") ?? 0
-            return m < 0 ? nil : DayMetrics.Strong(Int(m), Int(v))
+            if await saved(repo, day, "strong_moderate") ?? -1 < 0 { return nil }
+            var out: [Int] = []
+            for z in 1...5 { out.append(Int(await saved(repo, day, "zone_\(z)") ?? 0)) }
+            return out
         }
         let rows = await repo.hrBuckets(from: start, to: end - 1, bucketSeconds: 60)
-        let s = rows.isEmpty ? nil : DayMetrics.strong(rows, zones: zones)
-        await save(repo, day, [("strong_moderate", s.map { Double($0.moderate) } ?? -1), ("strong_vigorous", Double(s?.vigorous ?? 0)), ("strong_mark", mark)])
-        return s
+        let byZone = rows.isEmpty ? nil : DayMetrics.zoneMinutes(rows, zones: zones)
+        let s = byZone.map { DayMetrics.strong(byZone: $0) }
+        await save(repo, day, (0..<5).map { ("zone_\($0 + 1)", Double(byZone?[$0] ?? 0)) } + [
+            ("strong_moderate", s.map { Double($0.moderate) } ?? -1), ("strong_vigorous", Double(s?.vigorous ?? 0)), ("strong_mark", mark),
+        ])
+        return byZone
     }
 
     private func pastStill(_ repo: Repository, _ day: String, _ start: Int, _ end: Int, _ asleep: [ClosedRange<Int>], _ heart: [HRBucket]) async -> Int? {

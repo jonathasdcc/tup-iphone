@@ -19,17 +19,41 @@ public enum DayMetrics {
         public var points: Int { moderate + 2 * vigorous }
     }
 
-    public static func strong(_ minutes: [HRBucket], zones: HRZoneSet) -> Strong {
-        var moderate = 0
-        var vigorous = 0
+    public static func strong(_ minutes: [HRBucket], zones: HRZoneSet) -> Strong { strong(byZone: zoneMinutes(minutes, zones: zones)) }
+
+    public static func strong(byZone z: [Int]) -> Strong { Strong(z[1] + z[2], z[3] + z[4]) }
+
+    /// Minutes in each heart zone, zone 1 first. Below zone 1 is not counted.
+    public static func zoneMinutes(_ minutes: [HRBucket], zones: HRZoneSet) -> [Int] {
+        var out = [Int](repeating: 0, count: 5)
         for m in minutes {
-            switch zones.zoneNumber(forBPM: m.bpm) {
-            case 2, 3: moderate += 1
-            case 4, 5: vigorous += 1
-            default: break
-            }
+            let z = zones.zoneNumber(forBPM: m.bpm)
+            if z > 0 { out[z - 1] += 1 }
         }
-        return Strong(moderate, vigorous)
+        return out
+    }
+
+    // MARK: - Training load
+
+    /// The last seven days' mean effort against the last 28's. Between `easing` and `heavy` the body keeps up.
+    public struct Load: Equatable, Sendable {
+        public static let easing = 80
+        public static let heavy = 130
+        public let week: Double
+        public let month: Double
+        public var pct: Int { Int((week / month * 100).rounded()) }
+        public var level: Int { pct < Self.easing ? -1 : pct < Self.heavy ? 0 : 1 }
+    }
+
+    public static let loadDays = 14
+
+    /// `effort` holds the finished days of the last 28, oldest first, nil where there is none.
+    public static func load(_ effort: [Double?]) -> Load? {
+        let known = effort.compactMap { $0 }
+        let week = effort.suffix(7).compactMap { $0 }
+        let mean = known.reduce(0, +) / Double(max(known.count, 1))
+        if known.count < loadDays || week.count < 4 || mean <= 0 { return nil }
+        return Load(week: week.reduce(0, +) / Double(week.count), month: mean)
     }
 
     // MARK: - Still time

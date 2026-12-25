@@ -85,7 +85,7 @@ struct RootTabView: View {
         if CommandLine.arguments.contains("--demo-train") { await TrainHub.shared.demo(value("--demo-train")) }
         let pages: [String: TabRoute] = ["recovery": .recovery, "effort": .effort, "health": .health, "stress": .stress, "strong": .trends(.strong), "still": .trends(.still),
                                          "energy": .trends(.energy), "age": .trends(.bodyAge), "night": .trends(.nightHeart), "records": .trends(.records),
-                                         "helps": .trends(.helps), "gymrun": .train(.run), "gymmake": .train(.make), "gymlist": .train(.list), "gymladders": .train(.ladders),
+                                         "helps": .trends(.helps), "zones": .trends(.zones), "load": .trends(.load), "gymrun": .train(.run), "gymmake": .train(.make), "gymlist": .train(.list), "gymladders": .train(.ladders),
                                          "gymmuscles": .train(.muscles), "gymdays": .train(.days), "gymplan": .train(.plan("")), "gymset": .train(.settings), "awards": .awards, "tools": .settings(.tools), "strap": .settings(.strap), "profile": .settings(.profile), "alarm": .settings(.alarm),
                                          "alerts": .settings(.alerts), "personal": .settings(.personal), "look": .settings(.look), "data": .settings(.data), "about": .settings(.about),
                                          "advanced": .settings(.advanced), "learn": .learn(nil), "learnrecovery": .learn(.recovery), "learnstages": .learn(.stages), "chart": .trends(.figure(.hrv)),
@@ -93,6 +93,10 @@ struct RootTabView: View {
                                          "caffeine": .insight(.caffeine), "test": .insight(.test), "cost": .insight(.cost), "links": .insight(.links), "dose": .insight(.dose)]
         try? await Task.sleep(for: .seconds(6))
         if let page = value("--demo-push").flatMap({ pages[$0] }) { tabPaths[selectedTab].append(page) }
+        if let path = value("--demo-import") {
+            try? await Task.sleep(for: .seconds(2))
+            await model.bringHistory(url: URL(fileURLWithPath: path))
+        }
         guard let y = value("--demo-scroll").flatMap(Double.init) else { return }
         try? await Task.sleep(for: .seconds(4))
         func scrolls(_ v: UIView) -> [UIScrollView] { ((v as? UIScrollView).map { [$0] } ?? []) + v.subviews.flatMap(scrolls) }

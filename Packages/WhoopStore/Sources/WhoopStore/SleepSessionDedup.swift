@@ -78,6 +78,20 @@ public enum SleepSessionDedup {
         return isFragment && (overlap > 0 || edgeGapSeconds(a, b) <= nearAdjacentSeconds)
     }
 
+    private static let insideShare = 0.9
+
+    /// Does `inner` lie within the longer `outer`? Its time is already told by the longer one, whoever set it.
+    private static func isInside(_ inner: CachedSleepSession, _ outer: CachedSleepSession) -> Bool {
+        let length = inner.endTs - inner.effectiveStartTs
+        return length < outer.endTs - outer.effectiveStartTs && Double(overlapSeconds(inner, outer)) >= Double(length) * insideShare
+    }
+
+    /// `sessions` without the pieces that lie inside a longer one. Setting the times of a night by hand can leave
+    /// a piece of it behind, marked as set by hand too, and it then showed up as a nap in the middle of the night.
+    public static func withoutInner(_ sessions: [CachedSleepSession]) -> [CachedSleepSession] {
+        sessions.count < 2 ? sessions : sessions.filter { s in !sessions.contains { isInside(s, $0) } }
+    }
+
     /// The canonical preference key (see `dedupe`): higher tuple wins. Shared by `dedupe` and the
     /// at-persist keying (`planBank`) so both adjudicate a night with the IDENTICAL rule.
     static func rankKey(_ s: CachedSleepSession, freshStarts: Set<Int>) -> (Int, Int, Int, Int, Int) {
@@ -91,7 +105,8 @@ public enum SleepSessionDedup {
     /// Collapse overlapping duplicates to one canonical survivor per night, deterministically.
     ///
     /// Canonical preference, highest first:
-    ///   1. `userEdited`: a hand-corrected night is never dropped (matching the engine's existing
+    ///   1. `userEdited`: a hand-corrected night is never dropped, but for a piece that lies
+    ///      inside a longer hand-corrected one (matching the engine's existing
     ///      edited-window upsert guard, where the user's correction always outranks re-detection).
     ///   2. Bank recency: `startTs` in `freshStarts`. The row model has no banked-at column, so
     ///      recency is witnessed by the CALLER passing the keys it banked this pass; the freshly
@@ -110,7 +125,7 @@ public enum SleepSessionDedup {
         var kept: [CachedSleepSession] = []
         var dropped: [CachedSleepSession] = []
         for s in ordered {
-            if !s.userEdited, kept.contains(where: { isDuplicate($0, s) }) {
+            if s.userEdited ? kept.contains(where: { $0.userEdited && isInside(s, $0) }) : kept.contains(where: { isDuplicate($0, s) }) {
                 dropped.append(s)
             } else {
                 kept.append(s)

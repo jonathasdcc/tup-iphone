@@ -1209,23 +1209,6 @@
         }
       }
     },
-    "ios_sl_edit_nap": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit nap times"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Editar horário da soneca"
-          }
-        }
-      }
-    },
     "ios_sl_extra": {
       "extractionState": "manual",
       "localizations": {
@@ -1328,23 +1311,6 @@
         }
       }
     },
-    "ios_sl_main": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Main sleep"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sono principal"
-          }
-        }
-      }
-    },
     "ios_sl_max": {
       "extractionState": "manual",
       "localizations": {
@@ -1375,23 +1341,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mín."
-          }
-        }
-      }
-    },
-    "ios_sl_nap": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Naps"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sonecas"
           }
         }
       }
@@ -1528,23 +1477,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dormido"
-          }
-        }
-      }
-    },
-    "ios_sl_total": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total"
           }
         }
       }
@@ -1895,13 +1827,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings tells you whether your data has a copy, and Tup can make one in iCloud Drive by itself, every day or every week."
+            "value": "Settings tells you whether your data has a copy, and Tup can make one in iCloud Drive by itself, every day or every week. The first screen tells you if it stops."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os Ajustes mostram se seus dados têm cópia, e o Tup pode salvar uma no iCloud Drive sozinho, todo dia ou toda semana."
+            "value": "Os Ajustes mostram se seus dados têm cópia, e o Tup pode salvar uma no iCloud Drive sozinho, todo dia ou toda semana. A página inicial avisa se ela parar."
           }
         }
       }
@@ -1919,6 +1851,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Corrigido: ajustar o horário da noite na mão também ajusta as horas dormidas."
+          }
+        }
+      }
+    },
+    "ios_v030_g": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tabs at the bottom use Apple's own icons."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As abas de baixo usam os ícones da própria Apple."
           }
         }
       }
@@ -2535,23 +2484,6 @@
         }
       }
     },
-    "l10n_sleep_screen_about_your_main_sleep_1da8a640": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "About your main sleep"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sobre o seu sono principal"
-          }
-        }
-      }
-    },
     "l10n_sleep_screen_add_a_nap_a1b3204f": {
       "extractionState": "manual",
       "localizations": {
@@ -2667,23 +2599,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apagar"
-          }
-        }
-      }
-    },
-    "l10n_sleep_screen_delete_this_nap_1adf0a3f": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete this nap"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exclua este cochilo"
           }
         }
       }
@@ -2858,23 +2773,6 @@
         }
       }
     },
-    "l10n_sleep_screen_logged_as_a_nap_wrong_tap_4285d23e": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logged as a nap. Wrong? Tap Edit to adjust your sleep and wake times."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Registrado como um cochilo. Errado? Toque em Editar para ajustar os seus horários de deitar e acordar."
-          }
-        }
-      }
-    },
     "l10n_sleep_screen_low_confidence_99d4ceae": {
       "extractionState": "manual",
       "localizations": {
@@ -2888,40 +2786,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Confiança baixa"
-          }
-        }
-      }
-    },
-    "l10n_sleep_screen_may_be_incomplete_7230dc27": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "May be incomplete"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pode estar incompleto"
-          }
-        }
-      }
-    },
-    "l10n_sleep_screen_naps_2f83e350": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Naps"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cochilos"
           }
         }
       }
@@ -3262,40 +3126,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anular eliminação do sono"
-          }
-        }
-      }
-    },
-    "l10n_sleep_screen_why_this_is_logged_as_a_83ed7c06": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Why this is logged as a nap"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Por que razão isto é registrado como um cochilo"
-          }
-        }
-      }
-    },
-    "l10n_sleep_screen_why_this_sleep_ab42b016": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Why this sleep?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Porquê este sono?"
           }
         }
       }
@@ -16957,13 +16787,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It already shows, but may still move"
+            "value": "Your body age shows when this is full"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Já aparece, mas ainda pode mudar"
+            "value": "Sua idade do corpo aparece quando isto encher"
           }
         }
       }
@@ -16981,23 +16811,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "A nota aparece na 14ª noite"
-          }
-        }
-      }
-    },
-    "tuup_cal_short": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "calibrating"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "calibrando"
           }
         }
       }
@@ -31248,6 +31061,91 @@
         }
       }
     },
+    "tuup_naps_night": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noite"
+          }
+        }
+      }
+    },
+    "tuup_naps_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naps"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonecas"
+          }
+        }
+      }
+    },
+    "tuup_naps_total": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slept in the day"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dormido no dia"
+          }
+        }
+      }
+    },
+    "tuup_naps_why": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why was this the night?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por que esta foi a noite?"
+          }
+        }
+      }
+    },
+    "tuup_naps_wrong": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The other blocks of the day count as naps. Tap one to change its times or remove it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os outros sonos do dia contam como soneca. Toque em um para mudar o horário ou remover."
+          }
+        }
+      }
+    },
     "tuup_never": {
       "extractionState": "manual",
       "localizations": {
@@ -31737,6 +31635,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noite parcial · até %1$@"
+          }
+        }
+      }
+    },
+    "tuup_night_short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This night may read short"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta noite pode ter ficado curta"
           }
         }
       }
@@ -33322,6 +33237,23 @@
         }
       }
     },
+    "tuup_tr_28_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "28 days"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "28 dias"
+          }
+        }
+      }
+    },
     "tuup_tr_30_days": {
       "extractionState": "manual",
       "localizations": {
@@ -33492,6 +33424,23 @@
         }
       }
     },
+    "tuup_tr_avg_short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "avg %1$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "média %1$@"
+          }
+        }
+      }
+    },
     "tuup_tr_awake": {
       "extractionState": "manual",
       "localizations": {
@@ -33594,6 +33543,23 @@
         }
       }
     },
+    "tuup_tr_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your body"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu corpo"
+          }
+        }
+      }
+    },
     "tuup_tr_body_age": {
       "extractionState": "manual",
       "localizations": {
@@ -33607,6 +33573,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Idade do corpo"
+          }
+        }
+      }
+    },
+    "tuup_tr_calories": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calories"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calorias"
           }
         }
       }
@@ -34291,6 +34274,159 @@
         }
       }
     },
+    "tuup_tr_load": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Training load"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carga de treino"
+          }
+        }
+      }
+    },
+    "tuup_tr_load_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effort each day"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esforço de cada dia"
+          }
+        }
+      }
+    },
+    "tuup_tr_load_heavy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "heavy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pesada"
+          }
+        }
+      }
+    },
+    "tuup_tr_load_light": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "light"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leve"
+          }
+        }
+      }
+    },
+    "tuup_tr_load_range": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just right goes from %1$ld%% to %2$ld%%."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na medida vai de %1$ld%% a %2$ld%%."
+          }
+        }
+      }
+    },
+    "tuup_tr_load_right": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "just right"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "na medida"
+          }
+        }
+      }
+    },
+    "tuup_tr_load_say": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your average Effort in the last 7 days against the last 28. Above the range you are doing more than your body is used to, so take it lighter."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A média do seu Esforço nos últimos 7 dias comparada com a dos últimos 28. Acima da faixa, você está fazendo mais do que o corpo está acostumado: pegue mais leve."
+          }
+        }
+      }
+    },
+    "tuup_tr_load_vs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Against your usual"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparado ao seu comum"
+          }
+        }
+      }
+    },
+    "tuup_tr_load_wait": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It needs 14 days of Effort, 4 of them in the last week."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precisa de 14 dias de Esforço, 4 deles na última semana."
+          }
+        }
+      }
+    },
     "tuup_tr_loading": {
       "extractionState": "manual",
       "localizations": {
@@ -34801,6 +34937,23 @@
         }
       }
     },
+    "tuup_tr_of_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of %1$ld days"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de %1$ld dias"
+          }
+        }
+      }
+    },
     "tuup_tr_of_minutes": {
       "extractionState": "manual",
       "localizations": {
@@ -34814,6 +34967,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "de %1$ld min"
+          }
+        }
+      }
+    },
+    "tuup_tr_of_nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of %1$ld nights"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de %1$ld noites"
           }
         }
       }
@@ -35209,6 +35379,23 @@
         }
       }
     },
+    "tuup_tr_signs_ok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of %1$ld normal"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de %1$ld normais"
+          }
+        }
+      }
+    },
     "tuup_tr_sleep_even": {
       "extractionState": "manual",
       "localizations": {
@@ -35566,6 +35753,74 @@
         }
       }
     },
+    "tuup_tr_zones": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart zones"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonas do coração"
+          }
+        }
+      }
+    },
+    "tuup_tr_zones_2_up": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "minutes, zones 2 to 5"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "minutos, zonas 2 a 5"
+          }
+        }
+      }
+    },
+    "tuup_tr_zones_for": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What each zone is for"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para que serve cada zona"
+          }
+        }
+      }
+    },
+    "tuup_tr_zones_more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each day and the last 4 weeks"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada dia e as últimas 4 semanas"
+          }
+        }
+      }
+    },
     "tuup_v43_a": {
       "extractionState": "manual",
       "localizations": {
@@ -35596,6 +35851,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Corrigido: andar pela casa não parece mais treino. A pergunta só vem com movimento e um esforço que dura."
+          }
+        }
+      }
+    },
+    "tuup_v445_a": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trends: heart zones 1 to 5, with the minutes in each one, today and in the week. Tap to see each day and what each zone is for."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tendências: zonas do coração de 1 a 5, com os minutos em cada uma, hoje e na semana. Toque para ver cada dia e para que serve cada zona."
+          }
+        }
+      }
+    },
+    "tuup_v445_b": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trends also shows what was hidden: training load, calories, VO2 max and Health."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tendências também mostra o que estava escondido: carga de treino, calorias, VO2 máx e Saúde."
+          }
+        }
+      }
+    },
+    "tuup_v445_c": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body age no longer shows a cut number. While it is calibrating you see how many nights are done."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Idade do corpo não mostra mais um número cortado. Enquanto calibra, aparece quantas noites já foram."
+          }
+        }
+      }
+    },
+    "tuup_v445_sono": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep: a smaller, clearer list of naps; tap one to change or remove it. Fixed: a piece of the night showing as a nap, and Consistency at 0% because naps counted as bedtimes."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono: a lista de sonecas ficou menor e mais clara; toque em uma para mudar ou remover. Corrigido: um pedaço da noite que aparecia como soneca, e a Regularidade em 0% porque as sonecas contavam como hora de dormir."
           }
         }
       }

@@ -30,7 +30,7 @@ object AppChangelog {
      * Bump this when you add a release below. The "What's New" sheet shows automatically when the
      * stored last-seen version is behind this. (Decoupled from the bundle version on purpose.)
      */
-    const val CURRENT_VERSION = "0.4.4"
+    const val CURRENT_VERSION = "0.4.4.5"
 
     data class Release(
         val version: String,
@@ -41,6 +41,18 @@ object AppChangelog {
 
     /** Newest first. */
     val releases: List<Release> = listOf(
+        Release(
+            version = "0.4.4.5",
+            title = uiString(R.string.tuup_v445_title),
+            date = uiString(R.string.tuup_v_date),
+            items = listOf(
+                uiString(R.string.tuup_v445_a),
+                uiString(R.string.tuup_v445_b),
+                uiString(R.string.tuup_v445_c),
+                uiString(R.string.tuup_v445_sono),
+                uiString(R.string.tuup_v445_d),
+            ),
+        ),
         Release(
             version = "0.4.4",
             title = uiString(R.string.tuup_v44_title),

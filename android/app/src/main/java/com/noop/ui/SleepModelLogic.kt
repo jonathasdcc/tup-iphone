@@ -424,7 +424,9 @@ internal fun consistencySeries(sessions: List<SleepSession>): Metric {
         if (m < 12 * 60) m += 24 * 60   // wrap evening onsets into one continuous scale
         return m
     }
-    val mins = sessions.sortedBy { it.startTs }.map { bedMinutes(it.effectiveStartTs) }
+    // Tup: one bedtime per night. Naps counted as bedtimes, and one afternoon asleep took the score to 0.
+    val mins = consistencyNightSpans(sessions, limit = Int.MAX_VALUE)
+        .filter { (from, to) -> to - from >= SHORTEST_NIGHT_S }.map { (from, _) -> bedMinutes(from) }
     if (mins.size < 3) return Metric(null, null, null, emptyList())
     val scores = ArrayList<Double>()
     for (i in mins.indices) {
@@ -439,6 +441,9 @@ internal fun consistencySeries(sessions: List<SleepSession>): Metric {
     }
     return Metric(scores.lastOrNull(), null, mean(scores), scores)
 }
+
+/** A day whose longest sleep is shorter than this had a nap, not a night. */
+private const val SHORTEST_NIGHT_S = 3 * 3_600L
 
 private fun mean(vals: List<Double>): Double? = if (vals.isEmpty()) null else vals.sum() / vals.size
 

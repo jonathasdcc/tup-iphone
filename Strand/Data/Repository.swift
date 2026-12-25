@@ -1435,7 +1435,7 @@ final class Repository: ObservableObject {
         var importedDays = Set<Date>()
         for s in imported { importedDays.insert(endDay(s)) }
         let computedKept = computed.filter { !importedDays.contains(endDay($0)) }
-        return (imported + computedKept).sorted { $0.effectiveStartTs < $1.effectiveStartTs }
+        return SleepSessionDedup.withoutInner((imported + computedKept).sorted { $0.effectiveStartTs < $1.effectiveStartTs })
     }
 
     /// The persisted per-epoch MOTION series for each of `starts` (detected session start keys), keyed by

@@ -138,6 +138,14 @@ enum AppleDemoSeeder {
                 efficiency: round1(efficiency), restingHr: rhr, avgHrv: round1(hrv),
                 stagesJSON: segmentsJSON(onset: onset, deep: deep, rem: rem, light: light,
                                          awakeMin: Double(disturbances) * 1.6)))
+            if i >= DAYS - 2 {
+                let nap = onset + inBedSec + 7 * 3600
+                sleeps.append(CachedSleepSession(
+                    startTs: nap, endTs: nap + 5220, efficiency: 88, restingHr: rhr, avgHrv: round1(hrv),
+                    stagesJSON: "[{\"start\":\(nap),\"end\":\(nap + 4500),\"stage\":\"light\"},{\"start\":\(nap + 4500),\"end\":\(nap + 5220),\"stage\":\"wake\"}]",
+                    userEdited: true))
+            }
+            series.append(MetricPoint(day: day, key: "energy_kcal", value: (1900 + strain * 9).rounded()))
 
             // --- long-format extras (body composition) under my-whoop ---
             weight += gauss(&rng, -0.02, 0.18)

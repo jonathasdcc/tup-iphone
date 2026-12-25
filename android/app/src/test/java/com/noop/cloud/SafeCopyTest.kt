@@ -217,4 +217,32 @@ class SafeCopyTest {
         context.getSharedPreferences("backup_sync", 0).edit().clear().putString("tree_uri", "content://x/tree/y").putLong("last_ms", 5).commit()
         assertEquals(CopyPlace.FOLDER, BackupSyncPrefs.place(context)); assertEquals(5, BackupSyncPrefs.lastBackupMs(context))
     }
+
+    /** A file of the cloud app chosen on Android's screen. It shows the new content only after [slow] answers. */
+    private fun cloudFile(slow: Int): Pair<android.net.Uri, () -> ByteArray> {
+        val uri = android.net.Uri.parse("content://com.google.android.apps.docs.storage/document/1")
+        var shown = ByteArray(0); var given = java.io.ByteArrayOutputStream(); var left = slow
+        org.robolectric.Shadows.shadowOf(context.contentResolver).apply {
+            registerOutputStreamSupplier(uri) { given = java.io.ByteArrayOutputStream(); left = slow; given }
+            registerInputStreamSupplier(uri) { if (left-- <= 0) shown = given.toByteArray(); shown.inputStream() }
+        }
+        BackupSyncPrefs.setPlace(context, CopyPlace.FILE); BackupSyncPrefs.setFileUri(context, uri)
+        SafeCopy.readAgainMs = 1
+        return uri to { shown }
+    }
+
+    @Test fun aCloudFileIsReplacedEvenWhenTheCloudAppTakesAMoment() {
+        val (_, shown) = cloudFile(slow = 3)
+        assertNull(off { SafeCopy.run(context) }); val first = shown()
+        assertTrue(first.isNotEmpty()); assertTrue(BackupSyncPrefs.lastBackupMs(context) > 0)
+        fill(days = 25)
+        assertNull(off { SafeCopy.run(context) }); assertFalse(first.contentEquals(shown()))
+        assertEquals(0, files.size)
+    }
+
+    @Test fun aCloudFileThatNeverChangesIsNotCalledSaved() {
+        cloudFile(slow = 99)
+        assertEquals(CopyProblem.SERVER, off { SafeCopy.run(context) })
+        assertEquals(0, BackupSyncPrefs.lastBackupMs(context)); assertEquals(CopyProblem.SERVER, BackupSyncPrefs.problem(context))
+    }
 }

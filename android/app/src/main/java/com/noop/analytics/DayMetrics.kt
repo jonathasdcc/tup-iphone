@@ -21,14 +21,38 @@ object DayMetrics {
         val points: Int get() = moderate + 2 * vigorous
     }
 
-    fun strong(minutes: List<HrBucket>, zones: HrZoneSet): Strong {
-        var moderate = 0
-        var vigorous = 0
-        for (m in minutes) when (zones.zoneNumber(m.avgBpm)) {
-            2, 3 -> moderate++
-            4, 5 -> vigorous++
+    fun strong(minutes: List<HrBucket>, zones: HrZoneSet): Strong = strong(zoneMinutes(minutes, zones))
+
+    fun strong(byZone: List<Int>): Strong = Strong(byZone[1] + byZone[2], byZone[3] + byZone[4])
+
+    /** Minutes in each heart zone, zone 1 first. Below zone 1 is not counted. */
+    fun zoneMinutes(minutes: List<HrBucket>, zones: HrZoneSet): List<Int> {
+        val out = IntArray(5)
+        for (m in minutes) zones.zoneNumber(m.avgBpm).let { if (it > 0) out[it - 1]++ }
+        return out.toList()
+    }
+
+    // MARK: - Training load
+
+    /** The last seven days' mean effort against the last 28's. Between [easing] and [heavy] the body keeps up. */
+    data class Load(val week: Double, val month: Double) {
+        val pct: Int get() = (week / month * 100).roundToInt()
+        val level: Int get() = if (pct < easing) -1 else if (pct < heavy) 0 else 1
+
+        companion object {
+            const val easing = 80
+            const val heavy = 130
         }
-        return Strong(moderate, vigorous)
+    }
+
+    const val loadDays = 14
+
+    /** [effort] holds the finished days of the last 28, oldest first, null where there is none. */
+    fun load(effort: List<Double?>): Load? {
+        val known = effort.filterNotNull()
+        val week = effort.takeLast(7).filterNotNull()
+        if (known.size < loadDays || week.size < 4 || known.average() <= 0) return null
+        return Load(week.average(), known.average())
     }
 
     // MARK: - Still time

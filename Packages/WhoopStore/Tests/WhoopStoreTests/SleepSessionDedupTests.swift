@@ -23,6 +23,24 @@ final class SleepSessionDedupTests: XCTestCase {
     /// A UTC midnight well inside a day so hour offsets stay on predictable day keys.
     private let midnight = 1_750_032_000   // divisible by 86_400
 
+    // MARK: - A piece inside the night
+
+    func testAPieceInsideTheNightIsNotANap() {
+        let night = session(start: midnight + 5_400, end: midnight + 21_660, edited: true)
+        let piece = session(start: midnight + 9_840, end: midnight + 10_080, edited: true)
+        let nap = session(start: midnight + 54_060, end: midnight + 59_280, edited: true)
+        XCTAssertEqual(SleepSessionDedup.withoutInner([night, piece, nap]), [night, nap])
+        let healed = SleepSessionDedup.dedupe([night, piece, nap])
+        XCTAssertEqual(healed.kept, [night, nap])
+        XCTAssertEqual(healed.dropped, [piece])
+    }
+
+    func testSleepsThatOnlyTouchStay() {
+        let night = session(start: midnight + 5_400, end: midnight + 21_660, edited: true)
+        let later = session(start: midnight + 20_400, end: midnight + 28_800, edited: true)
+        XCTAssertEqual(SleepSessionDedup.withoutInner([night, later]), [night, later])
+    }
+
     // MARK: - Failing case (#899): shifted-timebase duplicates of one night
 
     func testShiftedTimebaseDuplicateCollapsesToOneSurvivorOnTheCorrectDay() {

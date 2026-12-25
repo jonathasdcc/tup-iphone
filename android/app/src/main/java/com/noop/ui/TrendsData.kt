@@ -5,6 +5,8 @@ import com.noop.analytics.BeforeTheApp
 import com.noop.analytics.BodyAge
 import com.noop.analytics.DayMetrics
 import com.noop.analytics.EffectRanker
+import com.noop.analytics.HealthSigns
+import com.noop.analytics.HrZoneSet
 import com.noop.analytics.MorningCheck
 import com.noop.analytics.SleepContext
 import com.noop.analytics.TrendCompare
@@ -147,6 +149,9 @@ internal const val BODY_AGE_NIGHTS = 21
 internal data class TrendsMinutes(
     /** The last 28 days, oldest first; null where the strap has no heart rate. */
     val strong: List<Pair<LocalDate, DayMetrics.Strong?>>,
+    /** Minutes in heart zones 1 to 5 over the same days. */
+    val zones: List<Pair<LocalDate, List<Int>?>>,
+    val zoneSet: HrZoneSet,
     val still: DayMetrics.Still?,
     val stillWeek: List<Pair<LocalDate, Int?>>,
     val night: DayMetrics.Night?,
@@ -156,7 +161,21 @@ internal data class TrendsMinutes(
 ) {
     fun strongWeek(back: Int): List<DayMetrics.Strong?> = strong.dropLast(7 * back).takeLast(7).map { it.second }
     val energyToday get() = energy.lastOrNull()?.second
+
+    /** Zone minutes added up over [count] days ending [back] days ago; null without any heart rate. */
+    fun zoneSum(count: Int, back: Int = 0): List<Int>? =
+        zones.dropLast(back).takeLast(count).mapNotNull { it.second }.takeIf { it.isNotEmpty() }?.let { days -> List(5) { z -> days.sumOf { it[z] } } }
 }
+
+/** Figures the app already kept, but only deep in Settings. */
+internal data class BodyNumbers(
+    /** Effort of the last 28 finished days, oldest first. */
+    val effort: List<Pair<LocalDate, Double?>>,
+    val load: DayMetrics.Load?,
+    val calories: Map<String, Double>,
+    val vo2: List<Double>,
+    val signs: List<HealthSigns.Reading>,
+)
 
 internal data class TrendsData(
     val today: LocalDate,
@@ -166,6 +185,7 @@ internal data class TrendsData(
     val helpDays: Int,
     val helpers: List<Helper>,
     val habits: List<MorningCheck.Habit>,
+    val body: BodyNumbers,
     val minutes: TrendsMinutes? = null,
 ) {
     val isEmpty get() = figures.values.all { it.isEmpty() } && effort.isEmpty()
@@ -327,9 +347,15 @@ internal object TrendsStore {
         )
         val recovery = figures.getValue(Figure.RECOVERY)
         val habits = MorningCheck.habits(journal, recovery, today)
+        val span = (28L downTo 1L).map { today.minusDays(it) }.map { it to effort[it.toString()] }
+        val body = BodyNumbers(
+            span, DayMetrics.load(span.map { it.second }), runCatching { calorieReadings(vm) }.getOrDefault(emptyList()).filter { it.day <= key && it.value > 0 }.associate { it.day to it.value },
+            vm.repo.metricSeriesComputedUnion(id, "vo2max_est", "0000-01-01", "9999-12-31").sortedBy { it.day }.map { it.value },
+            HealthSigns.latest(days, key),
+        )
         val data = TrendsData(
             today, figures, effort, records, recovery.size,
-            helpers(recovery, figures.getValue(Figure.SLEEP), bed, steps - key, effort - key, habits), habits,
+            helpers(recovery, figures.getValue(Figure.SLEEP), bed, steps - key, effort - key, habits), habits, body,
         )
         return Base(data, days, series("sleep_performance"), sessions)
     }
@@ -354,10 +380,11 @@ internal object TrendsStore {
         val heart = vm.repo.hrBucketsUnion(id, from, now, 60)
         fun heartOf(d: LocalDate) = heart.filter { it.bucket >= startOf(d) && it.bucket < endOf(d) }
 
-        val strong = (27L downTo 0L).map { back ->
+        val byZone = (27L downTo 0L).map { back ->
             val d = today.minusDays(back)
-            d to if (hidden(d)) null else if (back < 7) heartOf(d).takeIf { it.isNotEmpty() }?.let { DayMetrics.strong(it, zones) } else pastStrong(vm, id, d, startOf(d), endOf(d), zones)
+            d to if (hidden(d)) null else if (back < 7) heartOf(d).takeIf { it.isNotEmpty() }?.let { DayMetrics.zoneMinutes(it, zones) } else pastZones(vm, id, d, startOf(d), endOf(d), zones)
         }
+        val strong = byZone.map { (d, z) -> d to z?.let(DayMetrics::strong) }
 
         val still = DayMetrics.still(vm.repo.gravitySamplesUnion(id, startOf(today), endOf(today)), heartOf(today), asleep, startOf(today), endOf(today))
         val stillWeek = week.map { d -> d to if (d == today) still?.still else if (hidden(d)) null else pastStill(vm, id, d, startOf(d), endOf(d), asleep) { heartOf(d) } }
@@ -383,7 +410,7 @@ internal object TrendsStore {
         body?.let { vm.repo.upsertMetricSeries(listOf(MetricSeriesRow(SOURCE, today.toString(), KEY_BODY_AGE, it.result.body))) }
 
         return TrendsMinutes(
-            strong, still, stillWeek, nightByDay.last().second,
+            strong, byZone, zones, still, stillWeek, nightByDay.last().second,
             nightByDay.map { (d, n) -> d to n?.let { NightPoint(d, it.dropPct, minuteOf(it.lowSec)) } },
             energy,
             body,
@@ -393,22 +420,28 @@ internal object TrendsStore {
     private suspend fun saved(vm: AppViewModel, day: String, key: String) =
         vm.repo.metricSeries(SOURCE, key, day, day).firstOrNull()?.value
 
+    internal suspend fun pastStrong(vm: AppViewModel, id: String, d: LocalDate, start: Long, end: Long, zones: HrZoneSet): DayMetrics.Strong? =
+        pastZones(vm, id, d, start, end, zones)?.let(DayMetrics::strong)
+
     /** A past day is kept until the strap brings more of it or the zones change. */
-    internal suspend fun pastStrong(vm: AppViewModel, id: String, d: LocalDate, start: Long, end: Long, zones: com.noop.analytics.HrZoneSet): DayMetrics.Strong? {
+    private suspend fun pastZones(vm: AppViewModel, id: String, d: LocalDate, start: Long, end: Long, zones: HrZoneSet): List<Int>? {
         val day = d.toString()
-        val mark = "1|${vm.repo.hrUnionFingerprint(id, start, end - 1)}|${zones.zones.map { it.lower }}".hashCode().toDouble()
+        val mark = "2|${vm.repo.hrUnionFingerprint(id, start, end - 1)}|${zones.zones.map { it.lower }}".hashCode().toDouble()
         if (saved(vm, day, "strong_mark") == mark) {
-            val m = saved(vm, day, "strong_moderate") ?: -1.0
-            return if (m < 0) null else DayMetrics.Strong(m.toInt(), (saved(vm, day, "strong_vigorous") ?: 0.0).toInt())
+            if ((saved(vm, day, "strong_moderate") ?: -1.0) < 0) return null
+            return (1..5).map { (saved(vm, day, "zone_$it") ?: 0.0).toInt() }
         }
         val rows: List<HrBucket> = vm.repo.hrBucketsUnion(id, start, end - 1, 60)
-        val s = if (rows.isEmpty()) null else DayMetrics.strong(rows, zones)
-        vm.repo.upsertMetricSeries(listOf(
-            MetricSeriesRow(SOURCE, day, "strong_moderate", s?.moderate?.toDouble() ?: -1.0),
-            MetricSeriesRow(SOURCE, day, "strong_vigorous", s?.vigorous?.toDouble() ?: 0.0),
-            MetricSeriesRow(SOURCE, day, "strong_mark", mark),
-        ))
-        return s
+        val byZone = if (rows.isEmpty()) null else DayMetrics.zoneMinutes(rows, zones)
+        val s = byZone?.let(DayMetrics::strong)
+        vm.repo.upsertMetricSeries(
+            (1..5).map { MetricSeriesRow(SOURCE, day, "zone_$it", (byZone?.get(it - 1) ?: 0).toDouble()) } + listOf(
+                MetricSeriesRow(SOURCE, day, "strong_moderate", s?.moderate?.toDouble() ?: -1.0),
+                MetricSeriesRow(SOURCE, day, "strong_vigorous", s?.vigorous?.toDouble() ?: 0.0),
+                MetricSeriesRow(SOURCE, day, "strong_mark", mark),
+            ),
+        )
+        return byZone
     }
 
     private suspend fun pastStill(

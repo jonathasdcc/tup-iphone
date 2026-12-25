@@ -300,6 +300,7 @@ fun TodayScreen(
     viewModel: AppViewModel,
     updateStore: UpdateStore? = null,
     onOpenSettings: () -> Unit = {},
+    onOpenCopy: () -> Unit = onOpenSettings,
     onOpenHydration: () -> Unit = {},
     // #706/#684: the "Your cards" dashboard rows are tappable on iOS but only Hydration navigated on Android.
     // These push each card's detail (Stress card -> Stress; Sleep -> Sleep), matching the iOS pinnedCardRow
@@ -1457,6 +1458,7 @@ fun TodayScreen(
             ) {
                 Box(Modifier.padding(top = 12.dp)) { IllnessBanner(com.noop.notif.Notices.illnessWords(alert!!)) }
             }
+            if (selectedDayOffset == 0) CopyNotice(onOpenCopy)
             }
         }
 

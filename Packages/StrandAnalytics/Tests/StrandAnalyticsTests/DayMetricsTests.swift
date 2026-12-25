@@ -25,6 +25,24 @@ final class DayMetricsTests: XCTestCase {
         XCTAssertEqual(s.points, 95)
     }
 
+    func testEachMinuteLandsInItsZoneAndRestInNone() {
+        let z = DayMetrics.zoneMinutes(hr(day, 10, 80) + hr(day, 5, 100) + hr(day, 45, 125) + hr(day, 7, 140) + hr(day, 25, 165) + hr(day, 2, 185), zones: zones)
+        XCTAssertEqual(z, [5, 45, 7, 25, 2])
+        XCTAssertEqual(DayMetrics.strong(byZone: z), DayMetrics.Strong(52, 27))
+    }
+
+    func testLoadWaitsForTwoWeeksAndReadsTheLastOneAgainstTheMonth() {
+        func run(_ n: Int, _ v: Double?) -> [Double?] { Array(repeating: v, count: n) }
+        XCTAssertNil(DayMetrics.load([]))
+        XCTAssertNil(DayMetrics.load(run(15, nil) + run(13, 50)))
+        XCTAssertNil(DayMetrics.load(run(21, 50) + run(3, 50) + run(4, nil)))
+        let same = DayMetrics.load(run(28, 50))
+        XCTAssertEqual(same?.pct, 100)
+        XCTAssertEqual(same?.level, 0)
+        XCTAssertEqual(DayMetrics.load(run(21, 30) + run(7, 80))?.level, 1)
+        XCTAssertEqual(DayMetrics.load(run(21, 60) + run(7, 20))?.level, -1)
+    }
+
     func testTheDaySplitsIntoStillLightAndActive() {
         let at = day + 9 * 3_600
         let s = DayMetrics.still(gravity: gravity(at, 60, 0) + gravity(at + 3_600, 30, 0.6), heart: [], asleep: [], dayStart: day, end: day + 86_400)!

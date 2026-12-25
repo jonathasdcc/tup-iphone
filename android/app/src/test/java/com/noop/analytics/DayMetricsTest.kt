@@ -26,6 +26,21 @@ class DayMetricsTest {
         assertEquals(95, s.points)
     }
 
+    @Test fun `each minute lands in its zone and rest in none`() {
+        val z = DayMetrics.zoneMinutes(hr(day, 10, 80.0) + hr(day, 5, 100.0) + hr(day, 45, 125.0) + hr(day, 7, 140.0) + hr(day, 25, 165.0) + hr(day, 2, 185.0), zones)
+        assertEquals(listOf(5, 45, 7, 25, 2), z)
+        assertEquals(DayMetrics.Strong(52, 27), DayMetrics.strong(z))
+    }
+
+    @Test fun `load waits for two weeks and reads the last one against the month`() {
+        assertNull(DayMetrics.load(List(15) { null } + List(13) { 50.0 }))
+        assertNull(DayMetrics.load(List(21) { 50.0 } + List(7) { if (it < 3) 50.0 else null }))
+        val same = DayMetrics.load(List(28) { 50.0 })!!
+        assertEquals(100, same.pct); assertEquals(0, same.level)
+        assertEquals(1, DayMetrics.load(List(21) { 30.0 } + List(7) { 80.0 })!!.level)
+        assertEquals(-1, DayMetrics.load(List(21) { 60.0 } + List(7) { 20.0 })!!.level)
+    }
+
     @Test fun `the day splits into still, light and active`() {
         val at = day + 9 * 3_600L
         val s = DayMetrics.still(gravity(at, 60, 0.0) + gravity(at + 3_600, 30, 0.6), emptyList(), emptyList(), day, day + 86_400L)!!

@@ -19,6 +19,8 @@ import java.util.concurrent.TimeoutException
 /** The person's permission to keep the copy in their own Google Drive. Google holds the account; Tup never sees a password. */
 object DriveAuth {
     /** Only files Tup itself creates. */
+    /** Google only lets anyone sign in after the app is published there. Until then the sign-in is not offered. */
+    const val OPEN = false
     const val SCOPE = "https://www.googleapis.com/auth/drive.file"
 
     /** Either the key to use now, or Google's own screen to choose the account and allow. */

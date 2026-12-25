@@ -95,6 +95,21 @@ object SleepSessionDedup {
         return isFragment && (overlap > 0L || edgeGapSeconds(a, b) <= NEAR_ADJACENT_SECONDS)
     }
 
+    private const val INSIDE_SHARE = 0.9
+
+    /** Does [inner] lie within the longer [outer]? Its time is already told by the longer one, whoever set it. */
+    private fun isInside(inner: SleepSession, outer: SleepSession): Boolean {
+        val length = inner.endTs - inner.effectiveStartTs
+        return length < outer.endTs - outer.effectiveStartTs && overlapSeconds(inner, outer) >= length * INSIDE_SHARE
+    }
+
+    /**
+     * [sessions] without the pieces that lie inside a longer one. Setting the times of a night by hand can leave
+     * a piece of it behind, marked as set by hand too, and it then showed up as a nap in the middle of the night.
+     */
+    fun withoutInner(sessions: List<SleepSession>): List<SleepSession> =
+        if (sessions.size < 2) sessions else sessions.filter { s -> sessions.none { it !== s && isInside(s, it) } }
+
     /** The canonical preference comparator (see [dedupe]): higher ranks first (descending). Shared by
      *  [dedupe] and the at-persist keying ([planBank]) so both adjudicate a night with the IDENTICAL rule. */
     private fun rankComparator(freshStarts: Set<Long>): Comparator<SleepSession> =
@@ -108,7 +123,8 @@ object SleepSessionDedup {
      * Collapse overlapping duplicates to one canonical survivor per night, deterministically.
      *
      * Canonical preference, highest first:
-     *   1. [SleepSession.userEdited]: a hand-corrected night is never dropped (matching the
+     *   1. [SleepSession.userEdited]: a hand-corrected night is never dropped, but for a piece
+     *      that lies inside a longer hand-corrected one (matching the
      *      engine's existing edited-window upsert guard, where the user's correction always
      *      outranks re-detection).
      *   2. Bank recency: startTs in [freshStarts]. The row model has no banked-at column, so
@@ -128,7 +144,8 @@ object SleepSessionDedup {
         val kept = ArrayList<SleepSession>()
         val dropped = ArrayList<SleepSession>()
         for (s in ordered) {
-            if (!s.userEdited && kept.any { isDuplicate(it, s) }) dropped.add(s) else kept.add(s)
+            val repeated = if (s.userEdited) kept.any { it.userEdited && isInside(s, it) } else kept.any { isDuplicate(it, s) }
+            if (repeated) dropped.add(s) else kept.add(s)
         }
         return Result(kept.sortedBy { it.startTs }, dropped.sortedBy { it.startTs })
     }

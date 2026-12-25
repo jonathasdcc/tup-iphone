@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
@@ -33,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
@@ -55,6 +57,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.noop.R
 import com.noop.analytics.DayMetrics
+import com.noop.analytics.HealthSigns
+import com.noop.analytics.HrZoneSet
 import com.noop.analytics.TrendCompare
 import java.time.LocalDate
 import java.time.YearMonth
@@ -63,7 +67,10 @@ import kotlin.math.roundToInt
 
 /** The pages a tap in Trends can open; [route] is what follows "trends/". */
 internal enum class TrendsRoute(val route: String) {
-    STRONG("strong"), STILL("still"), ENERGY("energy"), BODY_AGE("age"), NIGHT_HEART("night"), RECORDS("records"), HELPS("helps")
+    STRONG("strong"), STILL("still"), ENERGY("energy"), BODY_AGE("age"), NIGHT_HEART("night"), RECORDS("records"), HELPS("helps"), ZONES("zones"), LOAD("load"),
+
+    /** Pages shared with other tabs. */
+    CALORIES("vital/active_kcal"), VO2("vital/vo2max_est"), HEALTH("out/health")
 }
 
 internal fun chartRoute(f: Figure) = "chart-${f.name.lowercase()}"
@@ -98,6 +105,7 @@ fun TrendsScreen(vm: AppViewModel, onOpen: (String) -> Unit = {}, onOpenDay: (Lo
         }
         SectionTitle(uiString(R.string.tuup_tr_metrics))
         SixTiles(data, onOpen)
+        data.minutes?.let { HeartZonesCard(it) { onOpen(TrendsRoute.ZONES.route) } }
         val read = remember(data.figures, period) { trendsRead(data.figures, data.today, period) }
         SectionTitle(uiString(R.string.tuup_tr_progress)) {
             SegmentedPillControl(
@@ -107,6 +115,8 @@ fun TrendsScreen(vm: AppViewModel, onOpen: (String) -> Unit = {}, onOpenDay: (Lo
         }
         Verdict(read, period, data.today)
         FiguresCard(read, onOpen)
+        SectionTitle(uiString(R.string.tuup_tr_body))
+        BodyTiles(data, onOpen)
         val recovery = data.figures.getValue(Figure.RECOVERY)
         SectionTitle(uiString(R.string.tuup_tr_day_by_day))
         RecoveryMapCard(recovery, data.today) { MonthDays(recovery, data.today, onOpenDay) }
@@ -247,7 +257,7 @@ private fun FigureRow(r: FigureRead, onOpen: () -> Unit) {
             if (r.now != null && r.usual != null) {
                 RangeBar(r.usual.position(r.now), 0.333f..0.667f, if (wordInk == Palette.textSecondary) Palette.textPrimary else wordInk, Modifier.fillMaxWidth())
                 Spacer(Modifier.height(3.dp))
-                Caption(word, color = wordInk)
+                Text(word, style = NoopType.caption, color = wordInk, maxLines = 1, softWrap = false, modifier = Modifier.wrapContentWidth(unbounded = true))
             }
         }
         Column(Modifier.width(92.dp), horizontalAlignment = Alignment.End) {
@@ -329,8 +339,10 @@ private fun SixTiles(data: TrendsData, onOpen: (String) -> Unit) {
         },
         { mod ->
             val b = m?.bodyAge?.result
-            BigTile(mod, TuupIcons.Rings, uiString(R.string.tuup_tr_body_age), Palette.sleepREM, b?.body?.roundToInt()?.toString() ?: waiting, if (m?.bodyAge?.settling != null) uiString(R.string.tuup_cal_short) else b?.let { ageGap(it.body, it.real) } ?: "", { onOpen(TrendsRoute.BODY_AGE.route) }) { size ->
-                if (b != null) TreeRings(b.body.roundToInt(), b.real.roundToInt(), size, every = 3)
+            // An age that still moves every day says nothing: until it settles, only how far along it is.
+            val nights = m?.bodyAge?.settling
+            BigTile(mod, TuupIcons.Rings, uiString(R.string.tuup_tr_body_age), Palette.sleepREM, nights?.toString() ?: b?.body?.roundToInt()?.toString() ?: waiting, if (nights != null) uiString(R.string.tuup_tr_of_nights, BODY_AGE_NIGHTS) else b?.let { ageGap(it.body, it.real) } ?: "", { onOpen(TrendsRoute.BODY_AGE.route) }) { size ->
+                if (nights != null) SettlingRing(nights, size) else if (b != null) TreeRings(b.body.roundToInt(), b.real.roundToInt(), size, every = 3)
             }
         },
     )
@@ -386,22 +398,23 @@ private fun Pair2(a: @Composable (Modifier) -> Unit, b: @Composable (Modifier) -
 }
 
 @Composable
-private fun Tile(modifier: Modifier, icon: ImageVector, name: String, tint: Color, value: String, side: String, onClick: () -> Unit, foot: @Composable () -> Unit) {
+private fun Tile(modifier: Modifier, icon: ImageVector, name: String, tint: Color, value: String, side: String, onClick: () -> Unit, sideTint: Color = tint, foot: @Composable () -> Unit) {
     val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val tight = tightTiles()
+    val roomy = tileRoom() >= 392f
     NoopCard(modifier.liquidPress(press).clickable(press, null, role = Role.Button, onClick = onClick), padding = 14.dp) {
         Column(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(icon, null, tint = tint, modifier = Modifier.size(17.dp))
                 Spacer(Modifier.width(7.dp))
                 TileName(name, tight, Modifier.weight(1f))
-                if (!tight) Chevron()
+                if (roomy) Chevron()
             }
             Row(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = if (tight) 0.dp else 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f).heightIn(min = 28.dp), contentAlignment = Alignment.CenterStart) { ValueUnit(value, size = 22f) }
-                if (!tight) TileSide(side, tint)
+                if (!tight) TileSide(side, sideTint)
             }
-            if (tight) Box(Modifier.padding(bottom = 10.dp)) { TileSide(side, tint) }
+            if (tight) Box(Modifier.padding(bottom = 10.dp)) { TileSide(side, sideTint) }
             Box(Modifier.fillMaxWidth().heightIn(min = 16.dp), contentAlignment = Alignment.CenterStart) { foot() }
         }
     }
@@ -414,36 +427,176 @@ private fun TileName(name: String, tight: Boolean, modifier: Modifier) = Text(
 )
 
 @Composable
-private fun TileSide(side: String, tint: Color) = Text(side, style = NoopType.caption.copy(fontWeight = FontWeight.SemiBold), color = tint, maxLines = 1)
+private fun TileSide(side: String, tint: Color, lines: Int = 1) = Text(side, style = NoopType.caption.copy(fontWeight = FontWeight.SemiBold), color = tint, maxLines = lines)
 
 /** A narrow phone or large text: the tiles stack what would not fit side by side. */
 @Composable
-private fun tightTiles(): Boolean = LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 370f
+private fun tightTiles(): Boolean = tileRoom() < 370f
+
+@Composable
+private fun tileRoom(): Float = LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale
 
 /** The two metrics that open the tab: the figure large, its own picture beside it. */
 @Composable
 private fun BigTile(modifier: Modifier, icon: ImageVector, name: String, tint: Color, value: String, side: String, onClick: () -> Unit, picture: @Composable (Dp) -> Unit) {
     val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val tight = tightTiles()
+    val roomy = tileRoom() >= 392f
     NoopCard(modifier.liquidPress(press).clickable(press, null, role = Role.Button, onClick = onClick), padding = 14.dp) {
         Column(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(icon, null, tint = tint, modifier = Modifier.size(17.dp))
                 Spacer(Modifier.width(7.dp))
                 TileName(name, tight, Modifier.weight(1f))
-                if (!tight) Chevron()
+                if (roomy) Chevron()
             }
             Row(Modifier.fillMaxWidth().padding(top = 10.dp).height(if (tight) 76.dp else 96.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     ValueUnit(value, size = if (value.length > 3) 15f else 38f)
-                    if (!tight) TileSide(side, tint)
+                    if (!tight) TileSide(side, tint, lines = 2)
                 }
-                picture(if (tight) 74.dp else 94.dp)
+                picture(if (tight) 74.dp else if (roomy) 88.dp else 80.dp)
             }
             if (tight) Box(Modifier.padding(top = 6.dp)) { TileSide(side, tint) }
         }
     }
 }
+
+/** Nights gathered so far, as a ring that closes. */
+@Composable
+internal fun SettlingRing(nights: Int, size: Dp) {
+    val t = rememberReveal(1000)
+    val track = Palette.surfaceInset
+    val ink = Palette.sleepREM
+    Canvas(Modifier.size(size).clearAndSetSemantics {}) {
+        val pen = this.size.width * 0.09f
+        val at = Offset(pen, pen)
+        val box = Size(this.size.width - pen * 2, this.size.height - pen * 2)
+        drawArc(track, 0f, 360f, false, at, box, style = Stroke(pen))
+        drawArc(ink, -90f, 360f * t * nights / BODY_AGE_NIGHTS, false, at, box, style = Stroke(pen, cap = StrokeCap.Round))
+    }
+}
+
+// MARK: - Heart zones
+
+@Composable
+private fun HeartZonesCard(m: TrendsMinutes, onOpen: () -> Unit) {
+    var week by rememberSaveable { mutableStateOf(true) }
+    SectionTitle(uiString(R.string.tuup_tr_zones)) {
+        SegmentedPillControl(
+            items = listOf(false, true), selection = week,
+            label = { uiString(if (it) R.string.tuup_week else R.string.today_day_today) }, onSelect = { week = it },
+        )
+    }
+    val now = m.zoneSum(if (week) 7 else 1)
+    val before = if (week && m.zones.dropLast(7).takeLast(7).count { it.second != null } >= 4) m.zoneSum(7, back = 7) else null
+    TapCard(onOpen) {
+        ZoneRows(now ?: List(5) { 0 }, before, m.zoneSet)
+        RowLine()
+        Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(uiString(R.string.tuup_tr_zones_more), style = NoopType.subhead.copy(fontWeight = FontWeight.SemiBold), color = Palette.textPrimary, modifier = Modifier.weight(1f))
+            Chevron()
+        }
+    }
+}
+
+/** Zone 5 at the top: its beats, the time in it, and what changed since the week before. */
+@Composable
+internal fun ZoneRows(minutes: List<Int>, before: List<Int>?, zones: HrZoneSet) {
+    // Zone 1 is any light moving about and would flatten the others, so past their scale its bar is just full.
+    val top = minutes.drop(1).max().coerceAtLeast(30).toFloat()
+    val scale = LocalDensity.current.fontScale
+    Column {
+        for (z in 5 downTo 1) {
+            if (z < 5) RowLine()
+            val color = Palette.hrZoneColor(z)
+            val bounds = zones.zones[z - 1]
+            val min = minutes[z - 1]
+            Row(Modifier.fillMaxWidth().heightIn(min = 54.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(color), contentAlignment = Alignment.Center) {
+                    Text("$z", style = NoopType.bodyNumber.copy(fontWeight = FontWeight.Bold), color = Color(0xFF0B0C0F))
+                }
+                Spacer(Modifier.width(11.dp))
+                Column(Modifier.width(84.dp * scale)) {
+                    Text(zoneWord(z), style = NoopType.subhead.copy(fontWeight = FontWeight.SemiBold), color = Palette.textPrimary, maxLines = 1)
+                    Caption(if (z == 5) "${bounds.lower.roundToInt()}+ bpm" else "${bounds.lower.roundToInt()}\u2013${bounds.upper.roundToInt() - 1} bpm")
+                }
+                FillBar(min / top, color, Modifier.weight(1f).padding(horizontal = 8.dp), height = 9.dp)
+                Column(Modifier.width(72.dp * scale), horizontalAlignment = Alignment.End) {
+                    ValueUnit(if (min < 60) "$min" else spanText(min.toDouble()), if (min < 60) "min" else "", 18f)
+                    if (before != null) (min - before[z - 1]).let { d -> Caption(if (d == 0) uiString(R.string.tuup_tr_same) else signed(d.toDouble()) { v -> spanShort(v.roundToInt()) }) }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Your body
+
+/** What used to be found only in Settings. */
+@Composable
+private fun BodyTiles(data: TrendsData, onOpen: (String) -> Unit) {
+    val b = data.body
+    val waiting = uiString(R.string.tuup_waiting)
+    Pair2(
+        { mod ->
+            val days = b.effort.count { it.second != null }
+            Tile(
+                mod, TuupIcons.Bolt, uiString(R.string.tuup_tr_load), Palette.effortColor, b.load?.let { "${it.pct}%" } ?: "$days",
+                b.load?.let { loadWord(it) } ?: uiString(R.string.tuup_tr_of_days, DayMetrics.loadDays), { onOpen(TrendsRoute.LOAD.route) },
+                sideTint = b.load?.let { if (it.level == 0) Palette.chargeColor else Palette.statusWarning } ?: Palette.effortColor,
+            ) { if (b.load == null) FillBar(days / DayMetrics.loadDays.toFloat(), Palette.effortColor) else LoadBar(b.load) }
+        },
+        { mod ->
+            val today = b.calories[data.today.toString()]
+            val week = weekEnding(data.today).map { b.calories[it.toString()] }
+            val past = week.dropLast(1).filterNotNull()
+            val top = week.filterNotNull().maxOrNull() ?: 1.0
+            Tile(
+                mod, TuupIcons.Flame, uiString(R.string.tuup_tr_calories), Palette.statusWarning, today?.let(::grouped) ?: waiting,
+                if (past.isEmpty()) "" else uiString(R.string.tuup_tr_avg_short, grouped(past.average())), { onOpen(TrendsRoute.CALORIES.route) },
+            ) {
+                val old = Palette.statusWarning.copy(alpha = 0.45f)
+                val ink = Palette.statusWarning
+                SlimBars(week.map { v -> v?.let { (it / top).toFloat() } }, { if (it == 6) ink else old }, 16.dp)
+            }
+        },
+    )
+    Pair2(
+        { mod ->
+            val v = b.vo2.lastOrNull()
+            Tile(
+                mod, TuupIcons.Breath, uiString(R.string.tuup_tr_vo2), Palette.metricCyan, v?.let { "${it.roundToInt()}" } ?: waiting,
+                if (v == null) "" else "ml/kg", { onOpen(TrendsRoute.VO2.route) },
+            ) { if (b.vo2.size > 1) MiniLine(b.vo2.takeLast(12), Palette.metricCyan, Modifier.fillMaxWidth().height(16.dp)) else FillBar(((v ?: 0.0) / 65).toFloat(), Palette.metricCyan) }
+        },
+        { mod ->
+            val known = b.signs.filter { it.level != null }
+            val fine = known.count { it.level == HealthSigns.Level.NORMAL }
+            Tile(
+                mod, TuupIcons.Pulse, uiString(R.string.tuup_aj_health), Palette.metricRose, if (known.isEmpty()) waiting else "$fine",
+                if (known.isEmpty()) "" else uiString(R.string.tuup_tr_signs_ok, known.size), { onOpen(TrendsRoute.HEALTH.route) },
+                sideTint = if (fine == known.size) Palette.chargeColor else Palette.statusWarning,
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    b.signs.ifEmpty { List(4) { null } }.forEach { r ->
+                        Box(Modifier.weight(1f).height(7.dp).clip(RoundedCornerShape(4.dp)).background(r?.level?.let { levelColor(it) } ?: Palette.surfaceInset))
+                    }
+                }
+            }
+        },
+    )
+}
+
+@Composable
+internal fun loadWord(l: DayMetrics.Load): String = uiString(if (l.level < 0) R.string.tuup_tr_load_light else if (l.level == 0) R.string.tuup_tr_load_right else R.string.tuup_tr_load_heavy)
+
+/** 40% to 170% of the usual load, with the stretch the body keeps up with marked. */
+@Composable
+internal fun LoadBar(l: DayMetrics.Load) = RangeBar(
+    (l.pct - 40) / 130f, (DayMetrics.Load.easing - 40) / 130f..(DayMetrics.Load.heavy - 40) / 130f,
+    if (l.level == 0) Palette.chargeColor else Palette.statusWarning, Modifier.fillMaxWidth(),
+)
 
 // MARK: - What helps
 

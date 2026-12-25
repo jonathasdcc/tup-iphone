@@ -83,6 +83,8 @@ internal fun TrendsDetailScreen(vm: AppViewModel, route: String, onBack: () -> U
     when {
         figure != null -> FigurePage(figure, data?.figures?.get(figure).orEmpty(), today, data == null, onBack)
         route == TrendsRoute.STRONG.route -> StrongPage(data?.minutes, onBack)
+        route == TrendsRoute.ZONES.route -> ZonesPage(data?.minutes, onBack)
+        route == TrendsRoute.LOAD.route -> LoadPage(data?.body, onBack)
         route == TrendsRoute.STILL.route -> StillPage(data?.minutes, today, onBack)
         route == TrendsRoute.ENERGY.route -> EnergyPage(data?.minutes, today, onBack)
         route == TrendsRoute.BODY_AGE.route -> BodyAgePage(data?.minutes, today, onBack)
@@ -200,6 +202,120 @@ private fun FigurePage(f: Figure, all: Map<String, Double>, today: LocalDate, lo
             )
         }
     }
+
+// MARK: - Heart zones
+
+@Composable
+private fun ZonesPage(m: TrendsMinutes?, onBack: () -> Unit) = TrendsPage(uiString(R.string.tuup_tr_zones), uiString(R.string.tuup_tr_7_days), onBack) {
+    val sum = m?.zoneSum(7)
+    if (sum == null) {
+        PageEmpty(Icons.Filled.Favorite, Palette.metricRose, m == null, uiString(R.string.tuup_tr_need_heart))
+        return@TrendsPage
+    }
+    val before = if (m.zones.dropLast(7).takeLast(7).count { it.second != null } >= 4) m.zoneSum(7, back = 7) else null
+    NoopCard { ZoneRows(sum, before, m.zoneSet) }
+    val days = m.zones.takeLast(7)
+    NoopCard {
+        Column {
+            CardHead(uiString(R.string.tuup_tr_per_day)) { Note(uiString(R.string.tuup_tr_zones_2_up)) }
+            Spacer(Modifier.height(12.dp))
+            val top = days.maxOf { (_, z) -> z?.drop(1)?.sum() ?: 0 }.coerceAtLeast(30)
+            val t = rememberReveal(800)
+            Row {
+                days.forEach { (d, z) ->
+                    val now = d == days.last().first
+                    val total = z?.drop(1)?.sum()
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Caption(total?.toString() ?: "\u2013", color = if (now) Palette.textPrimary else Palette.textSecondary, bold = true)
+                        Spacer(Modifier.height(7.dp))
+                        Column(Modifier.height(100.dp), verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.Bottom)) {
+                            if ((total ?: 0) == 0) Box(Modifier.width(26.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Palette.surfaceInset))
+                            else for (i in 4 downTo 1) if (z!![i] > 0) {
+                                Box(Modifier.width(26.dp).height((92.dp * (z[i].toFloat() / top) * t).coerceAtLeast(3.dp)).clip(RoundedCornerShape(4.dp)).background(Palette.hrZoneColor(i + 1)))
+                            }
+                        }
+                        Spacer(Modifier.height(7.dp))
+                        Caption(dayLetter(d), color = if (now) Palette.textPrimary else Palette.textSecondary, bold = now)
+                    }
+                }
+            }
+        }
+    }
+    NoopCard {
+        Column {
+            CardHead(uiString(R.string.tuup_tr_last_weeks)) { Note(uiString(R.string.tuup_tr_zones_2_up)) }
+            Spacer(Modifier.height(6.dp))
+            val weeks = (0..3).map { m.zoneSum(7, back = 7 * it) }
+            val top = weeks.maxOf { it?.drop(1)?.sum() ?: 0 }.coerceAtLeast(1)
+            weeks.forEachIndexed { i, w ->
+                val total = w?.drop(1)?.sum() ?: 0
+                Row(Modifier.fillMaxWidth().height(38.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (i == 0) uiString(R.string.tuup_tr_this_week) else if (i == 1) uiString(R.string.tuup_tr_last_week) else uiString(R.string.tuup_tr_weeks_ago, i), style = NoopType.subhead, color = if (i == 0) Palette.textPrimary else Palette.textSecondary, maxLines = 1, modifier = Modifier.width(104.dp))
+                    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                        if (total > 0) for (z in 1..4) if (w!![z] > 0) Box(Modifier.weight(w[z].toFloat()).height(10.dp).clip(RoundedCornerShape(4.dp)).background(Palette.hrZoneColor(z + 1)))
+                        if (total < top) Spacer(Modifier.weight((top - total).toFloat()))
+                    }
+                    Text(if (w == null) "\u2013" else spanShort(total), style = NoopType.bodyNumber, color = Palette.textPrimary, textAlign = TextAlign.End, maxLines = 1, modifier = Modifier.width(66.dp))
+                }
+            }
+        }
+    }
+    NoopCard {
+        Column {
+            CardHead(uiString(R.string.tuup_tr_zones_for)) {}
+            Spacer(Modifier.height(4.dp))
+            for (z in 5 downTo 1) {
+                if (z < 5) RowLine()
+                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(Palette.hrZoneColor(z)), contentAlignment = Alignment.Center) { Text("$z", style = NoopType.captionNumber.copy(fontWeight = FontWeight.Bold), color = Color(0xFF0B0C0F)) }
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text(uiString(listOf(R.string.tuup_le_z1_for, R.string.tuup_le_z2_for, R.string.tuup_le_z3_for, R.string.tuup_le_z4_for, R.string.tuup_le_z5_for)[z - 1]), style = NoopType.subhead.copy(fontWeight = FontWeight.SemiBold), color = Palette.textPrimary)
+                        Caption(uiString(listOf(R.string.tuup_le_z1_feel, R.string.tuup_le_z2_feel, R.string.tuup_le_z3_feel, R.string.tuup_le_z4_feel, R.string.tuup_le_z5_feel)[z - 1]))
+                    }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Training load
+
+@Composable
+private fun LoadPage(b: BodyNumbers?, onBack: () -> Unit) = TrendsPage(uiString(R.string.tuup_tr_load), uiString(R.string.tuup_tr_7_days), onBack) {
+    val l = b?.load
+    if (l == null) {
+        PageEmpty(TuupIcons.Bolt, Palette.effortColor, b == null, uiString(R.string.tuup_tr_load_wait))
+        return@TrendsPage
+    }
+    val scale = UnitPrefs.effortScale(LocalContext.current)
+    val tint = if (l.level == 0) Palette.chargeColor else Palette.statusWarning
+    NoopCard {
+        Column {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+                Labelled(uiString(R.string.tuup_tr_load_vs), "${l.pct}%", size = 44f)
+                Text(loadWord(l), style = NoopType.headline, color = tint)
+            }
+            Spacer(Modifier.height(16.dp))
+            LoadBar(l)
+            Spacer(Modifier.height(8.dp))
+            Caption(uiString(R.string.tuup_tr_load_range, DayMetrics.Load.easing, DayMetrics.Load.heavy))
+        }
+    }
+    ThreeFacts(listOf(
+        Triple(uiString(R.string.tuup_tr_7_days), UnitFormatter.effortDisplay(l.week, scale), ""),
+        Triple(uiString(R.string.tuup_tr_28_days), UnitFormatter.effortDisplay(l.month, scale), ""),
+        Triple(uiString(R.string.tuup_tr_highest), UnitFormatter.effortDisplay(b.effort.takeLast(7).mapNotNull { it.second }.max(), scale), ""),
+    ))
+    NoopCard {
+        Column {
+            CardHead(uiString(R.string.tuup_tr_load_days)) {}
+            Spacer(Modifier.height(14.dp))
+            WeekColumns(b.effort.takeLast(7).map { (d, v) -> WeekBar(dayLetter(d), v, v?.let { UnitFormatter.effortDisplay(it, scale) }, Palette.effortColor, false) })
+        }
+    }
+    NoopCard { Text(uiString(R.string.tuup_tr_load_say), style = NoopType.subhead, color = Palette.textPrimary) }
+}
 
 // MARK: - Strong minutes
 
@@ -554,19 +670,20 @@ private fun BodyAgePage(m: TrendsMinutes?, today: LocalDate, onBack: () -> Unit)
     }
     val body = b.result.body.roundToInt()
     val real = b.result.real.roundToInt()
+    val settling = b.settling
     Box(Modifier.fillMaxWidth().height(268.dp), contentAlignment = Alignment.Center) {
-        TreeRings(body, real)
+        if (settling != null) SettlingRing(settling, 200.dp) else TreeRings(body, real)
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            CountUpText(body.toDouble(), { "${it.roundToInt()}" }, style = NoopType.number(44f), color = Palette.textPrimary)
-            Text(uiString(R.string.tuup_tr_years), style = NoopType.subhead.copy(fontWeight = FontWeight.SemiBold), color = purple)
+            CountUpText((settling ?: body).toDouble(), { "${it.roundToInt()}" }, style = NoopType.number(44f), color = Palette.textPrimary)
+            Text(if (settling != null) uiString(R.string.tuup_tr_of_nights, BODY_AGE_NIGHTS) else uiString(R.string.tuup_tr_years), style = NoopType.subhead.copy(fontWeight = FontWeight.SemiBold), color = purple)
         }
     }
-    b.settling?.let { LearningCard(it, BODY_AGE_NIGHTS, uiString(R.string.tuup_cal_age)) }
+    settling?.let { LearningCard(it, BODY_AGE_NIGHTS, uiString(R.string.tuup_cal_age)) }
     val before = b.history.getOrNull(b.history.size - 2)?.second
     val gap = body - real
     fun tint(v: Double): Color? = if (v < 0) Palette.chargeColor else if (v > 0) Palette.statusWarning else null
     val moved = before?.let { ((b.result.body - it) * 10).roundToInt() / 10.0 }
-    ThreeFacts(
+    if (settling == null) ThreeFacts(
         listOf(
             Triple(uiString(R.string.tuup_tr_real_age), "$real", ""),
             Triple(uiString(R.string.tuup_tr_difference), if (gap == 0) "0" else signed(gap.toDouble()), uiString(if (abs(gap) == 1) R.string.tuup_tr_year else R.string.tuup_tr_years)),
@@ -594,7 +711,7 @@ private fun BodyAgePage(m: TrendsMinutes?, today: LocalDate, onBack: () -> Unit)
             }
         }
     }
-    if (b.history.size >= 2) NoopCard {
+    if (settling == null && b.history.size >= 2) NoopCard {
         Column {
             CardHead(uiString(R.string.tuup_tr_n_months, b.history.size)) { Note(uiString(R.string.tuup_tr_age_note)) }
             Spacer(Modifier.height(14.dp))

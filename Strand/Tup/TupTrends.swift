@@ -6,7 +6,7 @@ import SwiftUI
 // against its usual range, how each day of the last months went, and what helps. Twin of the Android file TrendsTab.kt.
 
 /// The pages a tap in Trends can open.
-enum TrendsRoute: Hashable { case figure(Figure), strong, still, energy, bodyAge, nightHeart, records, helps }
+enum TrendsRoute: Hashable { case figure(Figure), strong, still, energy, bodyAge, nightHeart, records, helps, zones, load }
 
 // MARK: - Words for the six figures
 
@@ -117,12 +117,15 @@ struct TupTrendsView: View {
             if let data, !data.isEmpty {
                 SectionTitle(T("tuup_tr_metrics"))
                 SixTiles(data: data, onOpen: go)
+                if let m = data.minutes { HeartZonesCard(m: m) { go(.zones) } }
                 let read = TrendsMath.read(data.figures, today: data.today, period: period)
                 SectionTitle(T("tuup_tr_progress")) {
                     TupSegments([TrendsPeriod.week, .month], period, label: { T($0 == .week ? "tuup_week" : "tuup_tr_month") }) { period = $0 }.frame(width: 176)
                 }
                 Verdict(read: read, period: period, today: data.today).id(period)
                 FiguresCard(read: read) { go(.figure($0)) }
+                SectionTitle(T("tuup_tr_body"))
+                BodyTiles(data: data, onOpen: go)
                 SectionTitle(T("tuup_tr_day_by_day"))
                 RecoveryMapCard(recovery: data.of(.recovery), today: data.today) {
                     MonthDays(recovery: data.of(.recovery), today: data.today) { day in
@@ -262,7 +265,7 @@ private struct FiguresCard: View {
                 if let now = r.now, let usual = r.usual {
                     let word = standingWord(TrendCompare.standing(now, usual, higherIsBetter: r.figure.rule.higherIsBetter))
                     RangeBar(at: CGFloat(usual.position(now)), usual: 0.333...0.667, color: word.color == Palette.textSecondary ? Palette.textPrimary : word.color)
-                    Caption(word.text, word.color)
+                    Caption(word.text, word.color).fixedSize()
                 } else { Color.clear.frame(height: 1) }
             }.frame(maxWidth: .infinity).padding(.horizontal, 4)
             VStack(alignment: .trailing, spacing: 0) {
@@ -349,9 +352,11 @@ private struct SixTiles: View {
                     EnergyBattery(level: e ?? 0, height: size)
                 }
                 let b = m?.bodyAge?.result
-                BigTile("TupRings", T("tuup_tr_body_age"), Palette.sleepREM, b.map { "\(whole($0.body))" } ?? waiting,
-                        m?.bodyAge?.settling != nil ? T("tuup_cal_short") : b.map { ageGap($0.body, $0.real) } ?? "", { onOpen(.bodyAge) }) { size in
-                    if let b { TreeRings(age: whole(b.body), real: whole(b.real), diameter: size, every: 3) }
+                // An age that still moves every day says nothing: until it settles, only how far along it is.
+                let nights = m?.bodyAge?.settling
+                BigTile("TupRings", T("tuup_tr_body_age"), Palette.sleepREM, nights.map(String.init) ?? b.map { "\(whole($0.body))" } ?? waiting,
+                        nights != nil ? T("tuup_tr_of_nights", TrendsMath.bodyAgeNights) : b.map { ageGap($0.body, $0.real) } ?? "", { onOpen(.bodyAge) }) { size in
+                    if let nights { SettlingRing(nights: nights, size: size) } else if let b { TreeRings(age: whole(b.body), real: whole(b.real), diameter: size, every: 3) }
                 }
             }.fixedSize(horizontal: false, vertical: true)
             HStack(spacing: TM.gap) {
@@ -386,6 +391,27 @@ private struct SixTiles: View {
     }
 }
 
+/// A tile's name. The arrow gives way when the name needs the room.
+private struct TileHead: View {
+    let icon: String
+    let name: String
+    let tint: Color
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 0) {
+                TIcon(icon, 17, tint).padding(.trailing, 7)
+                Text(name).nt(NT.subhead.bold()).lineLimit(1).fixedSize()
+                Spacer(minLength: 0)
+                Chevron()
+            }
+            HStack(spacing: 0) {
+                TIcon(icon, 17, tint).padding(.trailing, 7)
+                Text(name).nt(NT.subhead.bold()).lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+}
+
 private struct Tile<Foot: View>: View {
     let icon: String
     let name: String
@@ -393,20 +419,17 @@ private struct Tile<Foot: View>: View {
     let value: String
     let side: String
     let action: () -> Void
+    let sideTint: Color
     @ViewBuilder let foot: () -> Foot
-    init(_ icon: String, _ name: String, _ tint: Color, _ value: String, _ side: String, _ action: @escaping () -> Void, @ViewBuilder foot: @escaping () -> Foot) {
-        self.icon = icon; self.name = name; self.tint = tint; self.value = value; self.side = side; self.action = action; self.foot = foot
+    init(_ icon: String, _ name: String, _ tint: Color, _ value: String, _ side: String, sideTint: Color? = nil, _ action: @escaping () -> Void, @ViewBuilder foot: @escaping () -> Foot) {
+        self.icon = icon; self.name = name; self.tint = tint; self.value = value; self.side = side; self.sideTint = sideTint ?? tint; self.action = action; self.foot = foot
     }
     var body: some View {
         TileButton(action: action) {
-            HStack(spacing: 0) {
-                TIcon(icon, 17, tint).padding(.trailing, 7)
-                Text(name).nt(NT.subhead.bold()).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
-                Chevron()
-            }
+            TileHead(icon: icon, name: name, tint: tint)
             HStack(spacing: 0) {
                 ValueUnit(value, "", 22).frame(maxWidth: .infinity, minHeight: 28, alignment: .leading)
-                Text(side).nt(NT.caption.bold(), tint).lineLimit(1).minimumScaleFactor(0.8)
+                Text(side).nt(NT.caption.bold(), sideTint).lineLimit(1).minimumScaleFactor(0.8)
             }.padding(.top, 6).padding(.bottom, 10)
             foot().frame(maxWidth: .infinity, minHeight: 16, alignment: .leading)
         }
@@ -427,19 +450,158 @@ private struct BigTile<Picture: View>: View {
     }
     var body: some View {
         TileButton(action: action) {
-            HStack(spacing: 0) {
-                TIcon(icon, 17, tint).padding(.trailing, 7)
-                Text(name).nt(NT.subhead.bold()).lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity, alignment: .leading)
-                Chevron()
-            }
+            TileHead(icon: icon, name: name, tint: tint)
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
                     // The figure shrinks before it is cut: big letters and three figures have to fit beside the picture.
                     if value.first?.isLetter == true { Note(value) } else { Text(value).nt(.number(38)).lineLimit(1).minimumScaleFactor(0.45) }
-                    Text(side).nt(NT.caption.bold(), tint).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(side).nt(NT.caption.bold(), tint).lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.leading)
                 }.frame(maxWidth: .infinity, alignment: .leading)
                 picture(82)
             }.padding(.top, 10).frame(height: 100)
+        }
+    }
+}
+
+/// Nights gathered so far, as a ring that closes.
+struct SettlingRing: View {
+    let nights: Int
+    let size: CGFloat
+    var body: some View {
+        Reveal(ms: 1000) { t in
+            let pen = size * 0.09
+            ZStack {
+                Circle().inset(by: pen).stroke(Palette.surfaceInset, lineWidth: pen)
+                Circle().inset(by: pen).trim(from: 0, to: max(0.001, t * CGFloat(nights) / CGFloat(TrendsMath.bodyAgeNights)))
+                    .stroke(Palette.sleepREM, style: StrokeStyle(lineWidth: pen, lineCap: .round)).rotationEffect(.degrees(-90))
+            }
+        }.frame(width: size, height: size).accessibilityHidden(true)
+    }
+}
+
+// MARK: - Heart zones
+
+private struct HeartZonesCard: View {
+    let m: TrendsMinutes
+    let onOpen: () -> Void
+    @State private var week = true
+    var body: some View {
+        SectionTitle(T("tuup_tr_zones")) {
+            TupSegments([false, true], week, label: { T($0 ? "tuup_week" : "today_day_today") }) { week = $0 }.frame(width: 176)
+        }
+        TapCard(onOpen) {
+            ZoneRows(minutes: m.zoneSum(week ? 7 : 1) ?? [0, 0, 0, 0, 0], before: week ? m.zonesBefore : nil, zones: m.zoneSet).id(week)
+            RowLine()
+            HStack(spacing: 0) {
+                Text(T("tuup_tr_zones_more")).nt(NT.subhead.bold()).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+                Chevron()
+            }.padding(.top, 14)
+        }
+    }
+}
+
+/// The number of a zone on its own colour.
+struct ZoneMark: View {
+    let zone: Int
+    var size: CGFloat = 28
+    var body: some View {
+        Text("\(zone)").nt(NT.captionNumber.bold(), Color(hex: "#0B0C0F")).frame(width: size, height: size)
+            .background(RoundedRectangle(cornerRadius: size * 0.29).fill(Palette.hrZoneColor(zone)))
+    }
+}
+
+/// Zone 5 at the top: its beats, the time in it, and what changed since the week before.
+struct ZoneRows: View {
+    let minutes: [Int]
+    let before: [Int]?
+    let zones: HRZoneSet
+    var body: some View {
+        // Zone 1 is any light moving about and would flatten the others, so past their scale its bar is just full.
+        let top = Double(max(30, minutes.dropFirst().max() ?? 0))
+        VStack(spacing: 0) {
+            ForEach(Array((1...5).reversed()), id: \.self) { z in
+                if z < 5 { RowLine() }
+                row(z, minutes[z - 1], top)
+            }
+        }
+    }
+
+    private func beats(_ z: Int) -> String {
+        guard let b = zones.zones.first(where: { $0.number == z }) else { return "" }
+        return z == 5 ? "\(whole(b.lower))+ bpm" : "\(whole(b.lower))\u{2013}\(whole(b.upper) - 1) bpm"
+    }
+
+    private func row(_ z: Int, _ min: Int, _ top: Double) -> some View {
+        HStack(spacing: 0) {
+            ZoneMark(zone: z).padding(.trailing, 11)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(zoneWord(z)).nt(NT.subhead.bold()).lineLimit(1).minimumScaleFactor(0.8)
+                Caption(beats(z))
+            }.frame(width: 90, alignment: .leading)
+            FillBar(Double(min) / top, Palette.hrZoneColor(z), height: 9).padding(.horizontal, 8)
+            VStack(alignment: .trailing, spacing: 0) {
+                ValueUnit(min < 60 ? "\(min)" : spanText(Double(min)), min < 60 ? "min" : "", 18)
+                if let before {
+                    let d = min - before[z - 1]
+                    Caption(d == 0 ? T("tuup_tr_same") : signed(Double(d)) { spanShort(whole($0)) }).fixedSize()
+                }
+            }.frame(width: 76, alignment: .trailing)
+        }.frame(minHeight: 54)
+    }
+}
+
+// MARK: - Your body
+
+func loadWord(_ l: DayMetrics.Load) -> String { T(l.level < 0 ? "tuup_tr_load_light" : l.level == 0 ? "tuup_tr_load_right" : "tuup_tr_load_heavy") }
+func loadTint(_ l: DayMetrics.Load) -> Color { l.level == 0 ? Palette.chargeColor : Palette.statusWarning }
+
+/// 40% to 170% of the usual load, with the stretch the body keeps up with marked.
+struct LoadBar: View {
+    let load: DayMetrics.Load
+    private func at(_ pct: Int) -> CGFloat { CGFloat(pct - 40) / 130 }
+    var body: some View { RangeBar(at: at(load.pct), usual: at(DayMetrics.Load.easing)...at(DayMetrics.Load.heavy), color: loadTint(load)) }
+}
+
+/// What used to be found only in Settings.
+private struct BodyTiles: View {
+    let data: TrendsData
+    let onOpen: (TrendsRoute) -> Void
+    @Environment(\.tupOpen) private var open
+    var body: some View {
+        let b = data.body
+        let waiting = T("tuup_waiting")
+        VStack(spacing: TM.gap) {
+            HStack(spacing: TM.gap) {
+                let days = b.effort.filter { $0.value != nil }.count
+                Tile("TupBolt", T("tuup_tr_load"), Palette.effortColor, b.load.map { "\($0.pct)%" } ?? "\(days)",
+                     b.load.map(loadWord) ?? T("tuup_tr_of_days", DayMetrics.loadDays), sideTint: b.load.map(loadTint), { onOpen(.load) }) {
+                    if let l = b.load { LoadBar(load: l) } else { FillBar(Double(days) / Double(DayMetrics.loadDays), Palette.effortColor) }
+                }
+                let week = weekEnding(data.today).map { b.calories[$0] }
+                let past = week.dropLast().compactMap { $0 }
+                let top = max(week.compactMap { $0 }.max() ?? 1, 1)
+                Tile("TupFlame", T("tuup_tr_calories"), Palette.statusWarning, b.calories[data.today].map(grouped) ?? waiting,
+                     past.isEmpty ? "" : T("tuup_tr_avg_short", grouped(past.reduce(0, +) / Double(past.count))), { open.metric("active_kcal") }) {
+                    SlimBars(values: week.map { $0.map { $0 / top } }, color: { Palette.statusWarning.opacity($0 == 6 ? 1 : 0.45) }, height: 16)
+                }
+            }.fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: TM.gap) {
+                let v = b.vo2.last
+                Tile("TupBreath", T("tuup_tr_vo2"), Palette.metricCyan, v.map { "\(whole($0))" } ?? waiting, v == nil ? "" : "ml/kg", { open.metric("vo2max_est") }) {
+                    if b.vo2.count > 1 { MiniLine(Array(b.vo2.suffix(12)), Palette.metricCyan).frame(height: 16) } else { FillBar((v ?? 0) / 65, Palette.metricCyan) }
+                }
+                let known = b.signs.filter { $0.level != nil }
+                let fine = known.filter { $0.level == .normal }.count
+                Tile("TupPulse", T("tuup_aj_health"), Palette.metricRose, known.isEmpty ? waiting : "\(fine)", known.isEmpty ? "" : T("tuup_tr_signs_ok", known.count),
+                     sideTint: fine == known.count ? Palette.chargeColor : Palette.statusWarning, { open(.health) }) {
+                    HStack(spacing: 4) {
+                        ForEach(0..<max(b.signs.count, b.signs.isEmpty ? 4 : 1), id: \.self) { i in
+                            let level = i < b.signs.count ? b.signs[i].level : nil
+                            RoundedRectangle(cornerRadius: 4).fill(level == nil ? Palette.surfaceInset : levelColor(level)).frame(height: 7)
+                        }
+                    }
+                }
+            }.fixedSize(horizontal: false, vertical: true)
         }
     }
 }

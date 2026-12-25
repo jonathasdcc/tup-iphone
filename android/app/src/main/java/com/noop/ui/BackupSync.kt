@@ -426,6 +426,10 @@ object BackupSyncPrefs {
         if (problem == null) remove("problem").putLong("last_ms", now) else putString("problem", problem.name)
     }.apply()
 
+    /** The day the notice about a copy that failed was swiped away; it may come back the next day. */
+    fun hushedDay(c: Context): String? = p(c).getString("hushed_day", null)
+    fun setHushedDay(c: Context, day: String) = p(c).edit().putString("hushed_day", day).apply()
+
     /** Someone new to this choice keeps one file; whoever already had copies in a folder keeps their number. */
     fun keepChosen(c: Context): Boolean = p(c).contains("keep")
 

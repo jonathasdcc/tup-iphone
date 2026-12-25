@@ -572,6 +572,7 @@ fun AppRoot(viewModel: AppViewModel = viewModel(), covered: Boolean = false) {
                         // The Updates "ringer" — the bell sits before the +, and opens the inbox
                         // sheet AppRoot presents (it owns the nav for deep-links).
                         updateStore = updateStore,
+                        onOpenCopy = { nav.navigate(Destination.BackupSync.route) },
                         // The leading profile avatar opens Settings (where the photo is set/changed),
                         // mirroring iOS's avatar-leading Today header. The drawer hamburger is unchanged.
                         onOpenSettings = { nav.navigateTopLevel(Destination.Settings.route) },
@@ -682,6 +683,18 @@ fun AppRoot(viewModel: AppViewModel = viewModel(), covered: Boolean = false) {
                 composable("${Destination.Trends.route}/{page}") { entry ->
                     TrendsDetailScreen(viewModel, entry.arguments?.getString("page").orEmpty()) { nav.popBackStack() }
                 }
+                // Under Trends' own route, so that its tab stays lit and leads back to it.
+                composable("${Destination.Trends.route}/vital/{key}") { entry -> VitalDetailScreen(viewModel, entry.arguments?.getString("key").orEmpty()) }
+                composable("${Destination.Trends.route}/${TrendsRoute.HEALTH.route}") {
+                    HealthScreen(
+                        vm = viewModel,
+                        onVitalClick = { nav.navigate("${Destination.Trends.route}/vital/$it") },
+                        onOpenLabBook = { nav.navigateTopLevel(Destination.LabBook.route) },
+                        onOpenFusedRecord = { nav.navigateTopLevel(Destination.FusedRecord.route) },
+                        onOpenSettings = { nav.navigateTopLevel(Destination.Settings.route) },
+                        onBack = { nav.popBackStack() },
+                    )
+                }
                 composable("${Destination.More.route}/learn") {
                     LearnScreen(onOpen = { page -> nav.navigate("${Destination.More.route}/learn/${page.name}") { launchSingleTop = true } }, onBack = { nav.popBackStack() })
                 }
@@ -736,7 +749,7 @@ fun AppRoot(viewModel: AppViewModel = viewModel(), covered: Boolean = false) {
                 }
                 composable(Destination.DataSources.route) { DataSourcesScreen(viewModel) }
                 composable(Destination.NoopLimitations.route) { NoopLimitationsScreen() }
-                composable(Destination.BackupSync.route) { settings(SettingsPage.DATA) }
+                composable(Destination.BackupSync.route) { settings(SettingsPage.COPY) }
                 composable(Destination.Notifications.route) { settings(SettingsPage.ALERTS) }
                 composable(Destination.PowerSaving.route) { PowerSavingScreen(viewModel) { nav.popBackStack() } }
                 composable(Destination.Settings.route) {

@@ -315,6 +315,7 @@ struct LiquidTodayView: View {
                     // Stays above the arranged block, so it cannot be moved out of sight. It shares the top bar's row, and
                     // not one of its own, so its gap closes together with it.
                     if isToday, let day = displayDay?.day, day == repo.days.last?.day { TodayAlert(day: day) }
+                    if isToday { CopyNotice { open(.settings(.data)) } }
                     }
                     ActiveWorkoutIndicatorSection()
                     VStack(spacing: TM.gap) {

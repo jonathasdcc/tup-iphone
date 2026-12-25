@@ -100,6 +100,9 @@ struct SleepView: View {
     /// current wake time so the editor seeds its picker; saving routes through `repo.editSleepWakeTime`,
     /// which marks the session `userEdited` so a later strap sync can't revert the correction. (#318)
     @State private var wakeEdit: WakeEdit?
+    @State private var openNap: OpenNap?
+    /// The wake day of an older night whose nap was opened: changing the nap reads the days again, and the page stays there.
+    @State private var stayOn: String?
 
     /// Non-nil while the "Add nap" picker sheet is open (#508). Carries a seed bed/wake for the picker;
     /// saving routes through `repo.addManualNap`, which stages the chosen window from raw and writes it as
@@ -161,13 +164,13 @@ struct SleepView: View {
                 model = buildModel()
                 // New data invalidates a navigated offset — the same offset would silently
                 // point at a different session. Snap back to last night. (#160)
-                nightOffset = 0
-                navNight = nil
+                returnToNight()
             }
             // The navigated night is decoded once per ◀/▶ press, never per body pass —
             // `decodedNight` JSON-decodes and body re-evaluates at 1Hz while HR streams. (#160)
             .onChangeCompat(of: nightOffset) { newOffset in
                 navNight = newOffset == 0 ? nil : decodedNight(at: newOffset)
+                stayOn = nil
                 resetResultNotice()
                 observeResultChange()
             }
@@ -205,10 +208,9 @@ struct SleepView: View {
                 allSessions = sessions
                 habitualMidsleepSec = habitual
                 motionByStart = motions
-                nightOffset = 0
-                navNight = nil
                 modelKey = dataKey
                 navDaysCache = SleepModel.navDays(navSessions: navSessions)
+                returnToNight()
                 model = buildModel()
                 loadedSleepRefresh = refresh
                 observeResultChange()
@@ -216,8 +218,18 @@ struct SleepView: View {
         })
     }
 
+    /// The newest night, or the older one whose nap was just changed.
+    private func returnToNight() {
+        let at = stayOn.flatMap { day in navDays.firstIndex { $0.last.map { wakeDay($0) } == day } } ?? 0
+        nightOffset = at
+        navNight = at == 0 ? nil : decodedNight(at: at)
+    }
+
+    private func wakeDay(_ s: CachedSleepSession) -> String { Repository.localDayKey(Date(timeIntervalSince1970: TimeInterval(s.endTs))) }
+
     private func sheets(on page: some View) -> some View {
         page
+            .sheet(item: $openNap) { NapSheet(nap: $0.nap) }
             .sheet(item: $wakeEdit) { edit in
                 // The night's RECORDED coverage for the #940 guards: from the immutable detected
                 // onset (where the strap actually saw the night; an earlier hand-set onset widens
@@ -375,8 +387,9 @@ struct SleepView: View {
             if stageStagingIsLowConfidence(night) {
                 NightCaveat(badge: T("l10n_sleep_screen_low_confidence_99d4ceae"), text: T("l10n_sleep_screen_this_night_scored_high_efficiency_but_a11d90eb"))
             }
-            if stageShowsIncompleteNote(night) {
-                NightCaveat(badge: T("l10n_sleep_screen_may_be_incomplete_7230dc27"), text: T("l10n_sleep_screen_little_motion_was_recorded_over_f061b7e4"))
+            // Tup: times the person set are not a night read short, so it is not doubted.
+            if !night.sourceBlocks.allSatisfy(\.userEdited), stageShowsIncompleteNote(night) {
+                ShortNightCard()
             }
             if let c = stageCoverage(night), c < HypnogramCoverage.minCoverage {
                 NightCaveat(badge: T("l10n_sleep_screen_partly_recorded_f43509ab"), text: T("l10n_sleep_screen_only_of_this_night_s_window_9660332a", Int((c * 100).rounded(.down))))
@@ -387,7 +400,10 @@ struct SleepView: View {
         let naps = night.sourceBlocks.filter { !main.contains($0.startTs) }.sorted { $0.effectiveStartTs < $1.effectiveStartTs }
         if !naps.isEmpty {
             NapsCard(mainMin: night.stages.asleep > 0 ? night.stages.asleep : Double(night.session.endTs - night.session.effectiveStartTs) / 60, naps: naps,
-                     onEdit: { edit($0) }, onDelete: { deleting = $0 }) {
+                     onOpen: {
+                         stayOn = nightOffset == 0 ? nil : wakeDay(night.session)
+                         openNap = OpenNap(nap: $0)
+                     }) {
                 MainSleepFooter(source: nightSource(night), reason: mainSleepReasonText(night))
             }
         }

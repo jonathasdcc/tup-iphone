@@ -66,6 +66,9 @@ enum NoopImport {
     /// Asks with what would come in. Two histories joined cannot be told apart afterwards.
     @MainActor
     static func confirm(_ a: NoopBackupMerge.Added) async -> Bool {
+        #if DEBUG
+        if CommandLine.arguments.contains("--demo-yes") { return true }
+        #endif
         let span = a.first.flatMap { from in a.last.map { T("tuup_nh_span", dayAndMonth(from), dayAndMonth($0)) } } ?? ""
         let held = [span, counted(days(a))].filter { !$0.isEmpty }.joined(separator: "\n")
         let text = [held, T("tuup_nh_keeps"), T(a.stranger ? "tuup_nh_stranger" : "tuup_nh_yours")].filter { !$0.isEmpty }.joined(separator: "\n\n")
