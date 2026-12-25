@@ -434,11 +434,12 @@ private struct BigTile<Picture: View>: View {
             }
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
-                    ValueUnit(value, "", value.count > 3 ? 15 : 38)
+                    // The figure shrinks before it is cut: big letters and three figures have to fit beside the picture.
+                    if value.first?.isLetter == true { Note(value) } else { Text(value).nt(.number(38)).lineLimit(1).minimumScaleFactor(0.45) }
                     Text(side).nt(NT.caption.bold(), tint).lineLimit(1).minimumScaleFactor(0.7)
                 }.frame(maxWidth: .infinity, alignment: .leading)
-                picture(94)
-            }.padding(.top, 10).frame(height: 106)
+                picture(82)
+            }.padding(.top, 10).frame(height: 100)
         }
     }
 }
