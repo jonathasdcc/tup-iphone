@@ -94,12 +94,10 @@ jobs:
   # with NOOP's own synthetic demo data, one screenshot per screen. Run by hand: it costs Mac minutes.
   shots:
     if: ${{ inputs.shots }}
-    # Another pool than the IPA's, so one that is full does not hold up both.
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" && xcodebuild -version
       - run: brew install xcodegen
       - run: xcodegen generate
       - name: Build for the simulator

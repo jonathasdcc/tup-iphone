@@ -559,7 +559,7 @@ struct ZoneRows: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(zoneWord(z)).nt(NT.subhead.bold()).lineLimit(1).minimumScaleFactor(0.8)
                 Caption(beats(z)).lineLimit(1).minimumScaleFactor(0.7)
-            }.frame(width: 90 * min(letters, 1.35), alignment: .leading)
+            }.frame(width: 90 * Swift.min(letters, 1.35), alignment: .leading)
             FillBar(Double(min) / top, Palette.hrZoneColor(z), height: 9).padding(.horizontal, 8)
             VStack(alignment: .trailing, spacing: 0) {
                 ValueUnit(min < 60 ? "\(min)" : spanText(Double(min)), min < 60 ? "min" : "", 18)
@@ -567,7 +567,7 @@ struct ZoneRows: View {
                     let d = min - before[z - 1]
                     Caption(d == 0 ? T("tuup_tr_same") : signed(Double(d)) { spanShort(whole($0)) }).fixedSize()
                 }
-            }.frame(width: 76 * min(letters, 1.35), alignment: .trailing)
+            }.frame(width: 76 * Swift.min(letters, 1.35), alignment: .trailing)
         }.frame(minHeight: 54)
     }
 }
