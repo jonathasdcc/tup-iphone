@@ -156,6 +156,7 @@ jobs:
           shot trends3 16 --demo-tab trends --demo-scroll 1240
           shot sleep3 16 --demo-tab sleep --demo-scroll 1240
           for P in zones load age; do shot tr-$P 18 --demo-tab trends --demo-push $P; shot tr-${P}2 20 --demo-tab trends --demo-push $P --demo-scroll 620; done
+          shot tr-settling 16 --demo-tab trends --demo-nights 13; shot tr-settling-page 18 --demo-tab trends --demo-push age --demo-nights 13
           # A made-up NOOP backup goes through the same code as a file picked by hand: the question, the answer, and a second time.
           python3 .github/made-up-noopbak.py /tmp/made-up.noopbak
           shot import-ask 20 --demo-tab settings --demo-push data --demo-import /tmp/made-up.noopbak
@@ -180,6 +181,38 @@ jobs:
           shot sheet 16 --demo-sheet show
           shot sheet-edit 18 --demo-sheet edit
           for W in run rest; do shot gym-$W 30 --demo-train $W --demo-tab train --demo-push gymrun; done
+      - name: The smallest screen with large letters
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          [[ small == @($ONLY) ]] || exit 0
+          R=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and 'iOS' in r['name']][-1])")
+          ID=com.tupapp.noop
+          for SIZE in large extra-extra-extra-large; do
+            U=$(xcrun simctl create "Small $SIZE" com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$R")
+            xcrun simctl bootstatus "$U" -b > /dev/null
+            xcrun simctl ui "$U" content_size $SIZE
+            xcrun simctl install "$U" build/dd/Build/Products/Debug-iphonesimulator/Tup.app
+            xcrun simctl launch "$U" $ID --demo-seed > /dev/null; sleep 40
+            for L in pt-BR en; do
+              small() {
+                local N=$1; shift
+                xcrun simctl launch --terminate-running-process "$U" $ID -AppleLanguages "($L)" -AppleLocale "${L/-/_}" --demo-seed --demo-nights 13 "$@" > /dev/null
+                sleep 18; xcrun simctl io "$U" screenshot "shots/small-$SIZE-$L-$N.png"
+              }
+              small home
+              small sleep --demo-tab sleep
+              small sleep2 --demo-tab sleep --demo-scroll 700
+              small trends --demo-tab trends
+              small trends2 --demo-tab trends --demo-scroll 520
+              small trends3 --demo-tab trends --demo-scroll 1300
+              small zones --demo-tab trends --demo-push zones
+              small load --demo-tab trends --demo-push load
+              small age --demo-tab trends --demo-push age
+              small settings --demo-tab settings
+            done
+            xcrun simctl delete "$U"
+          done
       - name: Upload
         if: always()
         env:

@@ -427,9 +427,16 @@ private struct Tile<Foot: View>: View {
     var body: some View {
         TileButton(action: action) {
             TileHead(icon: icon, name: name, tint: tint)
-            HStack(spacing: 0) {
-                ValueUnit(value, "", 22).frame(maxWidth: .infinity, minHeight: 28, alignment: .leading)
-                Text(side).nt(NT.caption.bold(), sideTint).lineLimit(1).minimumScaleFactor(0.8)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) {
+                    ValueUnit(value, "", 22).frame(minHeight: 28)
+                    Spacer(minLength: 0)
+                    Text(side).nt(NT.caption.bold(), sideTint).lineLimit(1).fixedSize()
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    ValueUnit(value, "", 22).frame(minHeight: 28)
+                    Text(side).nt(NT.caption.bold(), sideTint).lineLimit(1).minimumScaleFactor(0.6)
+                }.frame(maxWidth: .infinity, alignment: .leading)
             }.padding(.top, 6).padding(.bottom, 10)
             foot().frame(maxWidth: .infinity, minHeight: 16, alignment: .leading)
         }
@@ -451,14 +458,28 @@ private struct BigTile<Picture: View>: View {
     var body: some View {
         TileButton(action: action) {
             TileHead(icon: icon, name: name, tint: tint)
-            HStack(spacing: 0) {
-                VStack(alignment: .leading, spacing: 0) {
-                    // The figure shrinks before it is cut: big letters and three figures have to fit beside the picture.
-                    if value.first?.isLetter == true { Note(value) } else { Text(value).nt(.number(38)).lineLimit(1).minimumScaleFactor(0.45) }
-                    Text(side).nt(NT.caption.bold(), tint).lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.leading)
-                }.frame(maxWidth: .infinity, alignment: .leading)
-                picture(82)
-            }.padding(.top, 10).frame(height: 100)
+            // The picture gives way before the figure does: a number is never cut, on a small phone or with large text.
+            ViewThatFits(in: .horizontal) {
+                figure(picture: 82, whole: true)
+                figure(picture: 66, whole: true)
+                figure(picture: 50, whole: true)
+                figure(picture: 50, whole: false)
+            }.padding(.top, 10).frame(minHeight: 100)
+        }
+    }
+
+    /// `whole` keeps the number at its size; without it, it shrinks into what is left.
+    private func figure(picture size: CGFloat, whole: Bool) -> some View {
+        HStack(spacing: 6) {
+            VStack(alignment: .leading, spacing: 0) {
+                if value.first?.isLetter == true { Note(value) } else if whole { Text(value).nt(.number(38)).lineLimit(1).fixedSize() } else {
+                    Text(value).nt(.number(38)).lineLimit(1).minimumScaleFactor(0.3)
+                }
+                // Its own width does not count here: it wraps under the number.
+                Text(side).nt(NT.caption.bold(), tint).lineLimit(2).minimumScaleFactor(0.6).multilineTextAlignment(.leading)
+                    .frame(minWidth: 0, idealWidth: 44, maxWidth: .infinity, alignment: .leading)
+            }.frame(maxWidth: .infinity, alignment: .leading)
+            picture(size)
         }
     }
 }
@@ -501,7 +522,7 @@ private struct HeartZonesCard: View {
 }
 
 /// The number of a zone on its own colour.
-struct ZoneMark: View {
+struct ZoneBadge: View {
     let zone: Int
     var size: CGFloat = 28
     var body: some View {
@@ -515,6 +536,7 @@ struct ZoneRows: View {
     let minutes: [Int]
     let before: [Int]?
     let zones: HRZoneSet
+    @ScaledMetric(relativeTo: .body) private var letters: CGFloat = 1
     var body: some View {
         // Zone 1 is any light moving about and would flatten the others, so past their scale its bar is just full.
         let top = Double(max(30, minutes.dropFirst().max() ?? 0))
@@ -533,11 +555,11 @@ struct ZoneRows: View {
 
     private func row(_ z: Int, _ min: Int, _ top: Double) -> some View {
         HStack(spacing: 0) {
-            ZoneMark(zone: z).padding(.trailing, 11)
+            ZoneBadge(zone: z).padding(.trailing, 11)
             VStack(alignment: .leading, spacing: 0) {
                 Text(zoneWord(z)).nt(NT.subhead.bold()).lineLimit(1).minimumScaleFactor(0.8)
-                Caption(beats(z))
-            }.frame(width: 90, alignment: .leading)
+                Caption(beats(z)).lineLimit(1).minimumScaleFactor(0.7)
+            }.frame(width: 90 * min(letters, 1.35), alignment: .leading)
             FillBar(Double(min) / top, Palette.hrZoneColor(z), height: 9).padding(.horizontal, 8)
             VStack(alignment: .trailing, spacing: 0) {
                 ValueUnit(min < 60 ? "\(min)" : spanText(Double(min)), min < 60 ? "min" : "", 18)
@@ -545,7 +567,7 @@ struct ZoneRows: View {
                     let d = min - before[z - 1]
                     Caption(d == 0 ? T("tuup_tr_same") : signed(Double(d)) { spanShort(whole($0)) }).fixedSize()
                 }
-            }.frame(width: 76, alignment: .trailing)
+            }.frame(width: 76 * min(letters, 1.35), alignment: .trailing)
         }.frame(minHeight: 54)
     }
 }

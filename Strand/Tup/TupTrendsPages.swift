@@ -16,7 +16,7 @@ struct TrendsDetailPage: View {
             switch route {
             case .figure(let f): FigurePage(f: f, all: data?.of(f) ?? [:], today: today, loading: data == nil)
             case .strong: StrongPage(m: m)
-            case .zones: ZonesPage(m: m)
+            case .zones: HeartZonesPage(m: m)
             case .load: LoadPage(b: data?.body)
             case .still: StillPage(m: m, today: today)
             case .energy: EnergyPage(m: m, today: today)
@@ -156,7 +156,7 @@ private struct FigurePage: View {
 
 // MARK: - Heart zones
 
-private struct ZonesPage: View {
+private struct HeartZonesPage: View {
     let m: TrendsMinutes?
     private static let uses = ["tuup_le_z1_for", "tuup_le_z2_for", "tuup_le_z3_for", "tuup_le_z4_for", "tuup_le_z5_for"]
     private static let feels = ["tuup_le_z1_feel", "tuup_le_z2_feel", "tuup_le_z3_feel", "tuup_le_z4_feel", "tuup_le_z5_feel"]
@@ -200,7 +200,7 @@ private struct ZonesPage: View {
             ForEach(Array((1...5).reversed()), id: \.self) { z in
                 if z < 5 { RowLine() }
                 HStack(spacing: 12) {
-                    ZoneMark(zone: z, size: 24)
+                    ZoneBadge(zone: z, size: 24)
                     VStack(alignment: .leading, spacing: 0) {
                         Text(T(Self.uses[z - 1])).nt(NT.subhead.bold()).fixedSize(horizontal: false, vertical: true)
                         Text(T(Self.feels[z - 1])).nt(.caption, Palette.textSecondary).fixedSize(horizontal: false, vertical: true)

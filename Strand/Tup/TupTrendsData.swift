@@ -68,7 +68,12 @@ struct BodyAgeRead {
     let history: [(month: String, age: Double)]
     let nights: Int
     /// Nights so far while the month holds too few of them, else nil.
-    var settling: Int? { nights < TrendsMath.bodyAgeNights ? nights : nil }
+    var settling: Int? {
+        #if DEBUG
+        if let i = CommandLine.arguments.firstIndex(of: "--demo-nights"), i + 1 < CommandLine.arguments.count { return Int(CommandLine.arguments[i + 1]) }
+        #endif
+        return nights < TrendsMath.bodyAgeNights ? nights : nil
+    }
 }
 
 /// What needs the strap's own minutes and takes a moment to read.

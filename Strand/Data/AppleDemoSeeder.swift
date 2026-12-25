@@ -1,5 +1,6 @@
 #if DEBUG
 import Foundation
+import WhoopProtocol
 import WhoopStore
 
 // MARK: - DEBUG-only demo seed (Apple parity with Android's DemoSeeder)
@@ -229,6 +230,23 @@ enum AppleDemoSeeder {
             vitality += 2.0
             bodyAgeDemo -= 0.6
         }
+
+        // One heart reading a minute over the last month, with an evening session on most days.
+        var heart: [HRSample] = []
+        let nowTs = Int(Date().timeIntervalSince1970)
+        for back in 0..<28 {
+            let start = Int(cal.date(byAdding: .day, value: -back, to: cal.startOfDay(for: Date()))!.timeIntervalSince1970)
+            for m in 0..<1440 where start + m * 60 < nowTs {
+                let wave = Foundation.sin(Double(m) / 37 + Double(back))
+                var bpm = m < 405 ? 54 + 4 * wave : 76 + 12 * wave
+                if back % 3 != 2, (1080..<1132).contains(m) {
+                    let k = Double(m - 1080) / 52
+                    bpm = 112 + (62 + Double(back % 5) * 3) * Foundation.sin(k * Double.pi) + 6 * wave
+                }
+                heart.append(HRSample(ts: start + m * 60, bpm: Int(bpm)))
+            }
+        }
+        try await store.insert(Streams(hr: heart), deviceId: whoop)
 
         _ = try await store.upsertDailyMetrics(daily, deviceId: whoop)
         _ = try await store.upsertSleepSessions(sleeps, deviceId: whoop)
