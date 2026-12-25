@@ -27,7 +27,7 @@ final class AwardsTests: XCTestCase {
         var root = URL(fileURLWithPath: #filePath)
         for _ in 0..<5 { root.deleteLastPathComponent() }
         let dir = root.appendingPathComponent("android/app/src/main/assets/awards").path
-        func there(_ n: String) -> Bool { FileManager.default.fileExists(atPath: "\(dir)/\(n).webp") }
+        func there(_ n: String) -> Bool { FileManager.default.fileExists(atPath: "\(dir)/\(n).txt") }
         for a in Award.allCases {
             XCTAssertTrue(there(a.key), a.key)
             if a.family != .surprise { XCTAssertTrue(there("\(a.key)-off"), a.key) }
